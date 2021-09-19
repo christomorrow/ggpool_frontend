@@ -1,0 +1,7 @@
+# Node external package dependencies
+node_modules
+
+# Files generated from ctags and cscope
+files
+tags
+cscope.out
