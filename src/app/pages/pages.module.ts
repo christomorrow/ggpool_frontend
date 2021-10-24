@@ -7,6 +7,8 @@ import { DashboardModule } from './dashboard/dashboard.module';
 import { PagesRoutingModule } from './pages-routing.module';
 import { MiscellaneousModule } from './miscellaneous/miscellaneous.module';
 
+import { StatisticsModule } from './statistics/statistics.module';
+
 @NgModule({
   imports: [
     PagesRoutingModule,
@@ -14,6 +16,7 @@ import { MiscellaneousModule } from './miscellaneous/miscellaneous.module';
     NbMenuModule,
     DashboardModule,
     MiscellaneousModule,
+    StatisticsModule,
   ],
   declarations: [
     PagesComponent,

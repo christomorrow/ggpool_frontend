@@ -4,6 +4,8 @@ import { NgModule } from '@angular/core';
 import { PagesComponent } from './pages.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 
+import { StatisticsComponent } from './statistics/statistics.component';
+
 const routes: Routes = [{
   path: '',
   component: PagesComponent,
@@ -11,6 +13,10 @@ const routes: Routes = [{
     {
       path: 'dashboard',
       component: DashboardComponent,
+    },
+    {
+      path: 'statistics',
+      component: StatisticsComponent,
     },
     {
       path: '',

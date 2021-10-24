@@ -32,3 +32,13 @@ However, once the `nebular` UI framework comes into the picture, these above exp
 Focus on where we are using the custom HTML element `<ngx-one-column-layout>`. This is where all the abstraction starts and magic starts happening.
 
 In `./src/app/@theme/layouts/one-column/one-column.layout.ts` you will find that it defines `selector: 'ngx-one-column-layout'`. Its corresponding template will by default be using the custom HTML element `<nb-sidebar></nb-sidebar>`. You can remove this if you want to get rid of the menu.
+
+# Adding your first UI component
+
+At the time of this writing, we will use the following folder conventions:
+
+`./src/app/@core/data` - This folder contains the interfaces for how the data should look like.
+
+`./src/app/@core/mock` - This folder contains the mock services used to populate its corresponding interfaces from the `data` folder.
+
+`./src/app/@core/services` - This folder will contain the real services that fetch data from some backend to fill in the interfaces defined in `data`.
