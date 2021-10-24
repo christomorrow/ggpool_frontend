@@ -1,0 +1,34 @@
+# Introduction
+
+This README is essentially a diary of my learnings and hurdles I have run into with this repository.
+
+This branch was originally based off the ngx-admin `v8.0.0` release. The original branch had a showcase of a bunch of components already attached to the routers and side menu bar. As part of trying to figure how to remove the many examples, I realized it became an overwhelming task. We have to not only understand how Angular works, but also the design patterns use in the Nebular UI framework. This because a daunting task for someone that is new to both of these things.
+
+I wanted to start with the `starter-kit` branch, but it became obvious that it was quite a bit outdated. Rather than using the `starter-kit` branch as is, I made a `prototype` branch based off of the release tag `v8.0.0` and then started removing module and component imports/declarations until we are able to build and display the example from the `starter-kit` app. We can consider this `prototype` branch as an up-to-date `starter-kit` at the time of this writing.
+
+# Learnings
+
+For the purposes of extending our UI application, developers should only need to touch files in `<root_repo>/src/app` and beyond.
+
+In the Angular docs, you typically see that compponents always inject some HTML template into a `selector` that been defined in some parent component. As an example, the root-most component in `./src/app/app.component.ts` defines `selector: 'ngx-app'` which means that it is trying to look for the root custom HTML element `<ngx-app>` defined in `./src/index.html`. This is how the Angular application gets bootsrapped.
+
+Almost all examples I found documented online always follow the above pattern. This includes childrens of the bootstrapped root component. Each child will define some HTML custom element such as `<child_one></child_one>` and then some child of `<child_one>` (AKA grandchild of root) would define a component that looks like:
+```
+@Component({
+  selector: 'child_one',
+  template: '
+    <p>Child of child_one is saying hi</p>,
+    <grandchild_one></grandchild_one>  // If we want to continue propagating responsibilities to child of grandchild_one to fill out HTML templates.
+    <router-outlet></router-outlet>  // This is seems to be a comment pattern where all children always inject a new <router-outlet>
+  ',
+})
+export class GrandChildOne {}
+```
+
+However, once the `nebular` UI framework comes into the picture, these above expectations are broken. You can see this happening if you look into the implementation of `./src/app/pages/pages.component.ts`. You will see that it is trying to inject HTML into the `selector: 'ngx-pages'`. However, you will not find the custom HTML element `<ngx-pages>` defined anywhere in this repository. I have also checked all the external dependencies inside `./node_modules/..`. to see if one of them is injecting `<ngx-pages>`. None of them are. You will notice that if you completely change the value in `selector: 'ngx-pages'` to some random string or completely remove the field that the UI will still build and display correctly. There is some abstraction going on that I do not understand and I feel that it is quite important to understand this in order to effectively use this UI framework to its full potential.
+
+# Where to start looking
+
+Focus on where we are using the custom HTML element `<ngx-one-column-layout>`. This is where all the abstraction starts and magic starts happening.
+
+In `./src/app/@theme/layouts/one-column/one-column.layout.ts` you will find that it defines `selector: 'ngx-one-column-layout'`. Its corresponding template will by default be using the custom HTML element `<nb-sidebar></nb-sidebar>`. You can remove this if you want to get rid of the menu.
