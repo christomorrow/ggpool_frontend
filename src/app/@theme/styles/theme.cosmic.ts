@@ -185,7 +185,7 @@ export const COSMIC_THEME = {
       thirdShadowLineDarkBg: baseThemeVariables.success,
     },
 
-    profit: {
+    poolNetSpace: {
       bg: baseThemeVariables.bg,
       textColor: baseThemeVariables.fgText,
       axisLineColor: baseThemeVariables.border4,

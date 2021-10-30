@@ -8,10 +8,10 @@ import { throwIfAlreadyLoaded } from './module-import-guard';
 import { AnalyticsService, LayoutService, SeoService } from './utils';
 
 import { UserData } from './data/users';
-import { ProfitChartData } from './data/profit-chart';
+import { PoolNetspaceChartData } from './data/pool-netspace-chart';
 
 import { UserService } from './mock/users.service';
-import { ProfitChartService } from './mock/profit-chart.service';
+import { PoolNetspaceChartService } from './mock/pool-netspace-chart.service';
 
 import { MockDataModule } from './mock/mock-data.module';
 
@@ -35,7 +35,7 @@ const socialLinks = [
 
 const DATA_SERVICES = [
   { provide: UserData, useClass: UserService },
-  { provide: ProfitChartData, useClass: ProfitChartService },
+  { provide: PoolNetspaceChartData, useClass: PoolNetspaceChartService },
 ];
 
 export class NbSimpleRoleProvider extends NbRoleProvider {

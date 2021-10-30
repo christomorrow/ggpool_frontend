@@ -2,12 +2,12 @@ import { NgModule, ModuleWithProviders } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { PeriodsService } from './periods.service';
-import { ProfitChartService } from './profit-chart.service';
+import { PoolNetspaceChartService } from './pool-netspace-chart.service';
 import { UserService } from './users.service';
 
 const SERVICES = [
   PeriodsService,
-  ProfitChartService,
+  PoolNetspaceChartService,
   UserService,
 ];
 

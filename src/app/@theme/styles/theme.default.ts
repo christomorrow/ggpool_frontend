@@ -191,7 +191,7 @@ export const DEFAULT_THEME = {
       thirdShadowLineDarkBg: 'rgba(0, 0, 0, 0)',
     },
 
-    profit: {
+    poolNetspace: {
       bg: baseThemeVariables.bg,
       textColor: baseThemeVariables.fgText,
       axisLineColor: baseThemeVariables.border4,

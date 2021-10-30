@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { PeriodsService } from './periods.service';
-import { ProfitChart, ProfitChartData } from '../data/profit-chart';
+import { PoolNetspaceChart, PoolNetspaceChartData } from '../data/pool-netspace-chart';
 
 @Injectable()
-export class ProfitChartService extends ProfitChartData {
+export class PoolNetspaceChartService extends PoolNetspaceChartData {
 
   private year = [
     '2012',
@@ -26,7 +26,7 @@ export class ProfitChartService extends ProfitChartData {
     };
   }
 
-  private getDataForWeekPeriod(): ProfitChart {
+  private getDataForWeekPeriod(): PoolNetspaceChart {
     const nPoint = this.period.getWeeks().length;
 
     return {
@@ -39,7 +39,7 @@ export class ProfitChartService extends ProfitChartData {
     };
   }
 
-  private getDataForMonthPeriod(): ProfitChart {
+  private getDataForMonthPeriod(): PoolNetspaceChart {
     const nPoint = this.period.getMonths().length;
 
     return {
@@ -52,7 +52,7 @@ export class ProfitChartService extends ProfitChartData {
     };
   }
 
-  private getDataForYearPeriod(): ProfitChart {
+  private getDataForYearPeriod(): PoolNetspaceChart {
     const nPoint = this.year.length;
 
     return {
@@ -71,7 +71,7 @@ export class ProfitChartService extends ProfitChartData {
     });
   }
 
-  getProfitChartData(period: string): ProfitChart {
+  getPoolNetspaceChartData(period: string): PoolNetspaceChart {
     return this.data[period];
   }
 }
