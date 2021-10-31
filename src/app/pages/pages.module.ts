@@ -8,6 +8,7 @@ import { PagesRoutingModule } from './pages-routing.module';
 import { MiscellaneousModule } from './miscellaneous/miscellaneous.module';
 
 import { StatisticsModule } from './statistics/statistics.module';
+import { LeaderboardModule } from './leaderboard/leaderboard.module';
 
 @NgModule({
   imports: [
