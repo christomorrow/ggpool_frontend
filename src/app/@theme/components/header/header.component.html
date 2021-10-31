@@ -1,18 +1,18 @@
 <div class="header-container">
   <div class="logo-container">
-    <a (click)="toggleSidebar()" href="#" class="sidebar-toggle">
-      <nb-icon icon="menu-2-outline"></nb-icon>
-    </a>
-    <a class="logo" href="#" (click)="navigateHome()">ngx-<span>admin</span></a>
+    <a class="logo" href="#" (click)="navigateHome()">GG Pool</a>
   </div>
-  <nb-select [selected]="currentTheme" (selectedChange)="changeTheme($event)" status="primary">
-    <nb-option *ngFor="let theme of themes" [value]="theme.value"> {{ theme.name }}</nb-option>
-  </nb-select>
+  <a class="logo" [routerLink]="['/pages/dashboard']">Home</a>
+  <a class="logo" [routerLink]="['/pages/leaderboard']">Leaderboard</a>
+  <a class="logo" [routerLink]="['/pages/statistics']">Statistics</a>
 </div>
 
 <div class="header-container">
-  <nb-actions size="small">
+  <nb-select [selected]="currentTheme" (selectedChange)="changeTheme($event)" status="primary">
+    <nb-option *ngFor="let theme of themes" [value]="theme.value"> {{ theme.name }}</nb-option>
+  </nb-select>
 
+  <nb-actions size="small">
     <nb-action class="control-item">
       <nb-search type="rotate-layout"></nb-search>
     </nb-action>

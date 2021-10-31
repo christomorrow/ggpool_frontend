@@ -33,6 +33,14 @@ Focus on where we are using the custom HTML element `<ngx-one-column-layout>`. T
 
 In `./src/app/@theme/layouts/one-column/one-column.layout.ts` you will find that it defines `selector: 'ngx-one-column-layout'`. Its corresponding template will by default be using the custom HTML element `<nb-sidebar></nb-sidebar>`. You can remove this if you want to get rid of the side menu.
 
+# Template Hierarchy Notes (from before cleanup of <nb-menu> usage)
+
+ngx-one-column-layout => 
+	nb-menu (left sidebar)
+	router-outlet (middle main page)
+
+select="nb-menu"  // means that child using <nb-menu> can project its data to the parent using "select"
+
 # Adding your first UI component
 
 At the time of this writing, we will use the following folder conventions:
