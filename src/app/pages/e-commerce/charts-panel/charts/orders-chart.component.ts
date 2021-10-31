@@ -24,7 +24,7 @@ export class OrdersChartComponent implements AfterViewInit, OnDestroy, OnChanges
 
   private alive = true;
 
-  echartsIntance: any;
+  echartsInstance: any;
   option: any;
 
   ngOnChanges(): void {
@@ -289,15 +289,15 @@ export class OrdersChartComponent implements AfterViewInit, OnDestroy, OnChanges
   }
 
   onChartInit(echarts) {
-    this.echartsIntance = echarts;
+    this.echartsInstance = echarts;
   }
 
   resizeChart() {
-    if (this.echartsIntance) {
+    if (this.echartsInstance) {
       // Fix recalculation chart size
       // TODO: investigate more deeply
       setTimeout(() => {
-        this.echartsIntance.resize();
+        this.echartsInstance.resize();
       }, 0);
     }
   }

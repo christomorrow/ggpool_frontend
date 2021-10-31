@@ -19,7 +19,7 @@ export class StatsAreaChartComponent implements AfterViewInit, OnDestroy {
 
   @Input() points: number[];
 
-  echartsIntance: any;
+  echartsInstance: any;
   option: any = {};
 
   constructor(private theme: NbThemeService,
@@ -157,12 +157,12 @@ export class StatsAreaChartComponent implements AfterViewInit, OnDestroy {
   }
 
   onChartInit(echarts) {
-    this.echartsIntance = echarts;
+    this.echartsInstance = echarts;
   }
 
   resizeChart() {
-    if (this.echartsIntance) {
-      this.echartsIntance.resize();
+    if (this.echartsInstance) {
+      this.echartsInstance.resize();
     }
   }
 

@@ -23,7 +23,7 @@ export class ElectricityChartComponent implements AfterViewInit, OnDestroy {
   @Input() data: ElectricityChart[];
 
   option: any;
-  echartsIntance: any;
+  echartsInstance: any;
 
   constructor(private theme: NbThemeService,
               private layoutService: LayoutService) {
@@ -183,12 +183,12 @@ export class ElectricityChartComponent implements AfterViewInit, OnDestroy {
   }
 
   onChartInit(echarts) {
-    this.echartsIntance = echarts;
+    this.echartsInstance = echarts;
   }
 
   resizeChart() {
-    if (this.echartsIntance) {
-      this.echartsIntance.resize();
+    if (this.echartsInstance) {
+      this.echartsInstance.resize();
     }
   }
 

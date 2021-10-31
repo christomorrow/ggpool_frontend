@@ -19,7 +19,7 @@ export class ProfitChartComponent implements AfterViewInit, OnDestroy, OnChanges
 
   private alive = true;
 
-  echartsIntance: any;
+  echartsInstance: any;
   options: any = {};
 
   constructor(private theme: NbThemeService,
@@ -32,7 +32,7 @@ export class ProfitChartComponent implements AfterViewInit, OnDestroy, OnChanges
   }
 
   ngOnChanges(): void {
-    if (this.echartsIntance) {
+    if (this.echartsInstance) {
       this.updateProfitChartOptions(this.profitChartData);
     }
   }
@@ -163,7 +163,7 @@ export class ProfitChartComponent implements AfterViewInit, OnDestroy, OnChanges
     const options = this.options;
     const series = this.getNewSeries(options.series, profitChartData.data);
 
-    this.echartsIntance.setOption({
+    this.echartsInstance.setOption({
       series: series,
       xAxis: {
         data: this.profitChartData.chartLabel,
@@ -181,15 +181,15 @@ export class ProfitChartComponent implements AfterViewInit, OnDestroy, OnChanges
   }
 
   onChartInit(echarts) {
-    this.echartsIntance = echarts;
+    this.echartsInstance = echarts;
   }
 
   resizeChart() {
-    if (this.echartsIntance) {
+    if (this.echartsInstance) {
       // Fix recalculation chart size
       // TODO: investigate more deeply
       setTimeout(() => {
-        this.echartsIntance.resize();
+        this.echartsInstance.resize();
       }, 0);
     }
   }

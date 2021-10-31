@@ -17,7 +17,7 @@ export class ECommerceVisitorsStatisticsComponent implements AfterViewInit, OnDe
 
   option: any = {};
   chartLegend: { iconColor: string; title: string }[];
-  echartsIntance: any;
+  echartsInstance: any;
 
   constructor(private theme: NbThemeService,
               private layoutService: LayoutService) {
@@ -200,12 +200,12 @@ export class ECommerceVisitorsStatisticsComponent implements AfterViewInit, OnDe
   }
 
   onChartInit(echarts) {
-    this.echartsIntance = echarts;
+    this.echartsInstance = echarts;
   }
 
   resizeChart() {
-    if (this.echartsIntance) {
-      this.echartsIntance.resize();
+    if (this.echartsInstance) {
+      this.echartsInstance.resize();
     }
   }
 

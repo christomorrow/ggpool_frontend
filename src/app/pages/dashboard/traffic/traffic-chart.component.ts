@@ -22,7 +22,7 @@ export class TrafficChartComponent implements AfterViewInit, OnDestroy {
   type = 'month';
   types = ['week', 'month', 'year'];
   option: any = {};
-  echartsIntance: any;
+  echartsInstance: any;
 
   constructor(private theme: NbThemeService,
               private layoutService: LayoutService) {
@@ -159,12 +159,12 @@ export class TrafficChartComponent implements AfterViewInit, OnDestroy {
   }
 
   onChartInit(echarts) {
-    this.echartsIntance = echarts;
+    this.echartsInstance = echarts;
   }
 
   resizeChart() {
-    if (this.echartsIntance) {
-      this.echartsIntance.resize();
+    if (this.echartsInstance) {
+      this.echartsInstance.resize();
     }
   }
 

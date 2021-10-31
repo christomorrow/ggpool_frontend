@@ -27,7 +27,7 @@ export class ECommerceVisitorsAnalyticsChartComponent implements AfterViewInit, 
 
   option: any;
   themeSubscription: any;
-  echartsIntance: any;
+  echartsInstance: any;
 
   constructor(private theme: NbThemeService,
               private layoutService: LayoutService) {
@@ -220,12 +220,12 @@ export class ECommerceVisitorsAnalyticsChartComponent implements AfterViewInit, 
   }
 
   onChartInit(echarts) {
-    this.echartsIntance = echarts;
+    this.echartsInstance = echarts;
   }
 
   resizeChart() {
-    if (this.echartsIntance) {
-      this.echartsIntance.resize();
+    if (this.echartsInstance) {
+      this.echartsInstance.resize();
     }
   }
 

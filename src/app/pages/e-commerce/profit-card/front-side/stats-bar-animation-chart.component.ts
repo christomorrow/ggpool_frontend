@@ -22,7 +22,7 @@ export class StatsBarAnimationChartComponent implements AfterViewInit, OnDestroy
     secondLine: [],
   };
 
-  echartsIntance: any;
+  echartsInstance: any;
   options: any = {};
 
   constructor(private theme: NbThemeService,
@@ -138,12 +138,12 @@ export class StatsBarAnimationChartComponent implements AfterViewInit, OnDestroy
   }
 
   onChartInit(echarts) {
-    this.echartsIntance = echarts;
+    this.echartsInstance = echarts;
   }
 
   resizeChart() {
-    if (this.echartsIntance) {
-      this.echartsIntance.resize();
+    if (this.echartsInstance) {
+      this.echartsInstance.resize();
     }
   }
 
