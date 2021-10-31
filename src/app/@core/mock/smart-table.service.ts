@@ -45,7 +45,7 @@ export class SmartTableService extends SmartTableData {
       points: 292123,
       joined: '13 weeks ago',
     },
-  ]
+  ];
 
   getData() {
     return this.data;
