@@ -9,10 +9,11 @@ import { AnalyticsService, LayoutService, SeoService } from './utils';
 
 import { UserData } from './data/users';
 import { SmartTableData } from './data/smart-table';
-import { PoolNetspaceChartData } from './data/pool-netspace-chart';
 
 import { UserService } from './mock/users.service';
 import { SmartTableService } from './mock/smart-table.service';
+
+import { provideGGChartData } from './data/gg-chart';
 import { PoolNetspaceChartService } from './mock/pool-netspace-chart.service';
 
 import { MockDataModule } from './mock/mock-data.module';
@@ -38,7 +39,7 @@ const socialLinks = [
 const DATA_SERVICES = [
   { provide: UserData, useClass: UserService },
   { provide: SmartTableData, useClass: SmartTableService },
-  { provide: PoolNetspaceChartData, useClass: PoolNetspaceChartService },
+  provideGGChartData(PoolNetspaceChartService),
 ];
 
 export class NbSimpleRoleProvider extends NbRoleProvider {

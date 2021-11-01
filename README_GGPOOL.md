@@ -35,9 +35,11 @@ In `./src/app/@theme/layouts/one-column/one-column.layout.ts` you will find that
 
 # Template Hierarchy Notes (from before cleanup of <nb-menu> usage)
 
-ngx-one-column-layout => 
-	nb-menu (left sidebar)
-	router-outlet (middle main page)
+=> ngx-one-column-layout
+
+==> nb-menu (left sidebar)
+
+==> router-outlet (middle main page)
 
 select="nb-menu"  // means that child using <nb-menu> can project its data to the parent using "select"
 
@@ -78,4 +80,10 @@ The template that makes the association between the two above is:
 
 # Modify CSS theme classnames
 
-In **app/@theme/styles/*.ts**, there are a bunch of CSS classnames defined. One of then that we need to watch out for is `profit` because e were using the `ProfitChartData` as the primary example for our first custom component. Although we have renamed the file names, class names, method names, etc..., we haven't changed the named of the associated CSS classnames yet.
+In **app/@theme/styles/*.ts**, there are a bunch of CSS classnames defined. One of then that we need to watch out for is `profit` because we were using the `ProfitChartData` as the primary example for our first custom component. Although we have renamed the file names, class names, method names, etc..., we haven't changed the named of the associated CSS classnames yet.
+
+# Cleanup Required
+
+Our prototype code has a lot of simulation code that needs to be cleaned up.
+
+For instance, our components were based off the ngx-admin examples that tried to mimic an HTTP request to fetch data to load into some table or chart. In order to make it feel like it took some time, artificial delays were put into the code. We need to make sure that such code is removed.

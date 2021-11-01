@@ -17,8 +17,7 @@ import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 import { ThemeModule } from '../../@theme/theme.module';
 
 import { StatisticsComponent } from './statistics.component';
-import { StatisticsChartsComponent } from './statistics-charts/statistics-charts.component';
-import { PoolNetspaceChartComponent } from './statistics-charts/charts/pool-netspace-chart.component';
+import { PoolNetspaceChartComponent } from './charts/pool-netspace-chart.component';
 
 @NgModule({
   imports: [
@@ -38,7 +37,6 @@ import { PoolNetspaceChartComponent } from './statistics-charts/charts/pool-nets
   ],
   declarations: [
     StatisticsComponent,
-    StatisticsChartsComponent,
     PoolNetspaceChartComponent,
   ],
   providers: [
