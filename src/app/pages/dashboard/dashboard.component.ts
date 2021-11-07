@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {LocalDataSource } from 'ng2-smart-table';
 
 import { GGPoolApiService } from '../../@core/service/ggpool-api.service';
-import { RecentlyFarmedItem } from '../../@core/data/ggpool-api-types';
+import { FarmedBlock } from '../../@core/data/ggpool-api-types';
 
 @Component({
   selector: 'ngx-dashboard', // This can be anything or removed
@@ -16,8 +16,8 @@ export class DashboardComponent implements OnInit {
   constructor(private apiService: GGPoolApiService) {}
 
   ngOnInit() {
-    this.apiService.getRecentlyFarmed()
-      .subscribe((table: RecentlyFarmedItem[]) => {
+    this.apiService.getRecentlyFarmedTable()
+      .subscribe((table: FarmedBlock[]) => {
         this.recentlyFarmedTableSource.load(table);
       });
   }

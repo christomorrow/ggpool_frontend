@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { LocalDataSource } from 'ng2-smart-table';
 
 import { GGPoolApiService } from '../../@core/service/ggpool-api.service';
-import { LeaderboardItem } from '../../@core/data/ggpool-api-types';
+import { Leader } from '../../@core/data/ggpool-api-types';
 
 @Component({
   selector: 'ngx-leaderboard',  // This can be anything or removed
@@ -16,8 +16,8 @@ export class LeaderboardComponent implements OnInit {
   constructor(private apiService: GGPoolApiService) {}
 
   ngOnInit() {
-    this.apiService.getLeaderboard()
-      .subscribe((table: LeaderboardItem[]) => {
+    this.apiService.getLeaderboardTable()
+      .subscribe((table: Leader[]) => {
         this.leaderboardTableSource.load(table);
       });
   }
