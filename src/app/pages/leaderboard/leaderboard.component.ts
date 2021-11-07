@@ -11,18 +11,18 @@ import { LeaderboardItem } from '../../@core/data/ggpool-api-types';
 })
 export class LeaderboardComponent implements OnInit {
 
-  source: LocalDataSource = new LocalDataSource();
+  leaderboardTableSource: LocalDataSource = new LocalDataSource();
 
   constructor(private apiService: GGPoolApiService) {}
 
   ngOnInit() {
     this.apiService.getLeaderboard()
       .subscribe((table: LeaderboardItem[]) => {
-        this.source.load(table);
+        this.leaderboardTableSource.load(table);
       });
   }
 
-  settings = {
+  leaderboardTableSettings = {
     actions: {
         add: false,
         edit: false,
