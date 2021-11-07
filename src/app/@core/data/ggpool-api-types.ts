@@ -4,7 +4,7 @@ export interface RecentlyFarmedItem {
   block: number;
   coin_hash: string;
   farmer_id: string;
-  lucky: string;
+  luck: string;
   elapsed: string;
   amount: string;
 }

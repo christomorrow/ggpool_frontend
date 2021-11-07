@@ -35,7 +35,7 @@ def recently_farmed():
             'block': 23456,
             'coin_hash': 'some coin hash',
             'farmer_id': 'some farmer_id',
-            'lucky': 'some luck',
+            'luck': 'some luck',
             'elapsed': '1000 years ago',
             'amount': '0.0001 XCH',
         },

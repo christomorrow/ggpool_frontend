@@ -19,7 +19,6 @@ export class LeaderboardComponent implements OnInit {
     this.apiService.getLeaderboard()
       .subscribe((table: LeaderboardItem[]) => {
         this.source.load(table);
-        this.source.refresh();
       });
   }
 

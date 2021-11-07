@@ -80,3 +80,15 @@
     </nb-card>
   </div>
 </div>
+
+<nb-card>
+  <nb-card-header>
+    Recently Farmed Chia
+  </nb-card-header>
+
+  <nb-card-body>
+    <ng2-smart-table [settings]="recentlyFarmedTableSettings" [source]="recentlyFarmedTableSource">
+    </ng2-smart-table>
+  </nb-card-body>
+</nb-card>
+
