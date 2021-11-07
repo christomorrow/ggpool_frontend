@@ -1,21 +1,26 @@
-import { Component } from '@angular/core';
-
+import { Component, OnInit } from '@angular/core';
 import { LocalDataSource } from 'ng2-smart-table';
 
-import { SmartTableData } from '../../@core/data/smart-table';
+import { GGPoolApiService } from '../../@core/service/ggpool-api.service';
+import { LeaderboardItem } from '../../@core/data/ggpool-api-types';
 
 @Component({
   selector: 'ngx-leaderboard',  // This can be anything or removed
   styleUrls: ['./leaderboard.component.scss'],
   templateUrl: './leaderboard.component.html',
 })
-export class LeaderboardComponent {
+export class LeaderboardComponent implements OnInit {
 
   source: LocalDataSource = new LocalDataSource();
 
-  constructor(private service: SmartTableData) {
-    const data = this.service.getData();
-    this.source.load(data);
+  constructor(private apiService: GGPoolApiService) {}
+
+  ngOnInit() {
+    this.apiService.getLeaderboard()
+      .subscribe((table: LeaderboardItem[]) => {
+        this.source.load(table);
+        this.source.refresh();
+      });
   }
 
   settings = {
@@ -24,7 +29,7 @@ export class LeaderboardComponent {
         edit: false,
         delete: false,
     },
-    // 'filter' and 'sort' and column attributes defined in `ng2-smart-table`.
+    // 'filter' and 'sort' are column attributes defined in `ng2-smart-table`.
     columns: {
       rank: {
         title: 'Rank',
@@ -32,21 +37,15 @@ export class LeaderboardComponent {
         filter: false,
         sort: false,
       },
-      farmer: {
+      launcher_id: {
         title: 'Farmer',
         type: 'string',
         filter: false,
         sort: false,
       },
-      plotSize: {
+      size: {
         title: 'Plot Size',
         type: 'string',
-        filter: false,
-        sort: false,
-      },
-      difficulty: {
-        title: 'Difficulty',
-        type: 'number',
         filter: false,
         sort: false,
       },

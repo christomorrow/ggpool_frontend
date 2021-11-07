@@ -8,14 +8,12 @@ import { throwIfAlreadyLoaded } from './module-import-guard';
 import { AnalyticsService, LayoutService, SeoService } from './utils';
 
 import { UserData } from './data/users';
-import { SmartTableData } from './data/smart-table';
-
 import { UserService } from './mock/users.service';
-import { SmartTableService } from './mock/smart-table.service';
 
 import { provideGGChartData } from './data/gg-chart';
 import { PoolNetspaceChartService } from './mock/pool-netspace-chart.service';
 
+import { GGPoolApiModule } from './service/ggpool-api.module';
 import { MockDataModule } from './mock/mock-data.module';
 
 const socialLinks = [
@@ -38,7 +36,6 @@ const socialLinks = [
 
 const DATA_SERVICES = [
   { provide: UserData, useClass: UserService },
-  { provide: SmartTableData, useClass: SmartTableService },
   provideGGChartData(PoolNetspaceChartService),
 ];
 
@@ -51,6 +48,7 @@ export class NbSimpleRoleProvider extends NbRoleProvider {
 
 export const NB_CORE_PROVIDERS = [
   ...MockDataModule.forRoot().providers,
+  ...GGPoolApiModule.forRoot().providers,
   ...DATA_SERVICES,
   ...NbAuthModule.forRoot({
 
