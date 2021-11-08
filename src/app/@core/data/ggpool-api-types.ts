@@ -26,7 +26,7 @@ export interface PoolInfo {
   block_farmed_day: number;
   block_farmed_month: number;
   coin_per_tib: number;
-  total_farmed_block: TotalFarmedBlock;
+  total_farmed_blocks: TotalFarmedBlock[];
   pool_netspaces: Netspace[];
   farmed_blocks: FarmedBlock[];
 }
@@ -43,7 +43,7 @@ export interface Netspace {
 }
 
 export interface FarmedBlock {
-  block: number;
+  block: string;
   coin_hash: string;
   farmer_id: string;
   luck: string;
