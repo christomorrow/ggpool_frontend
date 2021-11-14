@@ -1,6 +1,21 @@
-<div echarts
-  [options]="option"
-  [merge]="option"
-  class="echart"
-  (chartInit)="onChartInit($event)">
-</div>
+<nb-card size="medium">
+  <nb-card-header>
+    <h3>Pool Netspace</h3>
+  </nb-card-header>
+
+  <nb-card-body>
+    <div class="chart-container">
+      <div class="chart-header">
+        <ngx-legend-chart [legendItems]="chartLegend"></ngx-legend-chart>
+      </div>
+
+      <div echarts
+        [options]="option"
+        [merge]="option"
+        class="echart"
+        (chartInit)="onChartInit($event)">
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+

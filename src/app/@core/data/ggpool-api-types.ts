@@ -11,7 +11,7 @@ export interface GlobalInfo {
 }
 
 export interface CoinPrice {
-  date: string;
+  date: Date;
   price: number;
 }
 
@@ -32,12 +32,12 @@ export interface PoolInfo {
 }
 
 export interface TotalFarmedBlock {
-  date: string;
+  date: Date;
   block: number;
 }
 
 export interface Netspace {
-  date: string;
+  date: Date;
   size: number;
   region: string;
 }
@@ -99,7 +99,7 @@ export interface Fees {
 }
 
 export interface PlotSize {
-  date: string;
+  date: Date;
   size: number;
   average: number;
 }
@@ -111,7 +111,7 @@ export interface Share {
 
 export interface BlockReward {
   block: number;
-  date: string;
+  date: Date;
   reward: number;
   share: number;
   fee: number;
@@ -119,18 +119,18 @@ export interface BlockReward {
 
 export interface BlockFound {
   block: number;
-  date: string;
+  date: Date;
   hash: string;
 }
 
 export interface Partial {
-  date: string;
+  date: Date;
   point: string;
   valid: boolean;
 }
 
 export interface Payout {
-  date: string;
+  date: Date;
   status: string;
   coin_id: string;
   block: number;

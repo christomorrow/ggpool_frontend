@@ -1,31 +1,29 @@
-import { AfterViewInit, Component, OnChanges, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnChanges, OnDestroy } from '@angular/core';
 import { NbThemeService } from '@nebular/theme';
 import { delay, takeWhile } from 'rxjs/operators';
 
 import { LayoutService } from '../../../@core/utils/layout.service';
 
-import { GGChart } from '../../../@core/data/gg-chart';
-import { PoolNetspaceChartService } from '../../../@core/mock/pool-netspace-chart.service';
+import { Netspace } from '../../../@core/data/ggpool-api-types';
+import { GGPoolApiService } from '../../../@core/service/ggpool-api.service';
 
 @Component({
   selector: 'ngx-pool-netspace-chart',
   styleUrls: ['./charts-common.component.scss'],
   templateUrl: './pool-netspace-chart.component.html',
 })
-export class PoolNetspaceChartComponent implements AfterViewInit, OnDestroy, OnChanges {
+export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges {
 
   private alive = true;
 
-  poolNetspaceChartData: GGChart;
-  period: string = 'week';
-  echartsIntance: any;
+  echartsInstance: any;
   option: any;
+  chartLegend: {iconColor: string; title: string}[];
 
-  constructor(private theme: NbThemeService,
+  constructor(private themeService: NbThemeService,
               private layoutService: LayoutService,
-              private poolNetspaceChartService: PoolNetspaceChartService) {
+              private apiService: GGPoolApiService) {
 
-    this.poolNetspaceChartData = this.poolNetspaceChartService.getGGChartData(this.period);
     this.layoutService.onSafeChangeLayoutSize()
       .pipe(
         takeWhile(() => this.alive),
@@ -35,36 +33,115 @@ export class PoolNetspaceChartComponent implements AfterViewInit, OnDestroy, OnC
 
   ngOnChanges(): void {
     if (this.option) {
-      this.updateGGChartOptions(this.poolNetspaceChartData);
+      this.option = { ...this.option };
     }
   }
 
-  ngAfterViewInit(): void {
-    this.theme.getJsTheme()
+  ngOnInit(): void {
+    this.themeService.getJsTheme()
       .pipe(
         takeWhile(() => this.alive),
-        delay(1),
       )
-      .subscribe(config => {
-        const eTheme: any = config.variables.poolNetspace;
+      .subscribe(theme => {
+        const eTheme: any = theme.variables.poolNetspace;
 
         this.setOptions(eTheme);
-        this.updateGGChartOptions(this.poolNetspaceChartData);
+
+        this.apiService.getPoolNetspaceChart()
+          .subscribe((poolNetspace: { [region: string]: Netspace[] }) => {
+
+            const regionDataPoints = {};
+
+            for (const region in poolNetspace) {
+
+              if (poolNetspace.hasOwnProperty(region)) {
+                const dataPoints: number[] = poolNetspace[region].reduce((accumulator, dataPoint) => {
+                  accumulator.push(dataPoint.size);
+                  return accumulator;
+                }, []);
+
+                regionDataPoints[region] = dataPoints;
+              }
+            }
+
+            const firstLine = this.getFirstLine(eTheme);
+            const secondLine = this.getSecondLine(eTheme);
+            const thirdLine = this.getThirdLine(eTheme);
+
+            firstLine['name'] = 'Global';
+            firstLine.data = regionDataPoints['Global'];
+            secondLine['name'] = 'Americas';
+            secondLine.data = regionDataPoints['Americas'];
+            thirdLine['name'] = 'Europe';
+            thirdLine.data = regionDataPoints['Europe'];
+
+            this.setLegend(eTheme, Object.keys(regionDataPoints));
+
+            this.option.xAxis.data = poolNetspace['Global'].reduce((accumulator, dataPoint) => {
+              accumulator.push(dataPoint.date);
+              return accumulator;
+            }, []);
+            this.option.series = [firstLine, secondLine, thirdLine];
+
+            /*
+	     * You are required to change the reference of what this variable is pointing to in order
+	     * for echarts to detect changes. Changing elements within the object will not be detected.
+	     */
+
+            this.option = { ...this.option };
+          });
       });
+  }
+
+  setLegend(theme, regions: string[]) {
+    const legendColors = [
+      theme.firstAreaGradFrom,
+      theme.secondAreaGradFrom,
+      theme.thirdAreaGradFrom,
+    ];
+
+    /*
+     * We want the `Global` region to be first so that we can apply the firstLine CSS theme to it. The
+     * firstLine CSS theme is a little bit different than the others because it shows an area_under_the_curve.
+     */
+
+    regions.sort((first, second) => {
+      if (first === 'Global') {
+        return -1;
+      }
+      if (second === 'Global') {
+        return 1;
+      }
+      return first.localeCompare(second);
+    });
+
+    this.chartLegend = regions.reduce((accumulator, region, index) => {
+      accumulator.push({
+        title: region,
+        iconColor: legendColors[index],
+      });
+
+      return accumulator;
+    }, []);
   }
 
   setOptions(eTheme) {
     this.option = {
+      renderer: 'svg',
       grid: {
         left: 40,
         top: 20,
-        right: 0,
-        bottom: 40,
+        right: 20,
+        bottom: 50,
       },
       tooltip: {
-        trigger: 'item',
+        trigger: 'axis',
+        position: (point, params, dom, rect, size) => {
+          // fixed at top
+          return [point[0], '10%'];
+        },
         axisPointer: {
-          type: 'line',
+          type: 'cross',
           lineStyle: {
             color: eTheme.tooltipLineColor,
             width: eTheme.tooltipLineWidth,
@@ -75,13 +152,9 @@ export class PoolNetspaceChartComponent implements AfterViewInit, OnDestroy, OnC
           fontSize: eTheme.tooltipFontSize,
           fontWeight: eTheme.tooltipFontWeight,
         },
-        position: 'top',
         backgroundColor: eTheme.tooltipBg,
         borderColor: eTheme.tooltipBorderColor,
         borderWidth: 1,
-        formatter: (params) => {
-          return Math.round(parseInt(params.value, 10));
-        },
         extraCssText: eTheme.tooltipExtraCss,
       },
       xAxis: {
@@ -95,6 +168,7 @@ export class PoolNetspaceChartComponent implements AfterViewInit, OnDestroy, OnC
         axisLabel: {
           color: eTheme.axisTextColor,
           fontSize: eTheme.axisFontSize,
+          interval: 1, // TODO: Experiment with X-Axis name display interval
         },
         axisLine: {
           lineStyle: {
@@ -128,12 +202,14 @@ export class PoolNetspaceChartComponent implements AfterViewInit, OnDestroy, OnC
         },
       },
       series: [
-        this.getFirstLine(eTheme),
-        this.getSecondLine(eTheme),
-        this.getThirdLine(eTheme),
       ],
     };
   }
+
+  /*
+   * Use getFirstLine for the 'Global' netspace that is a sum of all the other regions per day.
+   * The display for the first line is an area_under_the_curve chart.
+   */
 
   getFirstLine(eTheme) {
     return {
@@ -257,18 +333,6 @@ export class PoolNetspaceChartComponent implements AfterViewInit, OnDestroy, OnC
     };
   }
 
-  updateGGChartOptions(poolNetspaceChartData: GGChart) {
-    const options = this.option;
-    const series = this.getNewSeries(options.series, poolNetspaceChartData.data);
-    const xAxis = this.getNewXAxis(options.xAxis, poolNetspaceChartData.chartLabel);
-
-    this.option = {
-      ...options,
-      xAxis,
-      series,
-    };
-  }
-
   getNewSeries(series, data: number[][]) {
     return series.map((line, index) => {
       return {
@@ -286,15 +350,15 @@ export class PoolNetspaceChartComponent implements AfterViewInit, OnDestroy, OnC
   }
 
   onChartInit(echarts) {
-    this.echartsIntance = echarts;
+    this.echartsInstance = echarts;
   }
 
   resizeChart() {
-    if (this.echartsIntance) {
+    if (this.echartsInstance) {
       // Fix recalculation chart size
       // TODO: investigate more deeply
       setTimeout(() => {
-        this.echartsIntance.resize();
+        this.echartsInstance.resize();
       }, 0);
     }
   }

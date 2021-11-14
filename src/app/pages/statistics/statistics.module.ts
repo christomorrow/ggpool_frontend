@@ -16,6 +16,8 @@ import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 
 import { ThemeModule } from '../../@theme/theme.module';
 
+import { ECommerceLegendChartComponent } from '../e-commerce//legend-chart/legend-chart.component';
+
 import { StatisticsComponent } from './statistics.component';
 import { PoolNetspaceChartComponent } from './charts/pool-netspace-chart.component';
 
@@ -36,6 +38,7 @@ import { PoolNetspaceChartComponent } from './charts/pool-netspace-chart.compone
     LeafletModule,
   ],
   declarations: [
+    ECommerceLegendChartComponent,
     StatisticsComponent,
     PoolNetspaceChartComponent,
   ],
