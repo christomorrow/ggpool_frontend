@@ -26,6 +26,7 @@ export interface PoolInfo {
   block_farmed_day: number;
   block_farmed_month: number;
   coin_per_tib: number;
+  pool_netspace: number;
   total_farmed_blocks: TotalFarmedBlock[];
   pool_netspaces: Netspace[];
   farmed_blocks: FarmedBlock[];
@@ -47,7 +48,7 @@ export interface FarmedBlock {
   coin_hash: string;
   farmer_id: string;
   luck: string;
-  elapsed: string;
+  date: Date;
   amount: number;
 }
 
@@ -64,7 +65,7 @@ export interface Leader {
   launcher_id: string;
   size: number;
   points: number;
-  joined: string;
+  joined: Date;
 }
 
 /*
@@ -87,10 +88,8 @@ export interface FarmerInfo {
   shares: Share[];
   partials: Partial[];
   payouts: Payout[];
-
-  // TODO: Commenting out for now until we know for this this will be here.
-  // plot_sizes: PlotSize[];
-  // num_harvester: number;
+  plot_sizes: PlotSize[];
+  num_harvester: number;
 }
 
 export interface Fees {
