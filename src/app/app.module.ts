@@ -22,10 +22,10 @@ import {
 } from '@nebular/theme';
 
 import { ChartsModule } from './charts/charts.module';
-import { TablesModule } from './tables/tables.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { LeaderboardModule } from './leaderboard/leaderboard.module';
 import { StatisticsModule } from './statistics/statistics.module';
+import { FarmerInfoModule } from './farmer-info/farmer-info.module';
 
 @NgModule({
   declarations: [AppComponent],
@@ -46,10 +46,10 @@ import { StatisticsModule } from './statistics/statistics.module';
     CoreModule.forRoot(),
     ThemeModule.forRoot(),
     ChartsModule,
-    TablesModule,
     DashboardModule,
     LeaderboardModule,
     StatisticsModule,
+    FarmerInfoModule,
   ],
   bootstrap: [AppComponent],
 })

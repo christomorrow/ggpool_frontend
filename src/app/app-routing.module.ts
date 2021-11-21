@@ -12,6 +12,7 @@ import {
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { LeaderboardComponent } from './leaderboard/leaderboard.component';
 import { StatisticsComponent } from './statistics/statistics.component';
+import { FarmerInfoPublicComponent } from './farmer-info/farmer-info-public/farmer-info-public.component';
 
 export const routes: Routes = [
   {
@@ -25,6 +26,10 @@ export const routes: Routes = [
   {
     path: 'statistics',
     component: StatisticsComponent,
+  },
+  {
+    path: 'farmer/:farmer_id',
+    component: FarmerInfoPublicComponent,
   },
   {
     path: 'auth',

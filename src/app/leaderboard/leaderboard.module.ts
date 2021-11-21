@@ -16,7 +16,6 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 
 import { ThemeModule } from '../@theme/theme.module';
-import { TablesModule } from '../tables/tables.module';
 
 import { LeaderboardComponent } from './leaderboard.component';
 
@@ -24,7 +23,6 @@ import { LeaderboardComponent } from './leaderboard.component';
 @NgModule({
   imports: [
     ThemeModule,
-    TablesModule,
     NbCardModule,
     NbUserModule,
     NbButtonModule,

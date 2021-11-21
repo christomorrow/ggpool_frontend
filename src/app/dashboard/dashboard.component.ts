@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import {LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'ng2-smart-table';
 
 import { GGPoolApiService } from '../@core/service/ggpool-api.service';
 import { FarmedBlock } from '../@core/data/ggpool-api-types';
+import { TableAnchorCellComponent } from './table/table-anchor-cell.component';
 
 @Component({
   selector: 'ngx-dashboard', // This can be anything or removed
@@ -32,37 +33,38 @@ export class DashboardComponent implements OnInit {
     columns: {
       block: {
         title: 'Block #',
-        type: 'number',
+        type: 'text',
         filter: false,
         sort: false,
       },
       coin_hash: {
         title: 'Coin Hash',
-        type: 'string',
+        type: 'text',
         filter: false,
         sort: false,
       },
       farmer_id: {
         title: 'Farmer',
-        type: 'string',
+        type: 'custom',
         filter: false,
         sort: false,
+        renderComponent: TableAnchorCellComponent,
       },
       luck: {
         title: 'Luck',
-        type: 'number',
+        type: 'text',
         filter: false,
         sort: false,
       },
       elapsed: {
         title: 'Date',
-        type: 'string',
+        type: 'text',
         filter: false,
         sort: false,
       },
       amount: {
         title: 'Reward',
-        type: 'string',
+        type: 'text',
         filter: false,
         sort: false,
       },

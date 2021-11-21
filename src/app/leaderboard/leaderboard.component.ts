@@ -32,31 +32,31 @@ export class LeaderboardComponent implements OnInit {
     columns: {
       rank: {
         title: 'Rank',
-        type: 'number',
+        type: 'text',
         filter: false,
         sort: false,
       },
       launcher_id: {
         title: 'Farmer',
-        type: 'string',
+        type: 'text',
         filter: false,
         sort: false,
       },
       size: {
         title: 'Plot Size',
-        type: 'string',
+        type: 'text',
         filter: false,
         sort: false,
       },
       points: {
         title: 'Points',
-        type: 'number',
+        type: 'text',
         filter: false,
         sort: false,
       },
       joined: {
         title: 'Joined',
-        type: 'string',
+        type: 'text',
         filter: false,
         sort: false,
       },
