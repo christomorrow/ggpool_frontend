@@ -9,11 +9,22 @@ import {
   NbResetPasswordComponent,
 } from '@nebular/auth';
 
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { LeaderboardComponent } from './leaderboard/leaderboard.component';
+import { StatisticsComponent } from './statistics/statistics.component';
+
 export const routes: Routes = [
   {
-    path: 'pages',
-    loadChildren: () => import('./pages/pages.module')
-      .then(m => m.PagesModule),
+    path: '',
+    component: DashboardComponent,
+  },
+  {
+    path: 'leaderboard',
+    component: LeaderboardComponent,
+  },
+  {
+    path: 'statistics',
+    component: StatisticsComponent,
   },
   {
     path: 'auth',
@@ -45,8 +56,7 @@ export const routes: Routes = [
       },
     ],
   },
-  { path: '', redirectTo: 'pages', pathMatch: 'full' },
-  { path: '**', redirectTo: 'pages' },
+  { path: '**', redirectTo: '' },
 ];
 
 const config: ExtraOptions = {

@@ -21,6 +21,12 @@ import {
   NbWindowModule,
 } from '@nebular/theme';
 
+import { ChartsModule } from './charts/charts.module';
+import { TablesModule } from './tables/tables.module';
+import { DashboardModule } from './dashboard/dashboard.module';
+import { LeaderboardModule } from './leaderboard/leaderboard.module';
+import { StatisticsModule } from './statistics/statistics.module';
+
 @NgModule({
   declarations: [AppComponent],
   imports: [
@@ -39,6 +45,11 @@ import {
     }),
     CoreModule.forRoot(),
     ThemeModule.forRoot(),
+    ChartsModule,
+    TablesModule,
+    DashboardModule,
+    LeaderboardModule,
+    StatisticsModule,
   ],
   bootstrap: [AppComponent],
 })

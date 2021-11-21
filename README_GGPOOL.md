@@ -25,8 +25,6 @@ Almost all examples I found documented online always follow the above pattern. T
 export class GrandChildOne {}
 ```
 
-However, once the `nebular` UI framework comes into the picture, these above expectations are broken. You can see this happening if you look into the implementation of `./src/app/pages/pages.component.ts`. You will see that it is trying to inject HTML into the `selector: 'ngx-pages'`. However, you will not find the custom HTML element `<ngx-pages>` defined anywhere in this repository. I have also checked all the external dependencies inside `./node_modules/..`. to see if one of them is injecting `<ngx-pages>`. None of them are. You will notice that if you completely change the value in `selector: 'ngx-pages'` to some random string or completely remove the field that the UI will still build and display correctly. There is some abstraction going on that I do not understand and I feel that it is quite important to understand this in order to effectively use this UI framework to its full potential.
-
 # Where to start looking
 
 Focus on where we are using the custom HTML element `<ngx-one-column-layout>`. This is where all the abstraction starts and magic starts happening.

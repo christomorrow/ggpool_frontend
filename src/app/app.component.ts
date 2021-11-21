@@ -9,7 +9,11 @@ import { SeoService } from './@core/utils/seo.service';
 
 @Component({
   selector: 'ngx-app',
-  template: '<router-outlet></router-outlet>',
+  template: `
+    <ngx-one-column-layout>
+      <router-outlet></router-outlet>
+    </ngx-one-column-layout>
+  `,
 })
 export class AppComponent implements OnInit {
 
