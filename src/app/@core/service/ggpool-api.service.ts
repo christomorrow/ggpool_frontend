@@ -1,10 +1,12 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, PartialObserver } from 'rxjs';
+import { Observable } from 'rxjs';
+import { shareReplay } from 'rxjs/operators';
 import { map } from 'rxjs/operators';
 
 import {
   GGPoolApiFetch, GlobalInfo, PoolInfo, FarmerInfo, FarmedBlock, Leaderboard, Leader, Netspace,
+  TotalFarmedBlock,
 } from '../data/ggpool-api-types';
 
 export class GGPoolApiEndpoint {
@@ -17,6 +19,11 @@ export class GGPoolApiEndpoint {
 @Injectable()
 export class GGPoolApiService implements GGPoolApiFetch {
 
+  globalInfo: Observable<GlobalInfo>;
+  poolInfo: Observable<PoolInfo>;
+  farmerInfo: Observable<FarmerInfo>;
+  leaderboard: Observable<Leaderboard>;
+
   constructor(private http: HttpClient) {}
 
   /*
@@ -24,19 +31,35 @@ export class GGPoolApiService implements GGPoolApiFetch {
    */
 
   getGlobalInfo(): Observable<GlobalInfo> {
-    return this.http.get<GlobalInfo>(GGPoolApiEndpoint.globalInfo);
+    if (!this.globalInfo) {
+      this.globalInfo = this.http.get<GlobalInfo>(GGPoolApiEndpoint.globalInfo)
+        .pipe(shareReplay(1));
+    }
+    return this.globalInfo;
   }
 
   getPoolInfo(): Observable<PoolInfo> {
-    return this.http.get<PoolInfo>(GGPoolApiEndpoint.poolInfo);
+    if (!this.poolInfo) {
+      this.poolInfo = this.http.get<PoolInfo>(GGPoolApiEndpoint.poolInfo)
+        .pipe(shareReplay(1));
+    }
+    return this.poolInfo;
   }
 
   getFarmerInfo(): Observable<FarmerInfo> {
-    return this.http.get<FarmerInfo>(GGPoolApiEndpoint.farmerInfo);
+    if (!this.farmerInfo) {
+      this.farmerInfo = this.http.get<FarmerInfo>(GGPoolApiEndpoint.farmerInfo)
+        .pipe(shareReplay(1));
+    }
+    return this.farmerInfo;
   }
 
   getLeaderboard(): Observable<Leaderboard> {
-    return this.http.get<Leaderboard>(GGPoolApiEndpoint.leaderboard);
+    if (!this.leaderboard) {
+      this.leaderboard = this.http.get<Leaderboard>(GGPoolApiEndpoint.leaderboard)
+        .pipe(shareReplay(1));
+    }
+    return this.leaderboard;
   }
 
   /*
@@ -108,6 +131,13 @@ export class GGPoolApiService implements GGPoolApiFetch {
 
           return netspaceByRegion;
         }),
+      );
+  }
+
+  getBlocksFarmedChart(): Observable<TotalFarmedBlock[]> {
+    return this.getPoolInfo()
+      .pipe(
+        map((poolInfo: PoolInfo) => poolInfo.total_farmed_blocks),
       );
   }
 }

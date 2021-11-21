@@ -55,6 +55,7 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
             for (const region in poolNetspace) {
 
               if (poolNetspace.hasOwnProperty(region)) {
+
                 const dataPoints: number[] = poolNetspace[region].reduce((accumulator, dataPoint) => {
                   accumulator.push(dataPoint.size);
                   return accumulator;
@@ -78,7 +79,8 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
             this.setLegend(eTheme, Object.keys(regionDataPoints));
 
             this.option.xAxis.data = poolNetspace['Global'].reduce((accumulator, dataPoint) => {
-              accumulator.push(dataPoint.date);
+              const yearMonthDay = new Date(dataPoint.date).toISOString().split('T')[0];
+              accumulator.push(yearMonthDay);
               return accumulator;
             }, []);
             this.option.series = [firstLine, secondLine, thirdLine];
@@ -168,7 +170,7 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
         axisLabel: {
           color: eTheme.axisTextColor,
           fontSize: eTheme.axisFontSize,
-          interval: 1, // TODO: Experiment with X-Axis name display interval
+          interval: 4, // TODO: Experiment with X-Axis name display interval
         },
         axisLine: {
           lineStyle: {
@@ -330,22 +332,6 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
         },
       },
       data: [],
-    };
-  }
-
-  getNewSeries(series, data: number[][]) {
-    return series.map((line, index) => {
-      return {
-        ...line,
-        data: data[index],
-      };
-    });
-  }
-
-  getNewXAxis(xAxis, chartLabel: string[]) {
-    return {
-      ...xAxis,
-      data: chartLabel,
     };
   }
 

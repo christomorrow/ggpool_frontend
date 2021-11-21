@@ -1,5 +1,7 @@
+import datetime
 import json
 import os
+import random
 
 from flask import Flask, send_from_directory
 
@@ -16,6 +18,14 @@ app = Flask(__name__, static_folder=ui_base_path,
 def index():
     return send_from_directory(app.static_folder, 'index.html')
 
+
+now = datetime.datetime.now()
+total_farmed_blocks = [
+    {
+        'date': (now - datetime.timedelta(30 - i)).isoformat(),
+        'block': random.randrange(20, 500)
+    } for i in range(0, 31)
+]
 
 @app.route('/api/pool_info')
 def pool_info():
@@ -82,16 +92,7 @@ def pool_info():
                 'amount': '0.0001 XCH',
             },
         ],
-        'farmed_blocks': [
-            {
-                'block': '23456',
-                'coin_hash': 'some coin hash',
-                'farmer_id': 'some farmer_id',
-                'luck': 'some luck',
-                'elapsed': '1000 years ago',
-                'amount': '0.0001 XCH',
-            },
-        ]
+        'total_farmed_blocks': total_farmed_blocks,
     })
 
 

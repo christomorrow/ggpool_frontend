@@ -1,0 +1,24 @@
+<nb-card size="medium">
+  <nb-card-header>
+    <h3>Blocks Found</h3>
+  </nb-card-header>
+
+  <nb-card-body>
+
+<!-- TODO: Figure out why adding this header causes the card to be scrollable
+    <div class="chart-header">
+      <ngx-legend-chart [legendItems]="chartLegend"></ngx-legend-chart>
+    </div>
+-->
+
+    <div class="chart-container">
+      <div echarts
+        [options]="option"
+        [merge]="option"
+        class="echart"
+        (chartInit)="onChartInit($event)">
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+

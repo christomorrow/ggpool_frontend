@@ -20,6 +20,7 @@ import { ECommerceLegendChartComponent } from '../e-commerce//legend-chart/legen
 
 import { StatisticsComponent } from './statistics.component';
 import { PoolNetspaceChartComponent } from './charts/pool-netspace-chart.component';
+import { BlocksFoundChartComponent } from './charts/blocks-found-chart.component';
 
 @NgModule({
   imports: [
@@ -41,6 +42,7 @@ import { PoolNetspaceChartComponent } from './charts/pool-netspace-chart.compone
     ECommerceLegendChartComponent,
     StatisticsComponent,
     PoolNetspaceChartComponent,
+    BlocksFoundChartComponent,
   ],
   providers: [
 
