@@ -82,6 +82,14 @@ In **app/@theme/styles/*.ts**, there are a bunch of CSS classnames defined. One 
 
 # Cleanup Required
 
-Our prototype code has a lot of simulation code that needs to be cleaned up.
-
-For instance, our components were based off the ngx-admin examples that tried to mimic an HTTP request to fetch data to load into some table or chart. In order to make it feel like it took some time, artificial delays were put into the code. We need to make sure that such code is removed.
+- **Figure our why the "Pool Netspace" chart legend color is not matching up.**
+- Remove authentication routes
+- Modify/Cleanup footer elements
+- Remove top-right navigation menu for "logged in user"
+- Finalize chart hover tooltip customization (ie. cross vs axis).
+- Do we need to make our tables sortable?
+- Figure out if we need to switch from ".logo" logo class for top navigation
+- Figure out why adding legend for "Statistics -> Blocks Found" table caused the card element to be scrollable
+- Figure out why the first element of ng2-smart-table is always highlighted on init
+- Go over TODO comments
+-- Pay special attention to that ones related to theming. If we want to switch up the colors for certain things when some selects a different "theme" from the top right navigation, then this is something we need to do.

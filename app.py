@@ -1,13 +1,14 @@
 import datetime
+import gzip
 import json
 import os
 import random
 
-from flask import Flask, send_from_directory
+from flask import Flask, send_from_directory, make_response
+from flask_compress import Compress
 
 
 ui_base_path = os.path.abspath('dist')
-#ui_static_path = os.path.join(ui_base_path, 'static')
 ui_static_path = ui_base_path
 
 app = Flask(__name__, static_folder=ui_base_path,
@@ -105,6 +106,19 @@ def leaderboard():
                 'size': '39.530 PiB',
                 'points': 546380,
                 'joined': '16 weeks ago',
+            },
+        ]
+    })
+
+
+@app.route('/api/farmer_info')
+def farmer_info():
+    return json.dumps({
+        'found_blocks': [
+            {
+                'date': '2021-11-21',
+                'block': '3',
+                'hash': 'somehash',
             },
         ]
     })

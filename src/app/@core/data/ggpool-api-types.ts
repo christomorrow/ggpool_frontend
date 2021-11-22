@@ -81,7 +81,7 @@ export interface FarmerInfo {
   discount: number;
   timestamp: string;
   total_paid_xch: number;
-  block_found: number;
+  found_blocks: FoundBlock[];
   block_rewards: BlockReward[];
   day_earning_xch: number;
   share_percent: number;
@@ -116,7 +116,7 @@ export interface BlockReward {
   fee: number;
 }
 
-export interface BlockFound {
+export interface FoundBlock {
   block: number;
   date: Date;
   hash: string;

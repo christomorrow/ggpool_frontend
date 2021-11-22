@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 
 import {
   GGPoolApiFetch, GlobalInfo, PoolInfo, FarmerInfo, FarmedBlock, Leaderboard, Leader, Netspace,
-  TotalFarmedBlock,
+  TotalFarmedBlock, FoundBlock,
 } from '../data/ggpool-api-types';
 
 export class GGPoolApiEndpoint {
@@ -138,6 +138,13 @@ export class GGPoolApiService implements GGPoolApiFetch {
     return this.getPoolInfo()
       .pipe(
         map((poolInfo: PoolInfo) => poolInfo.total_farmed_blocks),
+      );
+  }
+
+  getFoundBlocksTable(): Observable<FoundBlock[]> {
+    return this.getFarmerInfo()
+      .pipe(
+        map((farmerInfo: FarmerInfo) => farmerInfo.found_blocks),
       );
   }
 }
