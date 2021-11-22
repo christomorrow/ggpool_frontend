@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "ngx-gg-pool": {
+    "ngx-ggpool": {
       "root": "",
       "sourceRoot": "src",
       "projectType": "application",
@@ -92,18 +92,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "ngx-gg-pool:build"
+            "browserTarget": "ngx-ggpool:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "ngx-gg-pool:build:production"
+              "browserTarget": "ngx-ggpool:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "ngx-gg-pool:build"
+            "browserTarget": "ngx-ggpool:build"
           }
         },
         "test": {
@@ -160,7 +160,7 @@
         }
       }
     },
-    "ngx-gg-pool-e2e": {
+    "ngx-ggpool-e2e": {
       "root": "",
       "sourceRoot": "",
       "projectType": "application",
@@ -169,7 +169,7 @@
           "builder": "@angular-devkit/build-angular:protractor",
           "options": {
             "protractorConfig": "./protractor.conf.js",
-            "devServerTarget": "ngx-gg-pool:serve"
+            "devServerTarget": "ngx-ggpool:serve"
           }
         },
         "lint": {
@@ -184,7 +184,7 @@
       }
     }
   },
-  "defaultProject": "ngx-gg-pool",
+  "defaultProject": "ngx-ggpool",
   "schematics": {
     "@schematics/angular:component": {
       "prefix": "ngx",
