@@ -79,9 +79,10 @@ export interface FarmerInfo {
   is_pool_member: number;
   xch: number;
   discount: number;
-  timestamp: string;
+  date: Date;
   total_paid_xch: number;
-  found_blocks: FoundBlock[];
+  num_block_found: number;
+  num_harvester: number;
   block_rewards: BlockReward[];
   day_earning_xch: number;
   share_percent: number;
@@ -89,7 +90,7 @@ export interface FarmerInfo {
   partials: Partial[];
   payouts: Payout[];
   plot_sizes: PlotSize[];
-  num_harvester: number;
+  found_blocks: FoundBlock[];
 }
 
 export interface Fees {
