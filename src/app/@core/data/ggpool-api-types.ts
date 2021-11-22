@@ -91,6 +91,7 @@ export interface FarmerInfo {
   payouts: Payout[];
   plot_sizes: PlotSize[];
   found_blocks: FoundBlock[];
+  fees: Fees;
 }
 
 export interface Fees {
