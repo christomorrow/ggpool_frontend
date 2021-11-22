@@ -91,5 +91,6 @@ In **app/@theme/styles/*.ts**, there are a bunch of CSS classnames defined. One 
 - Figure out if we need to switch from ".logo" logo class for top navigation
 - Figure out why adding legend for "Statistics -> Blocks Found" table caused the card element to be scrollable
 - Figure out why the first element of ng2-smart-table is always highlighted on init
+- Determine if we need Coin ID tooltip in farmer's public account page from the "Payouts" tab.
 - Go over TODO comments
 -- Pay special attention to that ones related to theming. If we want to switch up the colors for certain things when some selects a different "theme" from the top right navigation, then this is something we need to do.

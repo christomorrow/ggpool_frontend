@@ -1,0 +1,71 @@
+import { Component, OnInit } from '@angular/core';
+import { LocalDataSource } from 'ng2-smart-table';
+
+import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
+import { Payout } from '../../../../@core/data/ggpool-api-types';
+
+@Component({
+  selector: 'ngx-farmer-info-public-payouts',
+  styleUrls: ['./tab-payouts.component.scss'],
+  templateUrl: './tab-payouts.component.html',
+})
+export class TabPayoutsComponent implements OnInit {
+
+  source: LocalDataSource = new LocalDataSource();
+
+  constructor(private apiService: GGPoolApiService) {}
+
+  ngOnInit() {
+    this.apiService.getPayoutsTable()
+      .subscribe((data: Payout[]) => {
+        this.source.load(data);
+      });
+  }
+
+  settings = {
+    actions: {
+        add: false,
+        edit: false,
+        delete: false,
+    },
+    // 'filter' and 'sort' are column attributes defined in `ng2-smart-table`.
+    columns: {
+      date: {
+        title: 'Date',
+        type: 'text',
+        filter: false,
+        sort: false,
+      },
+      status: {
+        title: 'Status',
+        type: 'text',
+        filter: false,
+        sort: false,
+      },
+      coin_id: {
+        title: 'Coin ID',
+        type: 'text',
+        filter: false,
+        sort: false,
+      },
+      block: {
+        title: 'Block',
+        type: 'text',
+        filter: false,
+        sort: false,
+      },
+      duration: {
+        title: 'Duration',
+        type: 'text',
+        filter: false,
+        sort: false,
+      },
+      amount: {
+        title: 'Amount',
+        type: 'text',
+        filter: false,
+        sort: false,
+      },
+    },
+  };
+}

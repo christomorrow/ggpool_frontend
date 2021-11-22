@@ -4,6 +4,7 @@ import { Ng2SmartTableModule } from 'ng2-smart-table';
 
 import { FarmerInfoPublicTabsetComponent } from './farmer-info-public-tabset.component';
 import { TabFoundBlocksComponent } from './tab-found-blocks/tab-found-blocks.component';
+import { TabPayoutsComponent } from './tab-payouts/tab-payouts.component';
 
 @NgModule({
   imports: [
@@ -13,12 +14,14 @@ import { TabFoundBlocksComponent } from './tab-found-blocks/tab-found-blocks.com
   declarations: [
     FarmerInfoPublicTabsetComponent,
     TabFoundBlocksComponent,
+    TabPayoutsComponent,
   ],
   exports: [
     NbTabsetModule,
     Ng2SmartTableModule,
     FarmerInfoPublicTabsetComponent,
     TabFoundBlocksComponent,
+    TabPayoutsComponent,
   ],
 })
 export class FarmerInfoPublicTabsetModule {}

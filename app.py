@@ -117,10 +117,20 @@ def farmer_info():
         'found_blocks': [
             {
                 'date': '2021-11-21',
-                'block': '3',
+                'block': 3,
                 'hash': 'somehash',
             },
-        ]
+        ],
+        'payouts': [
+            {
+                'date': '2021-11-21',
+                'status': 'Confirmed',
+                'coin_id': 'some_coin_hash',
+                'block': 1234567,
+                'duration': '20 hrs 37 mins',
+                'amount': 0.050474614207,
+            },
+        ],
     })
 
 
