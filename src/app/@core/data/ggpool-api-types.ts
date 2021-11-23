@@ -91,10 +91,10 @@ export interface FarmerInfo {
   payouts: Payout[];
   plot_sizes: PlotSize[];
   found_blocks: FoundBlock[];
-  fees: Fees;
+  fee: Fee;
 }
 
-export interface Fees {
+export interface Fee {
   rank: number;
   tenure: number;
 }

@@ -83,6 +83,7 @@ In **app/@theme/styles/*.ts**, there are a bunch of CSS classnames defined. One 
 # Cleanup Required
 
 - **Figure our why the "Pool Netspace" chart legend color is not matching up.**
+- Add logos to various places
 - Remove authentication routes
 - Modify/Cleanup footer elements
 - Remove top-right navigation menu for "logged in user"
