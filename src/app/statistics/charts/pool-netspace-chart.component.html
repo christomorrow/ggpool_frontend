@@ -1,14 +1,13 @@
 <nb-card size="medium">
   <nb-card-header>
     <h3>Pool Netspace</h3>
+      <div class="chart-header">
+        <ngx-legend-chart [legendItems]="chartLegend"></ngx-legend-chart>
+      </div>
   </nb-card-header>
 
   <nb-card-body>
     <div class="chart-container">
-      <div class="chart-header">
-        <ngx-legend-chart [legendItems]="chartLegend"></ngx-legend-chart>
-      </div>
-
       <div echarts
         [options]="option"
         [merge]="option"

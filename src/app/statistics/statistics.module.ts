@@ -44,8 +44,11 @@ import { BlocksFoundChartComponent } from './charts/blocks-found-chart.component
     PoolNetspaceChartComponent,
     BlocksFoundChartComponent,
   ],
-  providers: [
-
+  exports: [
+    ECommerceLegendChartComponent,
+    StatisticsComponent,
+    PoolNetspaceChartComponent,
+    BlocksFoundChartComponent,
   ],
 })
 export class StatisticsModule { }

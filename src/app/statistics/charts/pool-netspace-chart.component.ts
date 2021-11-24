@@ -18,7 +18,7 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
 
   echartsInstance: any;
   option: any;
-  chartLegend: {iconColor: string; title: string}[];
+  chartLegend: { iconColor: string; title: string }[];
 
   constructor(private themeService: NbThemeService,
               private layoutService: LayoutService,
