@@ -6,6 +6,46 @@ This branch was originally based off the ngx-admin `v8.0.0` release. The origina
 
 I wanted to start with the `starter-kit` branch, but it became obvious that it was quite a bit outdated. Rather than using the `starter-kit` branch as is, I made a `prototype` branch based off of the release tag `v8.0.0` and then started removing module and component imports/declarations until we are able to build and display the example from the `starter-kit` app. We can consider this `prototype` branch as an up-to-date `starter-kit` at the time of this writing.
 
+# Install Dependencies
+
+This is a **Node** project so you have to install all the dependencies defined in **package.json**.
+
+Please install **Node v14.x** to run this project. I've tried many versions and it seems like this version works the best. I usually do this by first installing `nvm` (Node Version Manager) but this is not required.
+
+Install 3rd part dependencies:
+```
+npm install
+```
+
+# Running the UI
+
+## Development Mode
+
+In this mode, there are no mocked APIs unfortunately. This means that charts and tables that are usually populated will remain empty. This mode is useful if you want to make changes to UI components that do not require pulling data from an API because the development server reloads pretty quickly when it detects a file change. 
+```
+npm run start
+```
+
+## Flask Mock API Mode
+
+We have a small Flask application at the root level called *app.py*. It currently has some endpoints defined with some hard coded data so that we can test how some of our charts and tables look with populated data. The **Flask** application is configured to serve static files from `./dist` which is the default folder that the build system output our UI application artifacts to.
+```
+npm run build
+python3 -m flask run -p 9999
+```
+
+## Using GGPOOL API Server
+
+You need to build the UI application artifacts and then copy them to the folder location that our API server has been configured to serve static files. At the time of this writing it is under `/var/www/ggpool.org/html/static`.
+```
+npm run build
+# Delete old artifacts if they exist
+rm -rf /var/www/ggpool.org/html/static
+cp -r dist /var/www/ggpool.org/html/static
+
+# And then start the GGPool API Server
+```
+
 # Learnings
 
 For the purposes of extending our UI application, developers should only need to touch files in `<root_repo>/src/app` and beyond.
