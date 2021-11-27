@@ -78,7 +78,6 @@ export interface FarmerInfo {
   difficulty: number;
   is_pool_member: number;
   xch: number;
-  discount: number;
   date: Date;
   total_paid_xch: number;
   num_block_found: number;
@@ -91,12 +90,13 @@ export interface FarmerInfo {
   payouts: Payout[];
   plot_sizes: PlotSize[];
   found_blocks: FoundBlock[];
-  fee: Fee;
+  discount: Discount;
 }
 
-export interface Fee {
+export interface Discount {
   rank: number;
   tenure: number;
+  promo: number;
 }
 
 export interface PlotSize {

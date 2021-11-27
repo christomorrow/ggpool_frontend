@@ -27,23 +27,44 @@ export class TabRewardsComponent implements OnInit {
       .subscribe(theme => {
         const eTheme: any = theme.variables.poolNetspace;
 
+        this.setOptions(eTheme);
+
         this.apiService.getFarmerInfo()
           .subscribe((farmerInfo: FarmerInfo) => {
-            this.loadLastFiftyBlocksChart(eTheme, farmerInfo);
-            this.loadBlockRewardsTable(farmerInfo);
+            this.loadLastFiftyBlocksChart(eTheme, { ...farmerInfo });
+            this.loadBlockRewardsTable(eTheme, { ...farmerInfo });
           });
       });
   }
 
   loadLastFiftyBlocksChart(eTheme, farmerInfo: FarmerInfo) {
-    this.option = this.getLastFiftyBlocksChartLine(eTheme);
+    const chartLine = this.getLastFiftyBlocksChartLine(eTheme);
+
+    const chartData = farmerInfo.block_rewards.reduce((accumulator, reward: BlockReward) => {
+      accumulator['blockNum'].push(reward.block);
+      accumulator['sharePercent'].push(reward.share);
+      return accumulator;
+    }, { 'blockNum': [], 'sharePercent': [] });
+
+    chartLine.data = chartData.sharePercent;
+    this.option.xAxis.data = ['1', '2', '3'];
+    this.option.series = [chartData.sharePercent];
+    this.option = { ...this.option };
   }
 
-  loadBlockRewardsTable(farmerInfo: FarmerInfo) {
-    const fee_percent = 1 - farmerInfo.discount;
+  loadBlockRewardsTable(eTheme, farmerInfo: FarmerInfo) {
+    const discount = farmerInfo.discount;
+    const totalDiscount = 1 - discount.rank - discount.tenure - discount.promo;
+
+    /*
+     * TODO: We want to eventually change the first value of Math.max to 0.75.
+     */
+
+    const feePercent = Math.max(0, totalDiscount);
+    const precisionDigits = 4;
 
     farmerInfo.block_rewards.forEach((reward: BlockReward) => {
-      reward['fee_percent'] = `${fee_percent}%`;
+      reward['fee_percent'] = `${feePercent.toFixed(precisionDigits)}%`;
     });
     this.source.load(farmerInfo.block_rewards);
   }
@@ -52,8 +73,89 @@ export class TabRewardsComponent implements OnInit {
     this.echartsInstance = echarts;
   }
 
+  setOptions(eTheme) {
+    this.option = {
+      renderer: 'svg',
+      grid: {
+        left: 40,
+        top: 20,
+        right: 20,
+        bottom: 50,
+      },
+      tooltip: {
+        trigger: 'axis',
+        position: (point, params, dom, rect, size) => {
+          // fixed at top
+          return [point[0], '10%'];
+        },
+        axisPointer: {
+          type: 'cross',
+          lineStyle: {
+            color: eTheme.tooltipLineColor,
+            width: eTheme.tooltipLineWidth,
+          },
+        },
+        textStyle: {
+          color: eTheme.tooltipTextColor,
+          fontSize: eTheme.tooltipFontSize,
+          fontWeight: eTheme.tooltipFontWeight,
+        },
+        backgroundColor: eTheme.tooltipBg,
+        borderColor: eTheme.tooltipBorderColor,
+        borderWidth: 1,
+        extraCssText: eTheme.tooltipExtraCss,
+      },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        offset: 5,
+        data: [],
+        axisTick: {
+          show: false,
+        },
+        axisLabel: {
+          color: eTheme.axisTextColor,
+          fontSize: eTheme.axisFontSize,
+          interval: 4, // TODO: Experiment with X-Axis name display interval
+        },
+        axisLine: {
+          lineStyle: {
+            color: eTheme.axisLineColor,
+            width: '2',
+          },
+        },
+      },
+      yAxis: {
+        type: 'value',
+        boundaryGap: false,
+        axisLine: {
+          lineStyle: {
+            color: eTheme.axisLineColor,
+            width: '1',
+          },
+        },
+        axisLabel: {
+          color: eTheme.axisTextColor,
+          fontSize: eTheme.axisFontSize,
+        },
+        axisTick: {
+          show: false,
+        },
+        splitLine: {
+
+          lineStyle: {
+            color: eTheme.yAxisSplitLine,
+            width: '1',
+          },
+        },
+      },
+      series: [
+      ],
+    };
+  }
+
   getLastFiftyBlocksChartLine(eTheme) {
-    return         {
+    return {
       type: 'line',
       smooth: true,
       symbolSize: 20,

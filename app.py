@@ -114,7 +114,11 @@ def leaderboard():
 @app.route('/api/farmer_info')
 def farmer_info():
     return json.dumps({
-        'discount': 0.05,
+        'discount': {
+          'rank': 0.3,
+          'tenure': 0.05,
+          'promo': 0.1,
+        },
         'block_rewards': [
             {
                 'block': '999999',
