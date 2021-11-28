@@ -141,6 +141,6 @@ export interface Payout {
 export abstract class GGPoolApiFetch {
   abstract getGlobalInfo(): Observable<GlobalInfo>;
   abstract getPoolInfo(): Observable<PoolInfo>;
-  abstract getFarmerInfo(): Observable<FarmerInfo>;
+  abstract getFarmerInfo(queryParams): Observable<FarmerInfo>;
   abstract getLeaderboard(): Observable<Leaderboard>;
 }

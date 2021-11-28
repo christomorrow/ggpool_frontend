@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { LocalDataSource } from 'ng2-smart-table';
 
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
@@ -13,10 +14,15 @@ export class TabFoundBlocksComponent implements OnInit {
 
   source: LocalDataSource = new LocalDataSource();
 
-  constructor(private apiService: GGPoolApiService) {}
+  constructor(private apiService: GGPoolApiService,
+              private activatedRoute: ActivatedRoute) {
+  }
 
   ngOnInit() {
-    this.apiService.getFoundBlocksTable()
+    const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
+    const queryParams = { launcher_id: launcherId };
+
+    this.apiService.getFoundBlocksTable(queryParams)
       .subscribe((data: FoundBlock[]) => {
         this.source.load(data);
       });

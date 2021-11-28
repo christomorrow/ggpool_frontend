@@ -28,7 +28,7 @@ export const routes: Routes = [
     component: StatisticsComponent,
   },
   {
-    path: 'farmer/:farmer_id',
+    path: 'farmer/:launcher_id',
     component: FarmerInfoPublicComponent,
   },
   {

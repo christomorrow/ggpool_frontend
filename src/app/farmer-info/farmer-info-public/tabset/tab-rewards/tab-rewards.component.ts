@@ -1,4 +1,5 @@
 import { Component, OnInit, OnChanges } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { NbThemeService } from '@nebular/theme';
 import { LocalDataSource } from 'ng2-smart-table';
 import { map } from 'rxjs/operators';
@@ -19,17 +20,20 @@ export class TabRewardsComponent implements OnInit, OnChanges {
   chartLegend: { iconColor: string; title: string }[];
 
   constructor(private themeService: NbThemeService,
-              private apiService: GGPoolApiService) {
+              private apiService: GGPoolApiService,
+              private activatedRoute: ActivatedRoute) {
   }
 
   ngOnInit() {
     this.themeService.getJsTheme()
       .subscribe(theme => {
+        const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
+        const queryParams = { launcher_id: launcherId };
         const eTheme: any = theme.variables.poolNetspace;
 
         this.setOptions(eTheme);
 
-        this.apiService.getFarmerInfo()
+        this.apiService.getFarmerInfo(queryParams)
           .subscribe((farmerInfo: FarmerInfo) => {
             this.loadLastFiftyBlocksChart(eTheme, { ...farmerInfo });
             this.loadBlockRewardsTable(eTheme, { ...farmerInfo });

@@ -46,9 +46,9 @@ export class GGPoolApiService implements GGPoolApiFetch {
     return this.poolInfo;
   }
 
-  getFarmerInfo(): Observable<FarmerInfo> {
+  getFarmerInfo(queryParams): Observable<FarmerInfo> {
     if (!this.farmerInfo) {
-      this.farmerInfo = this.http.get<FarmerInfo>(GGPoolApiEndpoint.farmerInfo)
+      this.farmerInfo = this.http.get<FarmerInfo>(GGPoolApiEndpoint.farmerInfo, { params: queryParams })
         .pipe(shareReplay(1));
     }
     return this.farmerInfo;
@@ -99,29 +99,29 @@ export class GGPoolApiService implements GGPoolApiFetch {
       );
   }
 
-  getRewardsTable(): Observable<BlockReward[]> {
-    return this.getFarmerInfo()
+  getRewardsTable(queryParams): Observable<BlockReward[]> {
+    return this.getFarmerInfo(queryParams)
       .pipe(
         map((farmerInfo: FarmerInfo) => farmerInfo.block_rewards),
       );
   }
 
-  getPartialsChart(): Observable<Partial[]> {
-    return this.getFarmerInfo()
+  getPartialsChart(queryParams): Observable<Partial[]> {
+    return this.getFarmerInfo(queryParams)
       .pipe(
         map((farmerInfo: FarmerInfo) => farmerInfo.partials),
       );
   }
 
-  getFoundBlocksTable(): Observable<FoundBlock[]> {
-    return this.getFarmerInfo()
+  getFoundBlocksTable(queryParams): Observable<FoundBlock[]> {
+    return this.getFarmerInfo(queryParams)
       .pipe(
         map((farmerInfo: FarmerInfo) => farmerInfo.found_blocks),
       );
   }
 
-  getPayoutsTable(): Observable<Payout[]> {
-    return this.getFarmerInfo()
+  getPayoutsTable(queryParams): Observable<Payout[]> {
+    return this.getFarmerInfo(queryParams)
       .pipe(
         map((farmerInfo: FarmerInfo) => farmerInfo.payouts),
       );
