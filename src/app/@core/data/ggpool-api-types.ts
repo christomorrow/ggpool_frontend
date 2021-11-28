@@ -39,8 +39,7 @@ export interface TotalFarmedBlock {
 
 export interface Netspace {
   date: Date;
-  size: number;
-  region: string;
+  size: { [region: string]: number };
 }
 
 export interface FarmedBlock {

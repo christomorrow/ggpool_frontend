@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnChanges } from '@angular/core';
 import { NbThemeService } from '@nebular/theme';
 import { LocalDataSource } from 'ng2-smart-table';
 import { map } from 'rxjs/operators';
@@ -11,7 +11,7 @@ import { FarmerInfo, BlockReward } from '../../../../@core/data/ggpool-api-types
   styleUrls: ['./tab-rewards.component.scss'],
   templateUrl: './tab-rewards.component.html',
 })
-export class TabRewardsComponent implements OnInit {
+export class TabRewardsComponent implements OnInit, OnChanges {
 
   source: LocalDataSource = new LocalDataSource();
   echartsInstance: any;
@@ -35,6 +35,18 @@ export class TabRewardsComponent implements OnInit {
             this.loadBlockRewardsTable(eTheme, { ...farmerInfo });
           });
       });
+  }
+
+  ngOnChanges(): void {
+
+    /*
+     * TODO: Check if we really need this function. We might not if we don't plan to periodically update
+     * the chart. I don't think this function ever triggers in its current state.
+     */
+
+    if (this.option) {
+      this.option = { ...this.option };
+    }
   }
 
   loadLastFiftyBlocksChart(eTheme, farmerInfo: FarmerInfo) {

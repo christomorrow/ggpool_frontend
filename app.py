@@ -20,6 +20,17 @@ def index():
     return send_from_directory(app.static_folder, 'index.html')
 
 
+pool_netspaces = [
+    {
+        'date': f'2022-01-{i:02}T21:04:28+00:00',
+        'size': {
+            'Americas': round(random.uniform(50.0, 500.999), 3),
+            'Asia': round(random.uniform(50.0, 500.999), 3),
+            'Europe': round(random.uniform(50.0, 500.999), 3),
+        },
+    } for i in range(1, 31)
+]
+
 now = datetime.datetime.now()
 total_farmed_blocks = [
     {
@@ -28,72 +39,23 @@ total_farmed_blocks = [
     } for i in range(0, 31)
 ]
 
+farmed_blocks = [
+    {
+        'block': 23456 + i,
+        'coin_hash': f'some_coin_hash_{i}',
+        'farmer_id': f'some_farmer_id_{i}',
+        'luck': f'some luck_{i}',
+        'elapsed': f'1000 years ago',
+        'amount': f'{round(random.uniform(0.0001, 0.9999), 4)} XCH',
+    } for i in range(0, 31)
+]
+
 @app.route('/api/pool_info')
 def pool_info():
     return json.dumps({
-        'pool_netspaces': [
-            {
-                'date': '2021-11-08 05:22:59 PST',
-                'size': 100.0,
-                'region': 'Americas',
-            },
-            {
-                'date': '2021-11-09 05:22:59 PST',
-                'size': 120.0,
-                'region': 'Americas',
-            },
-            {
-                'date': '2021-11-10 05:22:59 PST',
-                'size': 80.0,
-                'region': 'Americas',
-            },
-            {
-                'date': '2021-11-11 05:22:59 PST',
-                'size': 150.0,
-                'region': 'Americas',
-            },
-            {
-                'date': '2021-11-12 05:22:59 PST',
-                'size': 220.0,
-                'region': 'Americas',
-            },
-            {
-                'date': '2021-11-08 05:22:59 PST',
-                'size': 240.0,
-                'region': 'Europe',
-            },
-            {
-                'date': '2021-11-09 05:22:59 PST',
-                'size': 40.0,
-                'region': 'Europe',
-            },
-            {
-                'date': '2021-11-10 05:22:59 PST',
-                'size': 20.0,
-                'region': 'Europe',
-            },
-            {
-                'date': '2021-11-11 05:22:59 PST',
-                'size': 300.0,
-                'region': 'Europe',
-            },
-            {
-                'date': '2021-11-12 05:22:59 PST',
-                'size': 100.0,
-                'region': 'Europe',
-            },
-        ],
-        'farmed_blocks': [
-            {
-                'block': '23456',
-                'coin_hash': 'some coin hash',
-                'farmer_id': 'some farmer_id',
-                'luck': 'some luck',
-                'elapsed': '1000 years ago',
-                'amount': '0.0001 XCH',
-            },
-        ],
+        'pool_netspaces': pool_netspaces,
         'total_farmed_blocks': total_farmed_blocks,
+        'farmed_blocks': farmed_blocks,
     })
 
 

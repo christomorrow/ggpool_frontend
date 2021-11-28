@@ -60,6 +60,14 @@ export const DEFAULT_THEME = {
       thirdAreaGradFrom: 'rgba(0, 214, 143, 0.2)',
       thirdAreaGradTo: 'rgba(0, 214, 143, 0)',
       thirdShadowLineDarkBg: 'rgba(0, 0, 0, 0)',
+
+      // fourth line
+      fourthLineGradFrom: baseThemeVariables.warning,
+      fourthLineGradTo: baseThemeVariables.warningLight,
+
+      fourthAreaGradFrom: 'rgba(0, 214, 143, 0.2)',
+      fourthAreaGradTo: 'rgba(0, 214, 143, 0)',
+      fourthShadowLineDarkBg: 'rgba(0, 0, 0, 0)',
     },
 
     orderProfitLegend: {

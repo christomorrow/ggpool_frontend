@@ -48,42 +48,68 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
         this.setOptions(eTheme);
 
         this.apiService.getPoolNetspaceChart()
-          .subscribe((poolNetspace: { [region: string]: Netspace[] }) => {
+          .subscribe((poolNetspaces: Netspace[]) => {
 
-            const regionDataPoints = {};
+            const globalKey = 'Global';
+            let regionKeys: string[] = [];
 
-            for (const region in poolNetspace) {
-
-              if (poolNetspace.hasOwnProperty(region)) {
-
-                const dataPoints: number[] = poolNetspace[region].reduce((accumulator, dataPoint) => {
-                  accumulator.push(dataPoint.size);
-                  return accumulator;
-                }, []);
-
-                regionDataPoints[region] = dataPoints;
-              }
+            if (poolNetspaces.length > 0) {
+              regionKeys = regionKeys.concat(Object.keys(poolNetspaces[0].size));
             }
+
+            const dates = poolNetspaces.reduce((accumulator, netspace: Netspace) => {
+
+              const yearMonthDay = new Date(netspace.date).toISOString().split('T')[0];
+
+              accumulator.push(yearMonthDay);
+              return accumulator;
+            }, []);
+
+            const regionSizes = {};
+
+            poolNetspaces.forEach((netspace: Netspace) => {
+              let sizeSum = 0;
+
+              regionKeys.forEach((region: string) => {
+                const regionSize = netspace.size[region];
+
+                if (region in regionSizes) {
+                  regionSizes[region].push(regionSize);
+                } else {
+                  regionSizes[region] = [regionSize];
+                }
+                sizeSum += netspace.size[region];
+              });
+
+              if (globalKey in regionSizes) {
+                regionSizes[globalKey].push(sizeSum);
+              } else {
+                regionSizes[globalKey] = [sizeSum];
+              }
+            });
+
+            /*
+	     * TODO: There is a lot of repeated code here. Think of a way to clean this up.
+	     */
 
             const firstLine = this.getFirstLine(eTheme);
             const secondLine = this.getSecondLine(eTheme);
             const thirdLine = this.getThirdLine(eTheme);
+            const fourthLine = this.getFourthLine(eTheme);
 
-            firstLine['name'] = 'Global';
-            firstLine.data = regionDataPoints['Global'];
+            firstLine['name'] = globalKey;
+            firstLine.data = regionSizes['Global'];
             secondLine['name'] = 'Americas';
-            secondLine.data = regionDataPoints['Americas'];
+            secondLine.data = regionSizes['Americas'];
             thirdLine['name'] = 'Europe';
-            thirdLine.data = regionDataPoints['Europe'];
+            thirdLine.data = regionSizes['Europe'];
+            fourthLine['name'] = 'Asia';
+            fourthLine.data = regionSizes['Asia'];
 
-            this.setLegend(eTheme, Object.keys(regionDataPoints));
+            this.setLegend(eTheme, [globalKey, 'Americas', 'Europe', 'Asia']);
 
-            this.option.xAxis.data = poolNetspace['Global'].reduce((accumulator, dataPoint) => {
-              const yearMonthDay = new Date(dataPoint.date).toISOString().split('T')[0];
-              accumulator.push(yearMonthDay);
-              return accumulator;
-            }, []);
-            this.option.series = [firstLine, secondLine, thirdLine];
+            this.option.xAxis.data = dates;
+            this.option.series = [firstLine, secondLine, thirdLine, fourthLine];
 
             /*
 	     * You are required to change the reference of what this variable is pointing to in order
@@ -98,24 +124,10 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
   setLegend(theme, regions: string[]) {
     const legendColors = [
       theme.firstAreaGradFrom,
-      theme.secondAreaGradFrom,
-      theme.thirdAreaGradFrom,
+      theme.secondLineGradFrom,
+      theme.thirdLineGradFrom,
+      theme.fourthLineGradFrom,
     ];
-
-    /*
-     * We want the `Global` region to be first so that we can apply the firstLine CSS theme to it. The
-     * firstLine CSS theme is a little bit different than the others because it shows an area_under_the_curve.
-     */
-
-    regions.sort((first, second) => {
-      if (first === 'Global') {
-        return -1;
-      }
-      if (second === 'Global') {
-        return 1;
-      }
-      return first.localeCompare(second);
-    });
 
     this.chartLegend = regions.reduce((accumulator, region, index) => {
       accumulator.push({
@@ -141,6 +153,9 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
         position: (point, params, dom, rect, size) => {
           // fixed at top
           return [point[0], '10%'];
+        },
+        Americas: {
+          color: eTheme.secondLineGradFrom,
         },
         axisPointer: {
           type: 'cross',
@@ -328,6 +343,50 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
           }, {
             offset: 1,
             color: eTheme.thirdAreaGradTo,
+          }]),
+        },
+      },
+      data: [],
+    };
+  }
+
+  getFourthLine(eTheme) {
+    return {
+      type: 'line',
+      smooth: true,
+      symbolSize: 20,
+      itemStyle: {
+        normal: {
+          opacity: 0,
+        },
+        emphasis: {
+          color: '#ffffff',
+          borderColor: eTheme.itemBorderColor,
+          borderWidth: 2,
+          opacity: 1,
+        },
+      },
+      lineStyle: {
+        normal: {
+          width: eTheme.lineWidth,
+          type: eTheme.lineStyle,
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+            offset: 0,
+            color: eTheme.fourthLineGradFrom,
+          }, {
+            offset: 1,
+            color: eTheme.fourthLineGradTo,
+          }]),
+        },
+      },
+      areaStyle: {
+        normal: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+            offset: 0,
+            color: eTheme.fourthAreaGradFrom,
+          }, {
+            offset: 1,
+            color: eTheme.fourthAreaGradTo,
           }]),
         },
       },

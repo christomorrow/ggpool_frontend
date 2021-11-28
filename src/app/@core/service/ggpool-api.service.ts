@@ -85,52 +85,10 @@ export class GGPoolApiService implements GGPoolApiFetch {
       );
   }
 
-  getPoolNetspaceChart(): Observable<{ [region: string]: Netspace[] }> {
+  getPoolNetspaceChart(): Observable<Netspace[]> {
     return this.getPoolInfo()
       .pipe(
-        map((poolInfo: PoolInfo) => {
-
-          const netspaceByRegion = poolInfo.pool_netspaces.reduce((accumulator, netspace) => {
-            if (netspace.region in accumulator) {
-              accumulator[netspace.region].push(netspace);
-            } else {
-              accumulator[netspace.region] = [netspace];
-            }
-            return accumulator;
-          }, {});
-
-          /*
-           * We are making an assumption here that each region will have the same amount of data points
-           * when we use `lengthPerRegion` below.
-           */
-
-          const regionList = Object.keys(netspaceByRegion);
-          const lengthPerRegion = netspaceByRegion[regionList[0]].length;
-          const globalRegionKey = 'Global';
-          const globalRegionData = [];
-
-          netspaceByRegion[globalRegionKey] = globalRegionData;
-
-          for (let i = 0; i < lengthPerRegion; i++) {
-
-            /*
-             * We are making an assumption that Netspace entries are sorted by date because we are
-             * aggregating from each region by index. We are copying all the fields from the first
-	     * region per index, but are aggregating the size for the remaining regions.
-             */
-
-            const regionNetspace = netspaceByRegion[regionList[0]];
-            const globalNetspaceByDate = { ...regionNetspace[i] };
-
-            regionList.slice(1).forEach((region: string) => {
-              globalNetspaceByDate.size += netspaceByRegion[region][i].size;
-            });
-
-            globalRegionData.push(globalNetspaceByDate);
-          }
-
-          return netspaceByRegion;
-        }),
+        map((poolInfo: PoolInfo) => poolInfo.pool_netspaces),
       );
   }
 

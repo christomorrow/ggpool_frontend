@@ -60,6 +60,14 @@ export const COSMIC_THEME = {
       thirdAreaGradFrom: 'rgba(0, 214, 143, 0.7)',
       thirdAreaGradTo: 'rgba(0, 214, 143, 0.4)',
       thirdShadowLineDarkBg: baseThemeVariables.success,
+
+      // fourth line
+      fourthLineGradFrom: baseThemeVariables.warning,
+      fourthLineGradTo: baseThemeVariables.warningLight,
+
+      fourthAreaGradFrom: 'rgba(0, 214, 143, 0.2)',
+      fourthAreaGradTo: 'rgba(0, 214, 143, 0)',
+      fourthShadowLineDarkBg: 'rgba(0, 0, 0, 0)',
     },
 
     orderProfitLegend: {
