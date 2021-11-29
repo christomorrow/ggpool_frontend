@@ -4,6 +4,9 @@ import { NbLayoutModule, NbCardModule } from '@nebular/theme';
 import { Ng2SmartTableModule } from 'ng2-smart-table';
 
 import { ThemeModule } from '../@theme/theme.module';
+
+import { StatisticsModule } from '../statistics/statistics.module';
+
 import { DashboardComponent } from './dashboard.component';
 import { TableAnchorCellComponent } from './table/table-anchor-cell.component';
 
@@ -14,6 +17,7 @@ import { TableAnchorCellComponent } from './table/table-anchor-cell.component';
     NbCardModule,
     Ng2SmartTableModule,
     ThemeModule,
+    StatisticsModule,
   ],
   declarations: [
     DashboardComponent,

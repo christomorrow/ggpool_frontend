@@ -1,15 +1,31 @@
-:host {
-  display: block;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
+@import '../@theme/styles/themes';
 
-.card-row {
-  display: flex;
-  margin: 0 -0.5rem;
-}
+@include nb-install-component() {
+  :host {
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
 
-.card-col {
-  flex: 1 0 calc(50% - 1rem);
-  margin: 0 0.5rem;
+  .card-row {
+    display: flex;
+    margin: 0 -0.5rem;
+  }
+
+  .card-col {
+    flex: 1 0 calc(10% - 1rem);
+    margin: 0 0.5rem;
+  }
+
+  .card-row .card-col nb-card {
+    background: rgba(40, 40, 60, 1);
+  }
+
+  .card-row .card-col nb-card-header {
+    border-bottom: none;
+  }
+
+  .card-row .card-col nb-card-body {
+    text-align: left;
+  }
 }

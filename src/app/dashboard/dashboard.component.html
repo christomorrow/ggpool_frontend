@@ -1,85 +1,43 @@
 <div class="card-row">
   <div class="card-col">
-    <nb-card size="tiny">
-      <nb-card-header>Tiny card</nb-card-header>
-    </nb-card>
-    <nb-card size="tiny">
-      <nb-card-header>Tiny card</nb-card-header>
+    <nb-card>
+      <nb-card-header>Global Netspace</nb-card-header>
+      <nb-card-body>{{ cardSummary.globalNetspace }}</nb-card-body>
     </nb-card>
   </div>
   <div class="card-col">
-    <nb-card size="medium">
-      <nb-card-header>Medium card</nb-card-header>
+    <nb-card>
+      <nb-card-header>Pool Netspace</nb-card-header>
+      <nb-card-body>{{ cardSummary.poolNetspace }}</nb-card-body>
+    </nb-card>
+  </div>
+  <div class="card-col">
+    <nb-card>
+      <nb-card-header>Farmers Online</nb-card-header>
+      <nb-card-body>{{ cardSummary.farmersOnline }}</nb-card-body>
+    </nb-card>
+  </div>
+  <div class="card-col">
+    <nb-card>
+      <nb-card-header>Est. Time to Win</nb-card-header>
+      <nb-card-body>{{ cardSummary.estTimeToWin }}</nb-card-body>
+    </nb-card>
+  </div>
+  <div class="card-col">
+    <nb-card>
+      <nb-card-header>Blocks Farmed</nb-card-header>
+      <nb-card-body>{{ cardSummary.blocksFarmed }}</nb-card-body>
+    </nb-card>
+  </div>
+  <div class="card-col">
+    <nb-card>
+      <nb-card-header>XCH Farmed</nb-card-header>
+      <nb-card-body>{{ cardSummary.xchFarmed }}</nb-card-body>
     </nb-card>
   </div>
 </div>
 
-<div class="card-row">
-  <div class="card-col">
-    <nb-card size="tiny">
-      <nb-card-header>Tiny card</nb-card-header>
-    </nb-card>
-    <nb-card size="small">
-      <nb-card-header>Small card</nb-card-header>
-    </nb-card>
-  </div>
-  <div class="card-col">
-    <nb-card size="large">
-      <nb-card-header>Large card</nb-card-header>
-    </nb-card>
-  </div>
-</div>
-
-<div class="card-row">
-  <div class="card-col">
-    <nb-card size="tiny">
-      <nb-card-header>Tiny card</nb-card-header>
-    </nb-card>
-    <nb-card size="medium">
-      <nb-card-header>Medium card</nb-card-header>
-    </nb-card>
-  </div>
-  <div class="card-col">
-    <nb-card size="giant">
-      <nb-card-header>Giant card</nb-card-header>
-    </nb-card>
-  </div>
-</div>
-
-<div class="card-row">
-  <div class="card-col">
-    <nb-card size="tiny">
-      <nb-card-header>Tiny card</nb-card-header>
-    </nb-card>
-    <nb-card size="tiny">
-      <nb-card-header>Tiny card</nb-card-header>
-    </nb-card>
-    <nb-card size="tiny">
-      <nb-card-header>Tiny card</nb-card-header>
-    </nb-card>
-  </div>
-  <div class="card-col">
-    <nb-card size="giant">
-      <nb-card-header>Giant card</nb-card-header>
-    </nb-card>
-  </div>
-</div>
-
-<div class="card-row">
-  <div class="card-col">
-    <nb-card size="small">
-      <nb-card-header>Small card</nb-card-header>
-    </nb-card>
-    <nb-card size="small">
-      <nb-card-header>Small card</nb-card-header>
-    </nb-card>
-  </div>
-  <div class="card-col">
-    <nb-card size="giant">
-      <nb-card-header>Giant card</nb-card-header>
-    </nb-card>
-  </div>
-</div>
+<ngx-pool-netspace-chart></ngx-pool-netspace-chart>
 
 <nb-card>
   <nb-card-header>

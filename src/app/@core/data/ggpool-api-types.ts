@@ -80,16 +80,15 @@ export interface FarmerInfo {
   date: Date;
   total_paid_xch: number;
   num_block_found: number;
-  num_harvester: number;
   block_rewards: BlockReward[];
   day_earning_xch: number;
   share_percent: number;
   shares: Share[];
-  partials: Partial[];
   payouts: Payout[];
-  plot_sizes: PlotSize[];
   found_blocks: FoundBlock[];
   discount: Discount;
+  rank: number;
+  harvesters: Harvester[];
 }
 
 export interface Discount {
@@ -136,6 +135,18 @@ export interface Payout {
   block: number;
   duration: number;
   amount: number;
+}
+
+export interface Harvester {
+  harvester_id: string;
+  alias: string;
+  plot_size: number;
+  plot_sizes: PlotSize[];
+  valid_partial: number;
+  invalid_partial: number;
+  last_seen: Date;
+  online: boolean;
+  partials: Partial[];
 }
 
 export abstract class GGPoolApiFetch {

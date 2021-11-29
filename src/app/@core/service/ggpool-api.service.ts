@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 
 import {
   GGPoolApiFetch, GlobalInfo, PoolInfo, FarmerInfo, FarmedBlock, Leaderboard, Leader, Netspace,
-  TotalFarmedBlock, BlockReward, Partial, FoundBlock, Payout,
+  TotalFarmedBlock, BlockReward, Harvester, Partial, FoundBlock, Payout,
 } from '../data/ggpool-api-types';
 
 export class GGPoolApiEndpoint {
@@ -109,7 +109,21 @@ export class GGPoolApiService implements GGPoolApiFetch {
   getPartialsChart(queryParams): Observable<Partial[]> {
     return this.getFarmerInfo(queryParams)
       .pipe(
-        map((farmerInfo: FarmerInfo) => farmerInfo.partials),
+        map((farmerInfo: FarmerInfo) => {
+          let partials: Partial[] = [];
+
+          // Aggregate partials from each harvester into one list
+          farmerInfo.harvesters.forEach((harvester: Harvester) => {
+            partials = partials.concat(harvester.partials);
+          });
+
+          // Change date field into Date object
+          partials.forEach((partial: Partial) => {
+            partial.date = new Date(partial.date);
+          });
+
+          return partials;
+        }),
       );
   }
 

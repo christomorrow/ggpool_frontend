@@ -12,6 +12,15 @@ import { TableAnchorCellComponent } from './table/table-anchor-cell.component';
 })
 export class DashboardComponent implements OnInit {
 
+  cardSummary: any = {
+    globalNetspace: '34.35 EIB',
+    poolNetspace: '4.56 EiB',
+    farmersOnline: '45,410',
+    estTimeToWin: '141 seconds',
+    blocksFarmed: '978.25',
+    xchFarmed: '123',
+  };
+
   recentlyFarmedTableSource: LocalDataSource = new LocalDataSource();
 
   constructor(private apiService: GGPoolApiService) {}
