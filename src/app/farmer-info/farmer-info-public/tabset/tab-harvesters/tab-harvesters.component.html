@@ -1,0 +1,22 @@
+<nb-card-header>
+  <h3>Aggregate Harvester Partials</h3>
+  <div class="chart-header">
+    <ngx-legend-chart [legendItems]="chartLegend"></ngx-legend-chart>
+  </div>
+</nb-card-header>
+
+<nb-card-body>
+  <div class="chart-container">
+    <div echarts
+      [options]="option"
+      [merge]="option"
+      class="echart"
+      (chartInit)="onChartInit($event)">
+    </div>
+  </div>
+</nb-card-body>
+
+<nb-card-body>
+  <ng2-smart-table [settings]="tableSettings" [source]="source">
+  </ng2-smart-table>
+</nb-card-body>

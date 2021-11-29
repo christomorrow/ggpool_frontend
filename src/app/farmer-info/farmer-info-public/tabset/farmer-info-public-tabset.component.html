@@ -1,35 +1,11 @@
 <nb-tabset>
 
-  <nb-tab tabTitle="Rewards">
-    <ngx-farmer-info-public-rewards></ngx-farmer-info-public-rewards>
-
-<!--
-    <div class="chart-container">
-      <div echarts
-        [options]="option"
-        [merge]="option"
-        class="echart"
-        (chartInit)="onChartInit($event)">
-      </div>
-    </div>
--->
-
+  <nb-tab tabTitle="Harvesters">
+    <ngx-farmer-info-public-harvesters></ngx-farmer-info-public-harvesters>
   </nb-tab>
 
-  <nb-tab tabTitle="Partials">
-    <p>List of <strong>Partials Data</strong>.</p>
-
-<!--
-    <div class="chart-container">
-      <div echarts
-        [options]="option"
-        [merge]="option"
-        class="echart"
-        (chartInit)="onChartInit($event)">
-      </div>
-    </div>
--->
-
+  <nb-tab tabTitle="Rewards">
+    <ngx-farmer-info-public-rewards></ngx-farmer-info-public-rewards>
   </nb-tab>
 
   <nb-tab tabTitle="Blocks">
@@ -41,19 +17,7 @@
   </nb-tab>
 
   <nb-tab tabTitle="Fees">
-    <p>List of <strong>Fees Data</strong>.</p>
-
-<!--
-    <div class="chart-container">
-      <div echarts
-        [options]="option"
-        [merge]="option"
-        class="echart"
-        (chartInit)="onChartInit($event)">
-      </div>
-    </div>
--->
-
+    <ngx-farmer-info-public-fees></ngx-farmer-info-public-fees>
   </nb-tab>
 
 </nb-tabset>
