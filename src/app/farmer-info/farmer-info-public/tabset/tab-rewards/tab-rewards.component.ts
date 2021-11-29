@@ -1,11 +1,11 @@
-import { Component, OnInit, OnChanges } from '@angular/core';
+import { Component, OnInit, OnChanges, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NbThemeService } from '@nebular/theme';
 import { LocalDataSource } from 'ng2-smart-table';
-import { map } from 'rxjs/operators';
+import { takeWhile } from 'rxjs/operators';
 
+import { Netspace, BlockReward, FarmerInfo } from '../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
-import { FarmerInfo, BlockReward } from '../../../../@core/data/ggpool-api-types';
 
 @Component({
   selector: 'ngx-farmer-info-public-rewards',
@@ -24,7 +24,17 @@ export class TabRewardsComponent implements OnInit, OnChanges {
               private activatedRoute: ActivatedRoute) {
   }
 
-  ngOnInit() {
+  onChartInit(echarts) {
+    this.echartsInstance = echarts;
+  }
+
+  ngOnChanges(): void {
+    if (this.option) {
+      this.option = { ...this.option };
+    }
+  }
+
+  ngOnInit(): void {
     this.themeService.getJsTheme()
       .subscribe(theme => {
         const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
@@ -35,26 +45,18 @@ export class TabRewardsComponent implements OnInit, OnChanges {
 
         this.apiService.getFarmerInfo(queryParams)
           .subscribe((farmerInfo: FarmerInfo) => {
-            this.loadLastFiftyBlocksChart(eTheme, { ...farmerInfo });
+            this.loadLastFiftyBlockRewardsChart(eTheme, { ...farmerInfo });
             this.loadBlockRewardsTable(eTheme, { ...farmerInfo });
           });
       });
   }
 
-  ngOnChanges(): void {
+  /*
+   * TODO: Determine if we need to pass in the `theme` to both load functions. I believe we do
+   * eventually need it if we want to cleanly incorpporate Nebular's theming mechanism.
+   */
 
-    /*
-     * TODO: Check if we really need this function. We might not if we don't plan to periodically update
-     * the chart. I don't think this function ever triggers in its current state.
-     */
-
-    if (this.option) {
-      this.option = { ...this.option };
-    }
-  }
-
-  loadLastFiftyBlocksChart(eTheme, farmerInfo: FarmerInfo) {
-    const chartLine = this.getLastFiftyBlocksChartLine(eTheme);
+  loadLastFiftyBlockRewardsChart(eTheme, farmerInfo: FarmerInfo) {
 
     const chartData = farmerInfo.block_rewards.reduce((accumulator, reward: BlockReward) => {
       accumulator['blockNum'].push(reward.block);
@@ -62,9 +64,18 @@ export class TabRewardsComponent implements OnInit, OnChanges {
       return accumulator;
     }, { 'blockNum': [], 'sharePercent': [] });
 
-    chartLine.data = chartData.sharePercent;
-    this.option.xAxis.data = ['1', '2', '3'];
-    this.option.series = [chartData.sharePercent];
+    const series = this.getChartSeries(eTheme, chartData['sharePercent']);
+
+    // Note: fourthLineGradForm is also used inside `getChartSeries()`.
+    // TODO: We should clean up these variable names.
+    this.chartLegend = [
+      {
+        title: 'Your Share %',
+        iconColor: eTheme.fourthLineGradFrom,
+      },
+    ];
+    this.option.xAxis.data = chartData['blockNum'];
+    this.option.series = [series];
     this.option = { ...this.option };
   }
 
@@ -73,20 +84,16 @@ export class TabRewardsComponent implements OnInit, OnChanges {
     const totalDiscount = 1 - discount.rank - discount.tenure - discount.promo;
 
     /*
-     * TODO: We want to eventually change the first value of Math.max to 0.75.
+     * TODO: We want to eventually change the first value of Math.max to 0.75 or to some other
+     * non-zero threshold.
      */
 
     const feePercent = Math.max(0, totalDiscount);
-    const precisionDigits = 4;
 
     farmerInfo.block_rewards.forEach((reward: BlockReward) => {
-      reward['fee_percent'] = `${feePercent.toFixed(precisionDigits)}%`;
+      reward['fee_percent'] = feePercent;
     });
     this.source.load(farmerInfo.block_rewards);
-  }
-
-  onChartInit(echarts) {
-    this.echartsInstance = echarts;
   }
 
   setOptions(eTheme) {
@@ -103,6 +110,9 @@ export class TabRewardsComponent implements OnInit, OnChanges {
         position: (point, params, dom, rect, size) => {
           // fixed at top
           return [point[0], '10%'];
+        },
+        Americas: {
+          color: eTheme.secondLineGradFrom,
         },
         axisPointer: {
           type: 'cross',
@@ -132,7 +142,7 @@ export class TabRewardsComponent implements OnInit, OnChanges {
         axisLabel: {
           color: eTheme.axisTextColor,
           fontSize: eTheme.axisFontSize,
-          interval: 4, // TODO: Experiment with X-Axis name display interval
+          interval: 4, // Skip displaying 4 x-labels each time
         },
         axisLine: {
           lineStyle: {
@@ -170,8 +180,9 @@ export class TabRewardsComponent implements OnInit, OnChanges {
     };
   }
 
-  getLastFiftyBlocksChartLine(eTheme) {
+  getChartSeries(eTheme, data) {
     return {
+      name: 'Your Share %',
       type: 'line',
       smooth: true,
       symbolSize: 20,
@@ -192,10 +203,10 @@ export class TabRewardsComponent implements OnInit, OnChanges {
           type: eTheme.lineStyle,
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
             offset: 0,
-            color: eTheme.secondLineGradFrom,
+            color: eTheme.fourthLineGradFrom,
           }, {
             offset: 1,
-            color: eTheme.secondLineGradTo,
+            color: eTheme.fourthLineGradTo,
           }]),
         },
       },
@@ -203,22 +214,25 @@ export class TabRewardsComponent implements OnInit, OnChanges {
         normal: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
             offset: 0,
-            color: eTheme.secondAreaGradFrom,
+            color: eTheme.fourthAreaGradFrom,
           }, {
             offset: 1,
-            color: eTheme.secondAreaGradTo,
+            color: eTheme.fourthAreaGradTo,
           }]),
         },
       },
-      data: [],
+      data: data,
     };
   }
 
-  settings = {
+  tableSettings = {
     actions: {
-        add: false,
-        edit: false,
-        delete: false,
+      add: false,
+      edit: false,
+      delete: false,
+    },
+    pager : {
+      display: true,
     },
     // 'filter' and 'sort' are column attributes defined in `ng2-smart-table`.
     columns: {
@@ -251,12 +265,18 @@ export class TabRewardsComponent implements OnInit, OnChanges {
         type: 'text',
         filter: false,
         sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          return value.toFixed(12);
+        },
       },
       fee_percent: {
         title: 'Fee %',
         type: 'text',
         filter: false,
         sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          return value.toFixed(4) + '%';
+        },
       },
     },
   };

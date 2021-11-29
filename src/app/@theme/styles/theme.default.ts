@@ -65,8 +65,8 @@ export const DEFAULT_THEME = {
       fourthLineGradFrom: baseThemeVariables.warning,
       fourthLineGradTo: baseThemeVariables.warningLight,
 
-      fourthAreaGradFrom: 'rgba(0, 214, 143, 0.2)',
-      fourthAreaGradTo: 'rgba(0, 214, 143, 0)',
+      fourthAreaGradFrom: 'rgba(0, 255, 170, 0.2)',
+      fourthAreaGradTo: 'rgba(0, 255, 170, 0)',
       fourthShadowLineDarkBg: 'rgba(0, 0, 0, 0)',
     },
 

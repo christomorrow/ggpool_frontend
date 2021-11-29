@@ -25,9 +25,9 @@ export class DashboardComponent implements OnInit {
 
   recentlyFarmedTableSettings = {
     actions: {
-        add: false,
-        edit: false,
-        delete: false,
+      add: false,
+      edit: false,
+      delete: false,
     },
     // 'filter' and 'sort' are column attributes defined in `ng2-smart-table`.
     columns: {

@@ -50,7 +50,7 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
         this.apiService.getPoolNetspaceChart()
           .subscribe((poolNetspaces: Netspace[]) => {
 
-            const globalKey = 'Global';
+            const combinedKey = 'Combined';
             let regionKeys: string[] = [];
 
             if (poolNetspaces.length > 0) {
@@ -68,7 +68,7 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
             const regionSizes = {};
 
             poolNetspaces.forEach((netspace: Netspace) => {
-              let sizeSum = 0;
+              let sizeSum: any = 0;
 
               regionKeys.forEach((region: string) => {
                 const regionSize = netspace.size[region];
@@ -81,10 +81,11 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
                 sizeSum += netspace.size[region];
               });
 
-              if (globalKey in regionSizes) {
-                regionSizes[globalKey].push(sizeSum);
+              sizeSum = sizeSum.toFixed(3);
+              if (combinedKey in regionSizes) {
+                regionSizes[combinedKey].push(sizeSum);
               } else {
-                regionSizes[globalKey] = [sizeSum];
+                regionSizes[combinedKey] = [sizeSum];
               }
             });
 
@@ -97,8 +98,8 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
             const thirdLine = this.getThirdLine(eTheme);
             const fourthLine = this.getFourthLine(eTheme);
 
-            firstLine['name'] = globalKey;
-            firstLine.data = regionSizes['Global'];
+            firstLine['name'] = combinedKey;
+            firstLine.data = regionSizes['Combined'];
             secondLine['name'] = 'Americas';
             secondLine.data = regionSizes['Americas'];
             thirdLine['name'] = 'Europe';
@@ -106,16 +107,9 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
             fourthLine['name'] = 'Asia';
             fourthLine.data = regionSizes['Asia'];
 
-            this.setLegend(eTheme, [globalKey, 'Americas', 'Europe', 'Asia']);
-
+            this.setLegend(eTheme, [combinedKey, 'Americas', 'Europe', 'Asia']);
             this.option.xAxis.data = dates;
             this.option.series = [firstLine, secondLine, thirdLine, fourthLine];
-
-            /*
-	     * You are required to change the reference of what this variable is pointing to in order
-	     * for echarts to detect changes. Changing elements within the object will not be detected.
-	     */
-
             this.option = { ...this.option };
           });
       });
@@ -151,6 +145,7 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
       tooltip: {
         trigger: 'axis',
         position: (point, params, dom, rect, size) => {
+          // TODO: Fix tooltip getting cut off all the way to the right
           // fixed at top
           return [point[0], '10%'];
         },
@@ -224,7 +219,7 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
   }
 
   /*
-   * Use getFirstLine for the 'Global' netspace that is a sum of all the other regions per day.
+   * Use getFirstLine for the 'Combined' netspace that is a sum of all the other regions per day.
    * The display for the first line is an area_under_the_curve chart.
    */
 

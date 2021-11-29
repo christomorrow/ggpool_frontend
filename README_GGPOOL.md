@@ -128,8 +128,10 @@ In **app/@theme/styles/*.ts**, there are a bunch of CSS classnames defined. One 
 - Modify/Cleanup footer elements
 - Remove top-right navigation menu for "logged in user"
 - Finalize chart hover tooltip customization (ie. cross vs axis).
-- Do we need to make our tables sortable?
+- For charts, ensure that y-axis labels have enough room to be displayed when the text is long
+- Do we need to make our tables sortable or searchable?
 - Fix Statistics "Pool Netspace" hover tooltip colors to max legend colors
+- Fix display location of hover tooltip for charts. Sometimees some data get cut off
 - Figure out if we need to switch from ".logo" logo class for top navigation
 - Figure out why the first element of ng2-smart-table is always highlighted on init
 - Determine if we need Coin ID tooltip in farmer's public account page from the "Payouts" tab.

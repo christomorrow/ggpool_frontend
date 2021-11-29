@@ -3,6 +3,7 @@ import gzip
 import json
 import os
 import random
+import uuid
 
 from flask import Flask, send_from_directory, make_response
 from flask_compress import Compress
@@ -59,19 +60,31 @@ def pool_info():
     })
 
 
+leaders = [
+    {
+        'launcher_id': str(uuid.uuid4()),
+        'size': f'{round(random.uniform(1.0, 2000.0), 3)} PiB',
+        'points': random.randrange(100000, 900000),
+        'joined': f'{random.randrange(0, 30)} weeks ago',
+    } for i in range(0, 31)
+]
+
 @app.route('/api/leaderboard')
 def leaderboard():
     return json.dumps({
-        'leaders': [
-            {
-                'launcher_id': 'David\'s hash',
-                'size': '39.530 PiB',
-                'points': 546380,
-                'joined': '16 weeks ago',
-            },
-        ]
+        'leaders': leaders,
     })
 
+
+block_rewards = [
+    {
+        'block': 900000 + i,
+        'date': (now - datetime.timedelta(30 - i)).isoformat(),
+        'reward': round(random.uniform(0.0001, 0.01), 4),
+        'share': round(random.uniform(0.0001, 0.01), 4),
+        'fee': round(random.uniform(0.0000000001, 0.00000001), 10),
+    } for i in range(0, 31)
+]
 
 @app.route('/api/farmer_info')
 def farmer_info():
@@ -81,15 +94,7 @@ def farmer_info():
           'tenure': 0.05,
           'promo': 0.1,
         },
-        'block_rewards': [
-            {
-                'block': '999999',
-                'date': '2021-11-21',
-                'reward': 0.00012885,
-                'share': '0.007433%',
-                'fee': 0.0000012253,
-            },
-        ],
+        'block_rewards': block_rewards,
         'found_blocks': [
             {
                 'date': '2021-11-21',

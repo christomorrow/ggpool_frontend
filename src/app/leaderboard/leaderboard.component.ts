@@ -24,9 +24,12 @@ export class LeaderboardComponent implements OnInit {
 
   leaderboardTableSettings = {
     actions: {
-        add: false,
-        edit: false,
-        delete: false,
+      add: false,
+      edit: false,
+      delete: false,
+    },
+    pager : {
+      display: false,
     },
     // 'filter' and 'sort' are column attributes defined in `ng2-smart-table`.
     columns: {
