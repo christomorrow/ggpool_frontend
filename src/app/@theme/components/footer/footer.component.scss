@@ -8,6 +8,17 @@
   justify-content: space-between;
   align-items: center;
 
+  .disclosures {
+    max-width: 100%;
+  }
+
+  .disclosures > * {
+      margin: 0 15px;
+      white-space: nowrap;
+      text-decoration: none;
+      font-size: 18px;
+  }
+
   .socials {
     font-size: 2rem;
 

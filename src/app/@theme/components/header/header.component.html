@@ -1,23 +1,24 @@
 <div class="header-container">
   <div class="logo-container">
-    <img class="logo" src="assets/images/ggpool_green_brown.png">
+    <a [routerLink]="['/']"><img class="logo" src="assets/images/ggpool_green_brown.png"></a>
   </div>
-  <a class="logo" [routerLink]="['/']">Dashboard</a>
+  <a class="logo" [routerLink]="['/']">Home</a>
   <a class="logo" [routerLink]="['/leaderboard']">Leaderboard</a>
   <a class="logo" [routerLink]="['/statistics']">Statistics</a>
 </div>
 
 <div class="header-container">
+  <!--
+  TODO: Add this back once light theme is fixed.
   <nb-select [selected]="currentTheme" (selectedChange)="changeTheme($event)" status="primary">
     <nb-option *ngFor="let theme of themes" [value]="theme.value"> {{ theme.name }}</nb-option>
   </nb-select>
+  -->
 
   <nb-actions size="small">
     <nb-action class="control-item">
-      <nb-search type="rotate-layout"></nb-search>
+      <nb-search type="modal-move" placeholder="Launcher ID"></nb-search>
     </nb-action>
-    <nb-action class="control-item" icon="email-outline"></nb-action>
-    <nb-action class="control-item" icon="bell-outline"></nb-action>
     <nb-action class="user-action" *nbIsGranted="['view', 'user']" >
       <nb-user [nbContextMenu]="userMenu"
                [onlyPicture]="userPictureOnly"
