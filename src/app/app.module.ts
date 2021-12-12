@@ -26,7 +26,6 @@ import { DashboardModule } from './dashboard/dashboard.module';
 import { LeaderboardModule } from './leaderboard/leaderboard.module';
 import { StatisticsModule } from './statistics/statistics.module';
 import { FarmerInfoModule } from './farmer-info/farmer-info.module';
-import { IonicModule } from '@ionic/angular';
 
 @NgModule({
   declarations: [AppComponent],
@@ -51,7 +50,6 @@ import { IonicModule } from '@ionic/angular';
     LeaderboardModule,
     StatisticsModule,
     FarmerInfoModule,
-    IonicModule.forRoot(),
   ],
   bootstrap: [AppComponent],
 })
