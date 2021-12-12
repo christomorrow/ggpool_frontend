@@ -29,7 +29,8 @@ pool_netspaces = [
             'Asia': round(random.uniform(50.0, 500.999), 3),
             'Europe': round(random.uniform(50.0, 500.999), 3),
         },
-    } for i in range(1, 31)
+    }
+    for i in range(1, 31)
 ]
 
 now = datetime.datetime.now()
@@ -37,7 +38,8 @@ total_farmed_blocks = [
     {
         'date': (now - datetime.timedelta(30 - i)).isoformat(),
         'block': random.randrange(20, 500)
-    } for i in range(0, 31)
+    }
+    for i in range(30)
 ]
 
 farmed_blocks = [
@@ -48,7 +50,8 @@ farmed_blocks = [
         'luck': f'some luck_{i}',
         'elapsed': f'1000 years ago',
         'amount': f'{round(random.uniform(0.0001, 0.9999), 4)} XCH',
-    } for i in range(0, 31)
+    }
+    for i in range(30)
 ]
 
 @app.route('/api/pool_info')
@@ -66,7 +69,8 @@ leaders = [
         'size': f'{round(random.uniform(1.0, 2000.0), 3)} PiB',
         'points': random.randrange(100000, 900000),
         'joined': f'{random.randrange(0, 30)} weeks ago',
-    } for i in range(0, 31)
+    }
+    for i in range(30)
 ]
 
 @app.route('/api/leaderboard')
@@ -83,12 +87,44 @@ block_rewards = [
         'reward': round(random.uniform(0.0001, 0.01), 4),
         'share': round(random.uniform(0.0001, 0.01), 4),
         'fee': round(random.uniform(0.0000000001, 0.00000001), 10),
-    } for i in range(0, 31)
+    }
+    for i in range(30)
+]
+
+harvesters = [
+    {
+        'harvester_id': str(uuid.uuid4()),
+        'alias': f'harvester_{i}',
+        'plot_size': 1234.12,
+        'plot_sizes': [
+            {
+                'date': (now + datetime.timedelta(minutes=j*10)).isoformat(),
+                'size': round(random.uniform(0.001, 5.9), 4),
+                'average': round(random.uniform(0.001, 5.9), 4),
+            }
+            for j in range(24 * 6)  # Each hour in a day have 6 increments of 10 minutes
+            if j % 24  # Don't generate data for some 10 minute slots
+        ],
+        'valid_partial': random.randrange(10, 50),
+        'invalid_partial': random.randrange(1, 5),
+        'last_seen': now.isoformat(),
+        'online': True,
+        'partials': [
+            {
+                'date': (now + datetime.timedelta(minutes=j*10)).isoformat(),
+                'point': random.randrange(10, 200),
+                'valid': True,
+            }
+            for j in range(24 * 6)  # Each hour in a day have 6 increments of 10 minutes
+        ],
+    }
+    for i in range(2)  # Number of harvesters
 ]
 
 @app.route('/api/farmer_info')
 def farmer_info():
     return json.dumps({
+        'harvesters': harvesters,
         'discount': {
           'rank': 0.3,
           'tenure': 0.05,
