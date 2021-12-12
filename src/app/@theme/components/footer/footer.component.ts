@@ -14,8 +14,18 @@ import { Component } from '@angular/core';
       <a [routerLink]="['/faq']">FAQ</a>
     </div>
     <div class="socials">
-      <a href="#" target="_blank" class="ion ion-social-discord"></a>
-      <a href="#" target="_blank" class="ion ion-social-twitter"></a>
+      <a href="https://discord.gg/GDwtJyf7Ps" target="_blank" class="ion ion-social-twitter">
+        <ion-icon name="logo-discord"></ion-icon>
+      </a>
+      <a href="https://ggpool.medium.com" target="_blank" class="ion ion-social-twitter">
+        <ion-icon name="logo-medium"></ion-icon>
+      </a>
+      <a href="https://twitter.com/ggpools" target="_blank" class="ion ion-social-twitter">
+        <ion-icon name="logo-twitter"></ion-icon>
+      </a>
+      <a href="https://github.com/ggmaan" target="_blank" class="ion ion-social-twitter">
+        <ion-icon name="logo-github"></ion-icon>
+      </a>
     </div>
   `,
 })
