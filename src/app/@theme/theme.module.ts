@@ -18,6 +18,7 @@ import {
 } from '@nebular/theme';
 import { NbEvaIconsModule } from '@nebular/eva-icons';
 import { NbSecurityModule } from '@nebular/security';
+import { IonicModule } from '@ionic/angular';
 
 import {
   FooterComponent,
@@ -77,7 +78,7 @@ const PIPES = [
 ];
 
 @NgModule({
-  imports: [CommonModule, RouterModule, ...NB_MODULES],
+  imports: [CommonModule, RouterModule, ...NB_MODULES, IonicModule.forRoot()],
   exports: [CommonModule, ...PIPES, ...COMPONENTS],
   declarations: [...COMPONENTS, ...PIPES],
 })
