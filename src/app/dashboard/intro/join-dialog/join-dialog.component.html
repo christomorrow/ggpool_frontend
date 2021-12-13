@@ -1,0 +1,37 @@
+<nb-card>
+  <nb-card-header>Join GG Pool</nb-card-header>
+  <nb-card-body>
+      <h6>Step 1: Install the Chia client.</h6>
+      You can find the release notes and download links here:
+      <a href="https://www.chia.net/download" target="_blank">https://www.chia.net/download</a>
+
+      <p>
+      For full guide, check out how to join pools in the official
+      <a href="https://github.com/Chia-Network/chia-blockchain/wiki/Pooling-User-Guide#how-to-start-pooling-in-6-steps" target="_blank">Pooling-User-Guide</a>
+      by the Chia team.
+      </p>
+
+      <h6>Step 2: Sync your Node and Wallet</h6>
+      Make sure the blockchain and your Chia wallet are synced.
+      This process can take 1-3 days, and must be complete to join any pool.
+
+      <h6>Step 3: Receive/Request a Mojo</h6>
+      Before you can create your NFT, you’ll need 1 MOJO (fraction of a Chia). Go to
+      <a href="https://faucet.chia.net" target="_blank">https://faucet.chia.net</a>
+      and send 1 MOJO to your wallet address.
+
+      <h6>Step 4: Join GG Pool</h6>
+      In your Chia App, go to the “Pool” tab.
+
+      <p>Enter any of the following addresses to join:</p>
+      <p>(North America) <span class="pool-url">http://us1.ggpool.org</span></p>
+      <p>(Europe) <span class="pool-url">http://eu1.ggpool.org</span></p>
+      <p>(Asia) <span class="pool-url">http://asia1.ggpool.org</span></p>
+      <p>
+      Remember not to include trailing slash in the pool URL.
+      </p>
+  </nb-card-body>
+  <nb-card-footer>
+    <button (click)="dismiss()" nbbutton="" matripple="" class="mat-ripple appearance-filled size-medium shape-rectangle status-basic nb-transition">Close</button>
+  </nb-card-footer>
+</nb-card>

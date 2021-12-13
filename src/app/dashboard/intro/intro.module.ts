@@ -1,0 +1,21 @@
+import { NgModule } from '@angular/core';
+
+import { NbDialogModule, NbCardModule } from '@nebular/theme';
+
+import { JoinDialogComponent } from './join-dialog/join-dialog.component';
+import { IntroComponent } from './intro.component';
+import { IonicModule } from '@ionic/angular';
+
+@NgModule({
+  imports: [
+    NbCardModule,
+    NbDialogModule.forChild(),
+    IonicModule.forRoot(),
+  ],
+  declarations: [
+    IntroComponent,
+    JoinDialogComponent,
+  ],
+  exports: [IntroComponent],
+})
+export class IntroModule { }

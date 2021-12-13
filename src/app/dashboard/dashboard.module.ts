@@ -5,6 +5,7 @@ import { Ng2SmartTableModule } from 'ng2-smart-table';
 
 import { ThemeModule } from '../@theme/theme.module';
 
+import { IntroModule } from './intro/intro.module';
 import { StatisticsModule } from '../statistics/statistics.module';
 
 import { DashboardComponent } from './dashboard.component';
@@ -18,6 +19,7 @@ import { TableAnchorCellComponent } from './table/table-anchor-cell.component';
     Ng2SmartTableModule,
     ThemeModule,
     StatisticsModule,
+    IntroModule,
   ],
   declarations: [
     DashboardComponent,
