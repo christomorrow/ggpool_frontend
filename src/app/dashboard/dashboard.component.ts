@@ -26,6 +26,19 @@ export class DashboardComponent implements OnInit {
   constructor(private apiService: GGPoolApiService) {}
 
   ngOnInit() {
+    const mockData: FarmedBlock[] = [
+      {
+        'block': '123',
+        'coin_hash': 'hash',
+        'farmer_id': 'farmer_id',
+        'luck': 'you have absolutely no luck!',
+        'date': new Date(),
+        'amount': 123,
+      },
+    ];
+    this.recentlyFarmedTableSource.load(mockData);
+
+    // If this API call succeeds, we will overwrite the above mock data.
     this.apiService.getRecentlyFarmedTable()
       .subscribe((table: FarmedBlock[]) => {
         this.recentlyFarmedTableSource.load(table);

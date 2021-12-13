@@ -124,6 +124,8 @@ export class GGPoolApiService implements GGPoolApiFetch {
 	   *     },
 	   *     "21:10": {...},
 	   *     "21:20": {...},
+	   *     ...,
+	   *     "20:50": {...},
 	   * }
 	   */
 
