@@ -68,4 +68,10 @@
       display: none;
     }
   }
+
+  nb-select ::ng-deep {
+    .select-button {
+        text-align: right;
+    }
+  }
 }

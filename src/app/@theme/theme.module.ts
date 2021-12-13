@@ -15,6 +15,7 @@ import {
   NbIconModule,
   NbTabsetModule,
   NbThemeModule,
+  NbFormFieldModule,
 } from '@nebular/theme';
 import { NbEvaIconsModule } from '@nebular/eva-icons';
 import { NbSecurityModule } from '@nebular/security';
@@ -58,6 +59,7 @@ const NB_MODULES = [
   NbIconModule,
   NbEvaIconsModule,
   NbTabsetModule,
+  NbFormFieldModule,
 ];
 const COMPONENTS = [
   SwitcherComponent,

@@ -21,7 +21,7 @@ npm install
 
 ## Development Mode
 
-In this mode, there are no mocked APIs unfortunately. This means that charts and tables that are usually populated will remain empty. This mode is useful if you want to make changes to UI components that do not require pulling data from an API because the development server reloads pretty quickly when it detects a file change. 
+In this mode, there are no mocked APIs unfortunately. This means that charts and tables that are usually populated will remain empty. This mode is useful if you want to make changes to UI components that do not require pulling data from an API because the development server reloads pretty quickly when it detects a file change.
 ```
 npm run start
 ```
@@ -45,6 +45,15 @@ cp -r dist /var/www/ggpool.org/html/static
 
 # And then start the GGPool API Server
 ```
+
+## Production build
+```
+# One time setup
+npm install -g @angular/cli
+
+# Bundling build
+ng build --configuration production
+``
 
 # Learnings
 
