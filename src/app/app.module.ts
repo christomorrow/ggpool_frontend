@@ -24,6 +24,7 @@ import {
 import { ChartsModule } from './charts/charts.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { LeaderboardModule } from './leaderboard/leaderboard.module';
+import { StatementsModule } from './statements/statements.module';
 import { StatisticsModule } from './statistics/statistics.module';
 import { FarmerInfoModule } from './farmer-info/farmer-info.module';
 
@@ -48,6 +49,7 @@ import { FarmerInfoModule } from './farmer-info/farmer-info.module';
     ChartsModule,
     DashboardModule,
     LeaderboardModule,
+    StatementsModule,
     StatisticsModule,
     FarmerInfoModule,
   ],
