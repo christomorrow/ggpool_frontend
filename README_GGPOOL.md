@@ -28,22 +28,17 @@ npm run start
 
 ## Flask Mock API Mode
 
-We have a small Flask application at the root level called *app.py*. It currently has some endpoints defined with some hard coded data so that we can test how some of our charts and tables look with populated data. The **Flask** application is configured to serve static files from `./dist` which is the default folder that the build system output our UI application artifacts to.
+We have a small Flask application at the root level called *app.py*. It currently has some endpoints defined with some hard coded data so that we can test how some of our charts and tables look with populated data.
 ```
-npm run build
 python3 -m flask run -p 8080
 ```
 
 ## Using GGPOOL API Server
 
-You need to build the UI application artifacts and then copy them to the folder location that our API server has been configured to serve static files. At the time of this writing it is under `/var/www/ggpool.org/html/static`.
+See ggpool_processors/README.md to install API server.
 ```
-npm run build
-# Delete old artifacts if they exist
-rm -rf /var/www/ggpool.org/html/static
-cp -r dist /var/www/ggpool.org/html/static
-
 # And then start the GGPool API Server
+./venv/bin/python -m pool.api_server
 ```
 
 ## Production build
@@ -53,6 +48,10 @@ npm install -g @angular/cli
 
 # Bundling build
 ng build --configuration production
+
+# Delete old artifacts if they exist
+rm -rf /var/www/ggpool.org/html/static
+cp -r dist /var/www/ggpool.org/html/static
 ``
 
 # Learnings
