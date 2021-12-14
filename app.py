@@ -1,24 +1,25 @@
 import datetime
+from functools import update_wrapper
 import gzip
 import json
 import os
 import random
 import uuid
 
-from flask import Flask, send_from_directory, make_response
-from flask_compress import Compress
+from flask import Flask, make_response
 
 
-ui_base_path = os.path.abspath('dist')
-ui_static_path = ui_base_path
-
-app = Flask(__name__, static_folder=ui_base_path,
-            static_url_path=ui_static_path)
+app = Flask(__name__)
 
 
-@app.route('/')
-def index():
-    return send_from_directory(app.static_folder, 'index.html')
+def cross_origin(*args, **kwargs):
+    def decorator(f):
+        def wrapped_function(*args, **kwargs):
+            resp = make_response(f(*args, **kwargs))
+            resp.headers["Access-Control-Allow-Origin"] = "*"
+            return resp
+        return update_wrapper(wrapped_function, f)
+    return decorator
 
 
 pool_netspaces = [
@@ -55,6 +56,7 @@ farmed_blocks = [
 ]
 
 @app.route('/api/pool_info')
+@cross_origin()
 def pool_info():
     return json.dumps({
         'pool_netspaces': pool_netspaces,
@@ -74,6 +76,7 @@ leaders = [
 ]
 
 @app.route('/api/leaderboard')
+@cross_origin()
 def leaderboard():
     return json.dumps({
         'leaders': leaders,
@@ -122,6 +125,7 @@ harvesters = [
 ]
 
 @app.route('/api/farmer_info')
+@cross_origin()
 def farmer_info():
     return json.dumps({
         'harvesters': harvesters,
@@ -149,8 +153,3 @@ def farmer_info():
             },
         ],
     })
-
-
-@app.route('/<path:path>')
-def static_asset(path):
-    return send_from_directory(app.static_url_path, path)

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, isDevMode } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { shareReplay } from 'rxjs/operators';
@@ -23,8 +23,13 @@ export class GGPoolApiService implements GGPoolApiFetch {
   poolInfo: Observable<PoolInfo>;
   farmerInfo: Observable<FarmerInfo>;
   leaderboard: Observable<Leaderboard>;
+  apiServerAddress: string = '';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {
+    if (isDevMode()) {
+        this.apiServerAddress = 'http://localhost:8080/';
+    }
+  }
 
   /*
    * Primary endpoints
@@ -32,7 +37,7 @@ export class GGPoolApiService implements GGPoolApiFetch {
 
   getGlobalInfo(): Observable<GlobalInfo> {
     if (!this.globalInfo) {
-      this.globalInfo = this.http.get<GlobalInfo>(GGPoolApiEndpoint.globalInfo)
+      this.globalInfo = this.http.get<GlobalInfo>(this.apiServerAddress + GGPoolApiEndpoint.globalInfo)
         .pipe(shareReplay(1));
     }
     return this.globalInfo;
@@ -40,7 +45,7 @@ export class GGPoolApiService implements GGPoolApiFetch {
 
   getPoolInfo(): Observable<PoolInfo> {
     if (!this.poolInfo) {
-      this.poolInfo = this.http.get<PoolInfo>(GGPoolApiEndpoint.poolInfo)
+      this.poolInfo = this.http.get<PoolInfo>(this.apiServerAddress + GGPoolApiEndpoint.poolInfo)
         .pipe(shareReplay(1));
     }
     return this.poolInfo;
@@ -48,7 +53,8 @@ export class GGPoolApiService implements GGPoolApiFetch {
 
   getFarmerInfo(queryParams): Observable<FarmerInfo> {
     if (!this.farmerInfo) {
-      this.farmerInfo = this.http.get<FarmerInfo>(GGPoolApiEndpoint.farmerInfo, { params: queryParams })
+      this.farmerInfo = this.http.get<FarmerInfo>(
+            this.apiServerAddress + GGPoolApiEndpoint.farmerInfo, { params: queryParams })
         .pipe(shareReplay(1));
     }
     return this.farmerInfo;
@@ -56,7 +62,7 @@ export class GGPoolApiService implements GGPoolApiFetch {
 
   getLeaderboard(): Observable<Leaderboard> {
     if (!this.leaderboard) {
-      this.leaderboard = this.http.get<Leaderboard>(GGPoolApiEndpoint.leaderboard)
+      this.leaderboard = this.http.get<Leaderboard>(this.apiServerAddress + GGPoolApiEndpoint.leaderboard)
         .pipe(shareReplay(1));
     }
     return this.leaderboard;

@@ -31,7 +31,7 @@ npm run start
 We have a small Flask application at the root level called *app.py*. It currently has some endpoints defined with some hard coded data so that we can test how some of our charts and tables look with populated data. The **Flask** application is configured to serve static files from `./dist` which is the default folder that the build system output our UI application artifacts to.
 ```
 npm run build
-python3 -m flask run -p 9999
+python3 -m flask run -p 8080
 ```
 
 ## Using GGPOOL API Server
