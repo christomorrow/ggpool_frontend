@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { LocalDataSource } from 'ng2-smart-table';
 
+import { BaseComponent } from '../@core/base/base.component';
 import { GGPoolApiService } from '../@core/service/ggpool-api.service';
 import { Leader } from '../@core/data/ggpool-api-types';
 
@@ -9,14 +10,17 @@ import { Leader } from '../@core/data/ggpool-api-types';
   styleUrls: ['./leaderboard.component.scss'],
   templateUrl: './leaderboard.component.html',
 })
-export class LeaderboardComponent implements OnInit {
+export class LeaderboardComponent extends BaseComponent implements OnInit {
 
   leaderboardTableSource: LocalDataSource = new LocalDataSource();
+  leaderboardTableSub;
 
-  constructor(private apiService: GGPoolApiService) {}
+  constructor(private apiService: GGPoolApiService) {
+    super();
+  }
 
   ngOnInit() {
-    this.apiService.getLeaderboardTable()
+    this.leaderboardTableSub = this.apiService.getLeaderboardTable()
       .subscribe((table: Leader[]) => {
         this.leaderboardTableSource.load(table);
       });

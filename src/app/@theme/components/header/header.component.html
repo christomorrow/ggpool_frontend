@@ -22,10 +22,10 @@
     <nb-action class="control-item">
       <nb-form-field>
       <nb-icon nbPrefix icon="clock-outline"></nb-icon>
-      <nb-select placeholder="1m" shape="round">
+      <nb-select placeholder="1m" shape="round" (selectedChange)="refreshIntervalChange($event)">
         <nb-option value="1">1m</nb-option>
         <nb-option value="2">2m</nb-option>
-        <nb-option value="3">5m</nb-option>
+        <nb-option value="5">5m</nb-option>
       </nb-select>
       </nb-form-field>
     </nb-action>

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { LocalDataSource } from 'ng2-smart-table';
 
+import { BaseComponent } from '../../../../@core/base/base.component';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 import { Payout } from '../../../../@core/data/ggpool-api-types';
 
@@ -10,19 +11,20 @@ import { Payout } from '../../../../@core/data/ggpool-api-types';
   styleUrls: ['./tab-payouts.component.scss'],
   templateUrl: './tab-payouts.component.html',
 })
-export class TabPayoutsComponent implements OnInit {
+export class TabPayoutsComponent extends BaseComponent implements OnInit {
 
   source: LocalDataSource = new LocalDataSource();
+  payoutTableSub;
 
   constructor(private apiService: GGPoolApiService,
               private activatedRoute: ActivatedRoute) {
+    super();
   }
 
   ngOnInit() {
     const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
     const queryParams = { launcher_id: launcherId };
-
-    this.apiService.getPayoutsTable(queryParams)
+    this.payoutTableSub = this.apiService.getPayoutsTable(queryParams)
       .subscribe((data: Payout[]) => {
         this.source.load(data);
       });

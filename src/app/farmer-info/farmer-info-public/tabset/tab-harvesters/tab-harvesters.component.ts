@@ -1,9 +1,10 @@
-import { Component, OnInit, OnChanges, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnChanges } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NbThemeService } from '@nebular/theme';
 import { LocalDataSource } from 'ng2-smart-table';
 import { takeWhile } from 'rxjs/operators';
 
+import { BaseComponent } from '../../../../@core/base/base.component';
 import { Netspace, BlockReward, FarmerInfo, PlotSize, Partial } from '../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 
@@ -12,16 +13,19 @@ import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
   styleUrls: ['./tab-harvesters.component.scss'],
   templateUrl: './tab-harvesters.component.html',
 })
-export class TabHarvestersComponent implements OnInit, OnChanges {
+export class TabHarvestersComponent extends BaseComponent implements OnInit, OnChanges {
 
   source: LocalDataSource = new LocalDataSource();
   echartsInstance: any;
   option: any;
   chartLegend: { iconColor: string; title: string }[];
+  aggregateSpaceChartSub;
+  farmerInfoSub;
 
   constructor(private themeService: NbThemeService,
               private apiService: GGPoolApiService,
               private activatedRoute: ActivatedRoute) {
+    super();
   }
 
   onChartInit(echarts) {
@@ -43,12 +47,12 @@ export class TabHarvestersComponent implements OnInit, OnChanges {
 
         this.setOptions(eTheme);
 
-        this.apiService.getAggregateSpaceChart(queryParams)
+        this.aggregateSpaceChartSub = this.apiService.getAggregateSpaceChart(queryParams)
          .subscribe((aggregateSpaceByTimeSlot) => {
             this.loadEstimatedSpaceChart(eTheme, aggregateSpaceByTimeSlot);
           });
 
-        this.apiService.getFarmerInfo(queryParams)
+        this.farmerInfoSub = this.apiService.getFarmerInfo(queryParams)
           .subscribe((farmerInfo: FarmerInfo) => {
             // TODO: This is still a placeholder
             this.loadBlockRewardsTable(eTheme, { ...farmerInfo });

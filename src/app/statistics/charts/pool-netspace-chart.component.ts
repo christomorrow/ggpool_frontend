@@ -4,6 +4,7 @@ import { delay, takeWhile } from 'rxjs/operators';
 
 import { LayoutService } from '../../@core/utils/layout.service';
 
+import { BaseComponent } from '../../@core/base/base.component';
 import { Netspace } from '../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../@core/service/ggpool-api.service';
 
@@ -12,18 +13,19 @@ import { GGPoolApiService } from '../../@core/service/ggpool-api.service';
   styleUrls: ['./charts-common.component.scss'],
   templateUrl: './pool-netspace-chart.component.html',
 })
-export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges {
+export class PoolNetspaceChartComponent extends BaseComponent implements OnInit, OnDestroy, OnChanges {
 
   private alive = true;
 
   echartsInstance: any;
   option: any;
   chartLegend: { iconColor: string; title: string }[];
+  poolNetspaceChartSub;
 
   constructor(private themeService: NbThemeService,
               private layoutService: LayoutService,
               private apiService: GGPoolApiService) {
-
+    super();
     this.layoutService.onSafeChangeLayoutSize()
       .pipe(
         takeWhile(() => this.alive),
@@ -47,7 +49,7 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
 
         this.setOptions(eTheme);
 
-        this.apiService.getPoolNetspaceChart()
+        this.poolNetspaceChartSub = this.apiService.getPoolNetspaceChart()
           .subscribe((poolNetspaces: Netspace[]) => {
 
             const combinedKey = 'Combined';
@@ -405,5 +407,6 @@ export class PoolNetspaceChartComponent implements OnInit, OnDestroy, OnChanges 
 
   ngOnDestroy() {
     this.alive = false;
+    super.ngOnDestroy();
   }
 }

@@ -1,8 +1,9 @@
 import { Injectable, isDevMode } from '@angular/core';
+import { Params } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { shareReplay } from 'rxjs/operators';
-import { map } from 'rxjs/operators';
+import { Observable, BehaviorSubject, combineLatest, interval } from 'rxjs';
+import { shareReplay, switchMap, startWith, share, map, withLatestFrom } from 'rxjs/operators';
+import { HeaderComponent } from '../../@theme/components/header/header.component';
 
 import {
   GGPoolApiFetch, GlobalInfo, PoolInfo, FarmerInfo, FarmedBlock, Leaderboard, Leader, Netspace,
@@ -21,9 +22,20 @@ export class GGPoolApiService implements GGPoolApiFetch {
 
   globalInfo: Observable<GlobalInfo>;
   poolInfo: Observable<PoolInfo>;
-  farmerInfo: Observable<FarmerInfo>;
+  farmerInfo: { [key: string]: Observable<FarmerInfo> } = {};
   leaderboard: Observable<Leaderboard>;
   apiServerAddress: string = '';
+
+  /*
+  * This meets our following requirements:
+  * 1. Http request is made once for multiple subscribers.
+  * 2. Observable only emits when Http request succeeds.
+  * 3. Request is made periodically based on timer and once initially.
+  * 4. Interval can be dynamically changed.
+  */
+  private readonly autoRefresh = HeaderComponent.getRefreshInterval().pipe(
+    switchMap(val => interval(val).pipe(startWith(0))));
+  private readonly refreshToken = new BehaviorSubject(undefined);
 
   constructor(private http: HttpClient) {
     if (isDevMode()) {
@@ -35,38 +47,48 @@ export class GGPoolApiService implements GGPoolApiFetch {
    * Primary endpoints
    */
 
-  getGlobalInfo(): Observable<GlobalInfo> {
-    if (!this.globalInfo) {
-      this.globalInfo = this.http.get<GlobalInfo>(this.apiServerAddress + GGPoolApiEndpoint.globalInfo)
-        .pipe(shareReplay(1));
-    }
-    return this.globalInfo;
-  }
+   getGlobalInfo(): Observable<GlobalInfo> {
+     if (!this.globalInfo) {
+       this.globalInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
+         switchMap(() => this.http.get<GlobalInfo>(this.apiServerAddress + GGPoolApiEndpoint.globalInfo)),
+         share(),
+       );
+     }
+     return this.globalInfo;
+   }
 
-  getPoolInfo(): Observable<PoolInfo> {
-    if (!this.poolInfo) {
-      this.poolInfo = this.http.get<PoolInfo>(this.apiServerAddress + GGPoolApiEndpoint.poolInfo)
-        .pipe(shareReplay(1));
-    }
-    return this.poolInfo;
-  }
+   getPoolInfo(): Observable<PoolInfo> {
+     if (!this.poolInfo) {
+       this.poolInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
+         switchMap(() => this.http.get<PoolInfo>(this.apiServerAddress + GGPoolApiEndpoint.poolInfo)),
+         share(),
+       );
+     }
+     return this.poolInfo;
+   }
 
-  getFarmerInfo(queryParams): Observable<FarmerInfo> {
-    if (!this.farmerInfo) {
-      this.farmerInfo = this.http.get<FarmerInfo>(
-            this.apiServerAddress + GGPoolApiEndpoint.farmerInfo, { params: queryParams })
-        .pipe(shareReplay(1));
-    }
-    return this.farmerInfo;
-  }
+   getFarmerInfo(queryParams): Observable<FarmerInfo> {
+     const launcherId = queryParams['launcher_id'];
+     if (!(launcherId in this.farmerInfo)) {
+       this.farmerInfo[launcherId] = combineLatest(this.autoRefresh, this.refreshToken).pipe(
+         switchMap(() => this.http.get<FarmerInfo>(
+             this.apiServerAddress + GGPoolApiEndpoint.farmerInfo,
+             { params: { launcher_id: queryParams['launcher_id'] } })),
+         share(),
+       );
+     }
+     return this.farmerInfo[launcherId];
+   }
 
-  getLeaderboard(): Observable<Leaderboard> {
-    if (!this.leaderboard) {
-      this.leaderboard = this.http.get<Leaderboard>(this.apiServerAddress + GGPoolApiEndpoint.leaderboard)
-        .pipe(shareReplay(1));
-    }
-    return this.leaderboard;
-  }
+   getLeaderboard(): Observable<Leaderboard> {
+     if (!this.leaderboard) {
+       this.leaderboard = combineLatest(this.autoRefresh, this.refreshToken).pipe(
+         switchMap(() => this.http.get<Leaderboard>(this.apiServerAddress + GGPoolApiEndpoint.leaderboard)),
+         share(),
+       );
+     }
+     return this.leaderboard;
+   }
 
   /*
    * Auxillary functions to extract specific data from primary endpoints.

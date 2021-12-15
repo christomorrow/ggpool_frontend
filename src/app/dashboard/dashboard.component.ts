@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { LocalDataSource } from 'ng2-smart-table';
 
 import { GGPoolApiService } from '../@core/service/ggpool-api.service';
-import { FarmedBlock } from '../@core/data/ggpool-api-types';
+import { BaseComponent } from '../@core/base/base.component';
+import { FarmedBlock, GlobalInfo, PoolInfo } from '../@core/data/ggpool-api-types';
 import { TableAnchorCellComponent } from './table/table-anchor-cell.component';
 
 @Component({
@@ -10,7 +11,7 @@ import { TableAnchorCellComponent } from './table/table-anchor-cell.component';
   styleUrls: ['./dashboard.component.scss'],
   templateUrl: './dashboard.component.html',
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent extends BaseComponent implements OnInit {
 
   cardSummary: any = {
     globalNetspace: '34.35 EIB',
@@ -22,8 +23,14 @@ export class DashboardComponent implements OnInit {
   };
 
   recentlyFarmedTableSource: LocalDataSource = new LocalDataSource();
+  globalInfoSub;
+  poolInfoSub;
+  recentlyFarmedSub;
+  globalInfoSub2;
 
-  constructor(private apiService: GGPoolApiService) {}
+  constructor(private apiService: GGPoolApiService) {
+    super();
+  }
 
   ngOnInit() {
     const mockData: FarmedBlock[] = [
@@ -39,9 +46,28 @@ export class DashboardComponent implements OnInit {
     this.recentlyFarmedTableSource.load(mockData);
 
     // If this API call succeeds, we will overwrite the above mock data.
-    this.apiService.getRecentlyFarmedTable()
+    this.recentlyFarmedSub = this.apiService.getRecentlyFarmedTable()
       .subscribe((table: FarmedBlock[]) => {
         this.recentlyFarmedTableSource.load(table);
+      });
+
+    this.globalInfoSub = this.apiService.getGlobalInfo()
+      .subscribe((info: GlobalInfo) => {
+        this.cardSummary.globalNetspace = info.global_netspace;
+      });
+
+    this.globalInfoSub2 = this.apiService.getGlobalInfo()
+      .subscribe((info: GlobalInfo) => {
+        this.cardSummary.globalNetspace = info.global_netspace;
+      });
+
+    this.poolInfoSub = this.apiService.getPoolInfo()
+      .subscribe((info: PoolInfo) => {
+        this.cardSummary.poolNetspace = info.pool_netspace;
+        this.cardSummary.farmersOnline = info.farmer_online;
+        this.cardSummary.estTimeToWin = info.estimate_win_time + ' seconds';  // TODO: Change to minutes.
+        this.cardSummary.blocksFarmed = info.block_farmed_day + ' (day)';
+        this.cardSummary.xchFarmed = info.block_farmed_day * 2;
       });
   }
 

@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { NbMediaBreakpointsService, NbMenuService, NbSidebarService, NbThemeService } from '@nebular/theme';
+import { BehaviorSubject } from 'rxjs';
 
 import { UserData } from '../../../@core/data/users';
 import { LayoutService } from '../../../@core/utils';
@@ -39,6 +40,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   currentTheme = 'default';
 
   userMenu = [ { title: 'Profile' }, { title: 'Log out' } ];
+
+  static refreshInterval = new BehaviorSubject(60 * 1000);
 
   constructor(private sidebarService: NbSidebarService,
               private menuService: NbMenuService,
@@ -90,5 +93,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
   navigateHome() {
     this.menuService.navigateHome();
     return false;
+  }
+
+  refreshIntervalChange(value) {
+    HeaderComponent.refreshInterval.next(Number(value) * 60 * 1000);
+  }
+
+  static getRefreshInterval() {
+    return HeaderComponent.refreshInterval;
   }
 }

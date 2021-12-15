@@ -1,9 +1,10 @@
-import { Component, OnInit, OnChanges, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnChanges } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NbThemeService } from '@nebular/theme';
 import { LocalDataSource } from 'ng2-smart-table';
 import { takeWhile } from 'rxjs/operators';
 
+import { BaseComponent } from '../../../../@core/base/base.component';
 import { Netspace, BlockReward, FarmerInfo } from '../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 
@@ -12,16 +13,18 @@ import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
   styleUrls: ['./tab-fees.component.scss'],
   templateUrl: './tab-fees.component.html',
 })
-export class TabFeesComponent implements OnInit, OnChanges {
+export class TabFeesComponent extends BaseComponent implements OnInit, OnChanges {
 
   source: LocalDataSource = new LocalDataSource();
   echartsInstance: any;
   option: any;
   chartLegend: { iconColor: string; title: string }[];
+  farmerInfoSub;
 
   constructor(private themeService: NbThemeService,
               private apiService: GGPoolApiService,
               private activatedRoute: ActivatedRoute) {
+    super();
   }
 
   onChartInit(echarts) {
@@ -43,7 +46,7 @@ export class TabFeesComponent implements OnInit, OnChanges {
 
         this.setOptions(eTheme);
 
-        this.apiService.getFarmerInfo(queryParams)
+        this.farmerInfoSub = this.apiService.getFarmerInfo(queryParams)
           .subscribe((farmerInfo: FarmerInfo) => {
             this.loadLastFiftyBlockRewardsChart(eTheme, { ...farmerInfo });
             this.loadBlockRewardsTable(eTheme, { ...farmerInfo });
