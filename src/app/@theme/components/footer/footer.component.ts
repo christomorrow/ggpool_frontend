@@ -5,7 +5,7 @@ import { Component } from '@angular/core';
   styleUrls: ['./footer.component.scss'],
   template: `
     <span>
-      © 2021 GG Pool
+      © {{ date.getFullYear() }} GG Pool
     </span>
     <div class="disclosures">
       <a [routerLink]="['/statements/terms']">Terms</a>
@@ -30,4 +30,5 @@ import { Component } from '@angular/core';
   `,
 })
 export class FooterComponent {
+  date: Date = new Date();
 }

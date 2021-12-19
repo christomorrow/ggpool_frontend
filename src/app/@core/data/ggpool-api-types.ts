@@ -144,6 +144,7 @@ export interface Harvester {
   plot_sizes: PlotSize[];
   valid_partial: number;
   invalid_partial: number;
+  partial_percent: string;  // This is generated from client code and has nothing to do with the backend
   last_seen: Date;
   online: boolean;
   partials: Partial[];

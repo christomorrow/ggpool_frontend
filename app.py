@@ -59,6 +59,11 @@ def pool_info():
     ]
 
     return json.dumps({
+        'global_netspace': 999.99,
+        'pool_netspace': 123.45,
+        'farmer_online': 25,
+        'estimate_win_time': 11102,
+        'block_farmed_day': 51,
         'pool_netspaces': pool_netspaces,
         'total_farmed_blocks': total_farmed_blocks,
         'farmed_blocks': farmed_blocks,
@@ -100,8 +105,8 @@ def farmer_info():
     harvesters = [
         {
             'harvester_id': str(uuid.uuid4()),
-            'alias': f'harvester_{i}',
-            'plot_size': 1234.12,
+            'alias': f'harvester_{i}' if i % 2 else "",  # Only some harvesters will have an alias
+            'plot_size': random.uniform(.01, .99) * 10,  # Units: TiB
             'plot_sizes': [
                 {
                     'date': (now + datetime.timedelta(minutes=j*10)).isoformat(),
@@ -113,8 +118,8 @@ def farmer_info():
             ],
             'valid_partial': random.randrange(10, 50),
             'invalid_partial': random.randrange(1, 5),
-            'last_seen': now.isoformat(),
-            'online': True,
+            'last_seen': (now - datetime.timedelta(minutes=random.randrange(1, 10000))).isoformat(),
+            'online': True if i % 2 else False,
             'partials': [
                 {
                     'date': (now + datetime.timedelta(minutes=j*10)).isoformat(),
@@ -124,7 +129,7 @@ def farmer_info():
                 for j in range(24 * 6)  # Each hour in a day have 6 increments of 10 minutes
             ],
         }
-        for i in range(2)  # Number of harvesters
+        for i in range(10)  # Number of harvesters
     ]
 
     return json.dumps({

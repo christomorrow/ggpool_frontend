@@ -245,6 +245,31 @@ export class GGPoolApiService implements GGPoolApiFetch {
       );
   }
 
+  getHarvesterTable(queryParams): Observable<Harvester[]> {
+    return this.getFarmerInfo(queryParams)
+      .pipe(
+        map((farmerInfo: FarmerInfo) => {
+          farmerInfo.harvesters.forEach((harvester: Harvester) => {
+            const partialCount = harvester.valid_partial + harvester.invalid_partial;
+            const validPartialPercent = harvester.valid_partial / partialCount;
+            const validPartialPercentStr = (validPartialPercent * 100).toFixed(2) + '%';
+
+            harvester.partial_percent = `${harvester.valid_partial}/${partialCount} (${validPartialPercentStr})`;
+
+            if (harvester.alias === '') {
+              harvester.alias = harvester.harvester_id;
+            }
+          });
+
+          farmerInfo.harvesters.sort((x, y) => {
+            return new Date(x.last_seen).getTime() - new Date(y.last_seen).getTime();
+          });
+
+          return farmerInfo.harvesters;
+        }),
+      );
+  }
+
   getFoundBlocksTable(queryParams): Observable<FoundBlock[]> {
     return this.getFarmerInfo(queryParams)
       .pipe(

@@ -5,7 +5,7 @@ import { LocalDataSource } from 'ng2-smart-table';
 import { takeWhile } from 'rxjs/operators';
 
 import { BaseComponent } from '../../../../@core/base/base.component';
-import { Netspace, BlockReward, FarmerInfo, PlotSize, Partial } from '../../../../@core/data/ggpool-api-types';
+import { Netspace, BlockReward, FarmerInfo, PlotSize, Harvester } from '../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 
 @Component({
@@ -20,7 +20,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
   option: any;
   chartLegend: { iconColor: string; title: string }[];
   aggregateSpaceChartSub;
-  farmerInfoSub;
+  harvesterChartSub;
 
   constructor(private themeService: NbThemeService,
               private apiService: GGPoolApiService,
@@ -52,10 +52,9 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
             this.loadEstimatedSpaceChart(eTheme, aggregateSpaceByTimeSlot);
           });
 
-        this.farmerInfoSub = this.apiService.getFarmerInfo(queryParams)
-          .subscribe((farmerInfo: FarmerInfo) => {
-            // TODO: This is still a placeholder
-            this.loadBlockRewardsTable(eTheme, { ...farmerInfo });
+        this.harvesterChartSub = this.apiService.getHarvesterTable(queryParams)
+          .subscribe((harvesters: Harvester[]) => {
+            this.loadHarvesterTable(eTheme, harvesters);
           });
       });
   }
@@ -121,21 +120,8 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
     this.option = { ...this.option };
   }
 
-  loadBlockRewardsTable(eTheme, farmerInfo: FarmerInfo) {
-    const discount = farmerInfo.discount;
-    const totalDiscount = 1 - discount.rank - discount.tenure - discount.promo;
-
-    /*
-     * TODO: We want to eventually change the first value of Math.max to 0.75 or to some other
-     * non-zero threshold.
-     */
-
-    const feePercent = Math.max(0, totalDiscount);
-
-    farmerInfo.block_rewards.forEach((reward: BlockReward) => {
-      reward['fee_percent'] = feePercent;
-    });
-    this.source.load(farmerInfo.block_rewards);
+  loadHarvesterTable(eTheme, harvesters: Harvester[]) {
+    this.source.load(harvesters);
   }
 
   setOptions(eTheme) {
@@ -323,47 +309,86 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
     },
     // 'filter' and 'sort' are column attributes defined in `ng2-smart-table`.
     columns: {
-      block: {
-        title: 'Block #',
+      alias: {
+        title: 'Name',
         type: 'text',
         filter: false,
         sort: false,
       },
-      date: {
-        title: 'Date',
-        type: 'text',
-        filter: false,
-        sort: false,
-      },
-      reward: {
-        title: 'Reward (XCH)',
-        type: 'text',
-        filter: false,
-        sort: false,
-      },
-      share: {
-        title: 'Block Reward %',
-        type: 'text',
-        filter: false,
-        sort: false,
-      },
-      fee: {
-        title: 'Fees (XCH)',
+      plot_size: {
+        title: 'Estimated Space',
         type: 'text',
         filter: false,
         sort: false,
         valuePrepareFunction: (value, row, cell) => {
-          return value.toFixed(12);
+          const labels: string[] = ['GiB', 'TiB', 'PiB', 'EiB'];
+          const base: number = 1024;
+
+          // Convert input TiB to MiB
+          value *= base * base;
+
+          for (const label of labels) {
+            value /= base;
+
+            if (value < base) {
+              return `${value.toFixed(2)} ${label}`;
+            }
+          }
+
+          return `${value.toFixed(2)} ${labels[labels.length - 1]}`;
         },
       },
-      fee_percent: {
-        title: 'Fee %',
+      partial_percent: {
+        title: 'Partials',
+        type: 'text',
+        filter: false,
+        sort: false,
+      },
+      online: {
+        title: 'Status',
         type: 'text',
         filter: false,
         sort: false,
         valuePrepareFunction: (value, row, cell) => {
-          return value.toFixed(4) + '%';
+          return value ? 'Online' : 'Offline';
         },
+      },
+      last_seen: {
+        title: 'Last Seen',
+        type: 'text',
+        filter: false,
+        sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          // TODO: We can probably make this more efficient by not creating a new
+          // Date object for the current date each time.
+          const currentDate: Date = new Date();
+          const lastSeenDate: Date = new Date(value);
+          const msDiff: number = currentDate.getTime() - lastSeenDate.getTime();
+          const secDiff: number = Math.floor(msDiff / 1000);
+          const minDiff: number = secDiff / 60;
+          const hourDiff: number = minDiff / 60;
+          const dayDiff: number = hourDiff / 24;
+
+          if (dayDiff >= 1) {
+            return `${Math.floor(dayDiff)} days ago`;
+          }
+          if (hourDiff >= 1) {
+            return `${Math.floor(hourDiff)} hours ago`;
+          }
+          if (minDiff >= 1) {
+            return `${Math.floor(minDiff)} minutes ago`;
+          }
+          if (secDiff >= 1) {
+            return `${Math.floor(secDiff)} seconds ago`;
+          }
+          return `1 second ago`;
+        },
+      },
+      partial_chart: {
+        title: 'Space Summary',
+        type: 'text',
+        filter: false,
+        sort: false,
       },
     },
   };
