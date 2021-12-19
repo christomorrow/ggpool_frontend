@@ -56,6 +56,11 @@ export const routes: Routes = [
       },
     ],
   },
+
+  /* TODO: We are disabling this for production since we don't want to expose
+   * example components provided by ngx-admin. Re-enable this for development
+   * when we start working on authentication again.
+
   {
     path: 'auth',
     component: NbAuthComponent,
@@ -86,6 +91,9 @@ export const routes: Routes = [
       },
     ],
   },
+
+  */
+
   { path: '**', redirectTo: '' },
 ];
 
