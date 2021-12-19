@@ -131,13 +131,8 @@ In **app/@theme/styles/*.ts**, there are a bunch of CSS classnames defined. One 
 # Cleanup Required
 
 - **Figure our why the "Pool Netspace" chart legend color is not matching up.**
-- Add logos to various places
-- Remove authentication routes
-- Modify/Cleanup footer elements
 - Remove top-right navigation menu for "logged in user"
-- Finalize chart hover tooltip customization (ie. cross vs axis).
 - For charts, ensure that y-axis labels have enough room to be displayed when the text is long
-- Do we need to make our tables sortable or searchable?
 - Fix Statistics "Pool Netspace" hover tooltip colors to max legend colors
 - Fix display location of hover tooltip for charts. Sometimees some data get cut off
 - Fix floating point precision for display on charts and tables
