@@ -23,6 +23,24 @@ def cross_origin(*args, **kwargs):
     return decorator
 
 
+@app.route('/api/global_info')
+@cross_origin()
+def global_info():
+    coin_prices = [
+        {
+            'date': now.isoformat(),
+            'price': i,
+        }
+        for i in range(30)
+    ]
+
+    return json.dumps({
+        'global_netspace': 111111,
+        'coin_prices': coin_prices,
+        'btc_price': '123457',
+    })
+
+
 @app.route('/api/pool_info')
 @cross_origin()
 def pool_info():

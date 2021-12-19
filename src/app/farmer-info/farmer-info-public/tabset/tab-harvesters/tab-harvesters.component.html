@@ -20,3 +20,7 @@
   <ng2-smart-table [settings]="tableSettings" [source]="source">
   </ng2-smart-table>
 </nb-card-body>
+
+<nb-card-body *ngFor="let harvester of harvesters">
+  <ngx-harvester-space-sparkline [value]="harvester.plot_size"></ngx-harvester-space-sparkline>
+</nb-card-body>

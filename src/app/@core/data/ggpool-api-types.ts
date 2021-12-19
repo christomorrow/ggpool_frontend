@@ -124,7 +124,7 @@ export interface FoundBlock {
 
 export interface Partial {
   date: Date;
-  point: string;
+  point: number;
   valid: boolean;
 }
 
@@ -144,10 +144,14 @@ export interface Harvester {
   plot_sizes: PlotSize[];
   valid_partial: number;
   invalid_partial: number;
-  partial_percent: string;  // This is generated from client code and has nothing to do with the backend
   last_seen: Date;
   online: boolean;
   partials: Partial[];
+
+  // TODO: Maybe we shouldddd have a separate server/client types where the client
+  // can inherit from the server type and then add additional fields.
+  // The following fields are generated for client usage only
+  partial_percent: string;
 }
 
 export abstract class GGPoolApiFetch {

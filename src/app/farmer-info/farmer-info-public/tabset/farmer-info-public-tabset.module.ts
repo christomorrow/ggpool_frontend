@@ -8,6 +8,8 @@ import { StatisticsModule } from '../../../statistics/statistics.module';
 
 import { ECommerceLegendChartComponent } from '../../../charts/legend-chart/legend-chart.component';
 import { FarmerInfoPublicTabsetComponent } from './farmer-info-public-tabset.component';
+import { HarvesterPartialSparklineComponent } from './tab-harvesters/partial-sparkline/harvester-partial-sparkline.component';
+import { HarvesterSpaceSparklineComponent } from './tab-harvesters/space-sparkline/harvester-space-sparkline.component';
 import { TabHarvestersComponent } from './tab-harvesters/tab-harvesters.component';
 import { TabRewardsComponent } from './tab-rewards/tab-rewards.component';
 import { TabFoundBlocksComponent } from './tab-found-blocks/tab-found-blocks.component';
@@ -26,6 +28,8 @@ import { TabFeesComponent } from './tab-fees/tab-fees.component';
   ],
   declarations: [
     FarmerInfoPublicTabsetComponent,
+    HarvesterPartialSparklineComponent,
+    HarvesterSpaceSparklineComponent,
     TabHarvestersComponent,
     TabRewardsComponent,
     TabFoundBlocksComponent,
@@ -34,6 +38,8 @@ import { TabFeesComponent } from './tab-fees/tab-fees.component';
   ],
   exports: [
     FarmerInfoPublicTabsetComponent,
+    HarvesterPartialSparklineComponent,
+    HarvesterSpaceSparklineComponent,
     TabHarvestersComponent,
     TabRewardsComponent,
     TabFoundBlocksComponent,

@@ -8,6 +8,9 @@ import { BaseComponent } from '../../../../@core/base/base.component';
 import { Netspace, BlockReward, FarmerInfo, PlotSize, Harvester } from '../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 
+import { HarvesterPartialSparklineComponent } from './partial-sparkline/harvester-partial-sparkline.component';
+import { HarvesterSpaceSparklineComponent } from './space-sparkline/harvester-space-sparkline.component';
+
 @Component({
   selector: 'ngx-farmer-info-public-harvesters',
   styleUrls: ['./tab-harvesters.component.scss'],
@@ -19,6 +22,8 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
   echartsInstance: any;
   option: any;
   chartLegend: { iconColor: string; title: string }[];
+  harvesters: Harvester[];
+  farmerInfoSub;
   aggregateSpaceChartSub;
   harvesterChartSub;
 
@@ -46,6 +51,11 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         const eTheme: any = theme.variables.poolNetspace;
 
         this.setOptions(eTheme);
+
+        this.farmerInfoSub = this.apiService.getFarmerInfo(queryParams)
+          .subscribe((farmerInfo: FarmerInfo) => {
+            this.harvesters = farmerInfo.harvesters;
+          });
 
         this.aggregateSpaceChartSub = this.apiService.getAggregateSpaceChart(queryParams)
          .subscribe((aggregateSpaceByTimeSlot) => {
@@ -339,7 +349,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         },
       },
       partial_percent: {
-        title: 'Partials',
+        title: 'Partial Percent',
         type: 'text',
         filter: false,
         sort: false,
@@ -384,11 +394,25 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
           return `1 second ago`;
         },
       },
-      partial_chart: {
-        title: 'Space Summary',
-        type: 'text',
+      plot_sizes: {
+        title: 'Space Sparkline (1 day)',
+        type: 'custom',
         filter: false,
         sort: false,
+        renderComponent: HarvesterSpaceSparklineComponent,
+        valuePrepareFunction: (value, row, cell) => {
+          return JSON.stringify(value);
+        },
+      },
+      partials: {
+        title: 'Partial Sparkline (1 day)',
+        type: 'custom',
+        filter: false,
+        sort: false,
+        renderComponent: HarvesterPartialSparklineComponent,
+        valuePrepareFunction: (value, row, cell) => {
+          return JSON.stringify(value);
+        },
       },
     },
   };

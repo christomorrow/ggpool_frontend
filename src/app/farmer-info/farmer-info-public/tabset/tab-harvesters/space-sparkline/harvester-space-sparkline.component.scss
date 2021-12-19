@@ -1,0 +1,15 @@
+@import '../../../../../@theme/styles/themes';
+@import '~@nebular/theme/styles/global/breakpoints';
+
+@include nb-install-component() {
+  flex: 1;
+  position: relative;
+  display: block;
+  overflow: hidden;
+
+  .echart {
+    display: inline;
+    height: 40px;
+    width: 300%;
+  }
+}
