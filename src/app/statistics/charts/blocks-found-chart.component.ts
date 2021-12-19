@@ -4,6 +4,7 @@ import { delay, map, takeWhile } from 'rxjs/operators';
 
 import { LayoutService } from '../../@core/utils/layout.service';
 
+import { BaseComponent } from '../../@core/base/base.component';
 import { TotalFarmedBlock } from '../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../@core/service/ggpool-api.service';
 
@@ -12,18 +13,19 @@ import { GGPoolApiService } from '../../@core/service/ggpool-api.service';
   styleUrls: ['./charts-common.component.scss'],
   templateUrl: './blocks-found-chart.component.html',
 })
-export class BlocksFoundChartComponent implements OnInit, OnDestroy, OnChanges {
+export class BlocksFoundChartComponent extends BaseComponent implements OnInit, OnDestroy, OnChanges {
 
   private alive = true;
 
   echartsInstance: any;
   option: any;
   chartLegend: {iconColor: string; title: string}[];
+  blocksFarmedChartSub;
 
   constructor(private themeService: NbThemeService,
               private layoutService: LayoutService,
               private apiService: GGPoolApiService) {
-
+    super();
     this.layoutService.onSafeChangeLayoutSize()
       .pipe(
         takeWhile(() => this.alive),
@@ -48,7 +50,7 @@ export class BlocksFoundChartComponent implements OnInit, OnDestroy, OnChanges {
         this.setOptions(eTheme);
         this.setLegend(eTheme);
 
-        this.apiService.getBlocksFarmedChart()
+        this.blocksFarmedChartSub = this.apiService.getBlocksFarmedChart()
           .pipe(
             map((totalFarmedBlocks: TotalFarmedBlock[]) =>  {
 
@@ -174,5 +176,6 @@ export class BlocksFoundChartComponent implements OnInit, OnDestroy, OnChanges {
 
   ngOnDestroy() {
     this.alive = false;
+    super.ngOnDestroy();
   }
 }
