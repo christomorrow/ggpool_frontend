@@ -134,7 +134,7 @@ def farmer_info():
                 for j in range(24 * 6)  # Each hour in a day have 6 increments of 10 minutes
                 if j % 24  # Don't generate data for some 10 minute slots
             ],
-            'valid_partial': random.randrange(10, 50),
+            'valid_partial': random.randrange(10, 50),  # NOTE: Mock number will not patch partials[i]['valid']
             'invalid_partial': random.randrange(1, 5),
             'last_seen': (now - datetime.timedelta(minutes=random.randrange(1, 10000))).isoformat(),
             'online': True if i % 2 else False,
@@ -142,7 +142,7 @@ def farmer_info():
                 {
                     'date': (now + datetime.timedelta(minutes=j*10)).isoformat(),
                     'point': random.randrange(10, 200),
-                    'valid': True,
+                    'valid': True if random.randrange(0, 10) < 9 else False,  # Generate 10% invalid partials
                 }
                 for j in range(24 * 6)  # Each hour in a day have 6 increments of 10 minutes
             ],

@@ -22,7 +22,6 @@ export class HarvesterSpaceSparklineComponent implements OnInit, OnDestroy, OnCh
   chartSeries: number[] = [];
   echartsInstance: any;
   option: any;
-  chartLegend: {iconColor: string; title: string}[];
 
   constructor(private themeService: NbThemeService,
               private layoutService: LayoutService) {
@@ -53,15 +52,28 @@ export class HarvesterSpaceSparklineComponent implements OnInit, OnDestroy, OnCh
       )
       .subscribe(theme => {
         const eTheme: any = theme.variables.poolNetspace;
+        const xAxisTimeSlot: string[] = [];
+
+        // Generate X-axis 10-minute time slots
+        for (let hour: number = 0; hour < 24; hour++) {
+          for (let min: number = 0; min < 60; min += 10) {
+            const hourStr: string = hour.toString().padStart(2, '0');
+            const minStr: string = min.toString().padStart(2, '0');
+            const timeStr: string = `${hourStr}:${minStr}`;
+
+            xAxisTimeSlot.push(timeStr);
+          }
+        }
 
         this.option = this.getChartOptions(eTheme, this.chartSeries);
+        this.option.xAxis.data = xAxisTimeSlot;
+        this.option = { ...this.option };
       });
   }
 
   getChartOptions(eTheme, data) {
     return {
       renderer: 'svg',
-      color: ['#3398DB'],
       tooltip: {
         trigger: 'axis',
         axisPointer: {
@@ -82,12 +94,15 @@ export class HarvesterSpaceSparklineComponent implements OnInit, OnDestroy, OnCh
         type: 'value',
         show: false,
       },
-      series: {
-        name: 'Space',
-        type: 'bar',
-        barWidth: '30%',
-        data: data,
-      },
+      series: [
+        {
+          name: 'TiB',
+          type: 'bar',
+          barWidth: '30%',
+          color: ['#3398DB'],
+          data: data,
+        },
+      ],
     };
   }
 

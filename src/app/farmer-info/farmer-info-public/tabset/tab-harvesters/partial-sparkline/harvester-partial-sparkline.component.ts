@@ -19,10 +19,8 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
   @Input() value: string;
   @Input() rowData: any;
 
-  chartSeries: number[] = [];
   echartsInstance: any;
   option: any;
-  chartLegend: {iconColor: string; title: string}[];
 
   constructor(private themeService: NbThemeService,
               private layoutService: LayoutService) {
@@ -42,11 +40,7 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
 
   ngOnInit(): void {
     const partials: Partial[] = JSON.parse(this.value);
-
-    for (let i = 0; i < partials.length; i++) {
-      // FIXME
-      this.chartSeries.push(1);
-    }
+    const slottedData = this.createTimeBuckets(partials);
 
     this.themeService.getJsTheme()
       .pipe(
@@ -55,14 +49,131 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
       .subscribe(theme => {
         const eTheme: any = theme.variables.poolNetspace;
 
-        this.option = this.getChartOptions(eTheme, this.chartSeries);
+        this.loadPartialSparklineChart(theme, slottedData);
       });
   }
 
-  getChartOptions(eTheme, data) {
+  createTimeBuckets(partials: Partial[]) {
+
+    /*
+     * TODO: We should probably make a utility module for performing transofmrations
+     * like this. The data transformation done here is similar to what is being done
+     * in getAggregateSpaceChart().
+     *
+     * Transform data into format:
+     * {
+     *     "21:00": {
+     *         "validPoints": 945,
+     *         "invalidPoints": 3,
+     *     },
+     *     "21:10": {...},
+     *     "21:20": {...},
+     *     ...,
+     *     "20:50": {...},
+     * }
+     */
+
+     const validPointsKey = 'validPoints';
+     const invalidPointsKey = 'invalidPoints';
+     const partialSparklineData = {};
+
+     // 1. Generate 10 minute slots for one day as dictionary keys
+     for (let hour: number = 0; hour < 24; hour++) {
+       for (let min: number = 0; min < 60; min += 10) {
+
+         const hourStr: string = hour.toString().padStart(2, '0');
+         const minStr: string = min.toString().padStart(2, '0');
+         const timeStr: string = `${hourStr}:${minStr}`;
+
+         partialSparklineData[timeStr] = {};
+         partialSparklineData[timeStr][validPointsKey] = 0;
+         partialSparklineData[timeStr][invalidPointsKey] = 0;
+       }
+     }
+
+     // 2. Separate out partials into 10 minute time slots
+     const slottedPartialList: { [timeSlot: string]: Partial[] } = {};
+
+     for (let i = 0; i < partials.length; i++) {
+       const partial = partials[i];
+       const dataDate: Date = new Date(partial.date);
+       const bucketHour: number = dataDate.getHours();
+       const bucketMin: number = dataDate.getMinutes();
+       const bucketHourStr: string = bucketHour.toString().padStart(2, '0');
+       const bucketMinStr: string = (Math.floor(bucketMin / 10) * 10)
+                                         .toString()
+                                         .padStart(2, '0');
+
+       const bucketTimeStr = `${bucketHourStr}:${bucketMinStr}`;
+
+       if (bucketTimeStr in slottedPartialList) {
+         slottedPartialList[bucketTimeStr].push(partial);
+       } else {
+         slottedPartialList[bucketTimeStr] = [partial];
+       }
+     }
+
+     // 3. Sum up the values for each slot and insert it into the final structure
+     for (const [timeSlot, partialList] of Object.entries(slottedPartialList)) {
+       let validPoints = 0;
+       let invalidPoints = 0;
+
+       partialList.forEach((partial: Partial) => {
+         if (partial.valid) {
+           validPoints += partial.point;
+         } else {
+           invalidPoints += partial.point;
+         }
+       });
+
+       partialSparklineData[timeSlot][validPointsKey] = validPoints;
+       partialSparklineData[timeSlot][invalidPointsKey] = invalidPoints;
+     }
+
+     return partialSparklineData;
+  }
+
+  loadPartialSparklineChart(eTheme, slottedPartials) {
+    const currentDate: Date = new Date();
+    const currentHour: number = currentDate.getHours();
+    const currentMin: number = currentDate.getMinutes();
+
+    // This will be used to rearrange the x and y data based on the current time.
+    // We want to show a 24-hour window where the start/end times are now.
+    const slicePoint: number = currentHour * 6 + Math.ceil(currentMin / 10);
+
+    // It is important to sort the keys because attributes of an object are not
+    // ordered the same way it is created or inserted. Looping through attributes
+    // of an Object is non-deterministic. Here, we want the timeslots to be sorted.
+    let xAxisTimeSlot: string[] = Object.keys(slottedPartials).sort();
+
+    // Now that the time slot keys are sorted, we need to reorder it based on
+    // the current time.
+    const xAxisStartSlice: string[] = xAxisTimeSlot.slice(slicePoint);
+    const xAxisEndSlice: string[] = xAxisTimeSlot.slice(0, slicePoint);
+
+    xAxisTimeSlot = xAxisStartSlice.concat(xAxisEndSlice);
+
+    // Now grab the aggregate space of each time in the same order as the reordered
+    // time slots.
+    const validPoints: number[] = [];
+    const invalidPoints: number[] = [];
+
+    xAxisTimeSlot.forEach((timeSlot: string) => {
+      const slotData = slottedPartials[timeSlot];
+
+      validPoints.push(slotData['validPoints']);
+      invalidPoints.push(slotData['invalidPoints']);
+    });
+
+    this.option = this.getChartOptions(eTheme, validPoints, invalidPoints);
+    this.option.xAxis.data = xAxisTimeSlot;
+    this.option = { ...this.option };
+  }
+
+  getChartOptions(eTheme, validPoints, invalidPoints) {
     return {
       renderer: 'svg',
-      color: ['#3398DB'],
       tooltip: {
         trigger: 'axis',
         axisPointer: {
@@ -83,12 +194,21 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
         type: 'value',
         show: false,
       },
-      series: {
-        name: 'Space',
-        type: 'bar',
-        barWidth: '30%',
-        data: data,
-      },
+      series: [
+        {
+          name: 'Valid',
+          type: 'bar',
+          barWidth: '30%',
+          color: ['#3398DB'],
+          data: validPoints,
+        },
+        {
+          name: 'Invalid',
+          type: 'bar',
+          barWidth: '30%',
+          data: invalidPoints,
+        },
+      ],
     };
   }
 
