@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { LocalDataSource } from 'ng2-smart-table';
 
 import { GGPoolApiService } from '../@core/service/ggpool-api.service';
 import { BaseComponent } from '../@core/base/base.component';
-import { FarmedBlock, GlobalInfo, PoolInfo } from '../@core/data/ggpool-api-types';
+import { FarmedBlock, GlobalInfo, PoolInfo, Notice } from '../@core/data/ggpool-api-types';
 import { TableAnchorCellComponent } from './table/table-anchor-cell.component';
 
 @Component({
@@ -26,7 +26,6 @@ export class DashboardComponent extends BaseComponent implements OnInit {
   globalInfoSub;
   poolInfoSub;
   recentlyFarmedSub;
-  globalInfoSub2;
 
   constructor(private apiService: GGPoolApiService) {
     super();
@@ -56,18 +55,13 @@ export class DashboardComponent extends BaseComponent implements OnInit {
         this.cardSummary.globalNetspace = info.global_netspace;
       });
 
-    this.globalInfoSub2 = this.apiService.getGlobalInfo()
-      .subscribe((info: GlobalInfo) => {
-        this.cardSummary.globalNetspace = info.global_netspace;
-      });
-
     this.poolInfoSub = this.apiService.getPoolInfo()
       .subscribe((info: PoolInfo) => {
         this.cardSummary.poolNetspace = info.pool_netspace;
         this.cardSummary.farmersOnline = info.farmer_online;
-        this.cardSummary.estTimeToWin = info.estimate_win_time + ' seconds';  // TODO: Change to minutes.
+        this.cardSummary.estTimeToWin = info.estimate_win_time;  // TODO: Change to minutes.
         this.cardSummary.blocksFarmed = info.block_farmed_day + ' (day)';
-        this.cardSummary.xchFarmed = info.block_farmed_day * 2;
+        this.cardSummary.xchFarmed = info.block_farmed_day * 2;  // Each block = 2 coins.
       });
   }
 

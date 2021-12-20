@@ -22,6 +22,7 @@ import { NbSecurityModule } from '@nebular/security';
 import { IonicModule } from '@ionic/angular';
 
 import {
+  NoticeBoxComponent,
   FooterComponent,
   HeaderComponent,
   LayoutDirectionSwitcherComponent,
@@ -62,6 +63,7 @@ const NB_MODULES = [
   NbFormFieldModule,
 ];
 const COMPONENTS = [
+  NoticeBoxComponent,
   SwitcherComponent,
   LayoutDirectionSwitcherComponent,
   HeaderComponent,

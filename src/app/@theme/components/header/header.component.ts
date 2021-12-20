@@ -1,18 +1,23 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NbMediaBreakpointsService, NbMenuService, NbSidebarService, NbThemeService } from '@nebular/theme';
-import { BehaviorSubject } from 'rxjs';
 
 import { UserData } from '../../../@core/data/users';
 import { LayoutService } from '../../../@core/utils';
-import { map, takeUntil } from 'rxjs/operators';
-import { Subject } from 'rxjs';
+import { map, takeUntil, filter } from 'rxjs/operators';
+import { Subject, combineLatest, BehaviorSubject } from 'rxjs';
+import { Router, NavigationEnd } from '@angular/router';
+
+import { NoticeBoxComponent } from '../notice-box/notice-box.component';
+import { GGPoolApiService } from '../../../@core/service/ggpool-api.service';
+import { GlobalInfo, Notice } from '../../../@core/data/ggpool-api-types';
+import { BaseComponent } from '../../../@core/base/base.component';
 
 @Component({
   selector: 'ngx-header',
   styleUrls: ['./header.component.scss'],
   templateUrl: './header.component.html',
 })
-export class HeaderComponent implements OnInit, OnDestroy {
+export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy {
 
   private destroy$: Subject<void> = new Subject<void>();
   userPictureOnly: boolean = false;
@@ -42,13 +47,20 @@ export class HeaderComponent implements OnInit, OnDestroy {
   userMenu = [ { title: 'Profile' }, { title: 'Log out' } ];
 
   static refreshInterval = new BehaviorSubject(60 * 1000);
+  globalInfoSub;
+  private lastRouteUrl: string = '';
+
+  @ViewChild(NoticeBoxComponent) noticeBox: NoticeBoxComponent;
 
   constructor(private sidebarService: NbSidebarService,
               private menuService: NbMenuService,
               private themeService: NbThemeService,
               private userService: UserData,
               private layoutService: LayoutService,
-              private breakpointService: NbMediaBreakpointsService) {
+              private breakpointService: NbMediaBreakpointsService,
+              private apiService: GGPoolApiService,
+              private router: Router) {
+    super();
   }
 
   ngOnInit() {
@@ -72,11 +84,31 @@ export class HeaderComponent implements OnInit, OnDestroy {
         takeUntil(this.destroy$),
       )
       .subscribe(themeName => this.currentTheme = themeName);
+
+    const globalInfo = this.apiService.getGlobalInfo();
+    const routerNav = this.router.events.pipe(filter(event => event instanceof NavigationEnd));
+    this.globalInfoSub = combineLatest([globalInfo, routerNav]).subscribe(([info, nav]) => {
+        if (this.router.url === this.lastRouteUrl) {
+          return;
+        }
+        this.lastRouteUrl = this.router.url;
+        let hasNotice = false;
+        info.notices.forEach((notice: Notice) => {
+          if (notice.page === this.router.url) {
+            this.noticeBox.display(notice.title, notice.message);
+            hasNotice = true;
+          }
+        });
+        if (!hasNotice) {
+          this.noticeBox.hide();
+        }
+      });
   }
 
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
+    super.ngOnDestroy();
   }
 
   changeTheme(themeName: string) {

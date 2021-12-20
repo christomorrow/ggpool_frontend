@@ -8,6 +8,14 @@ export interface GlobalInfo {
   global_netspace: number;
   coin_prices: CoinPrice[];
   btc_price: number;
+  notices: Notice[];
+}
+
+export interface Notice {
+  page: string;
+  title: string;
+  message: string;
+  type: string;
 }
 
 export interface CoinPrice {
