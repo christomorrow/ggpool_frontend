@@ -1,5 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { NbMediaBreakpointsService, NbMenuService, NbSidebarService, NbThemeService } from '@nebular/theme';
+import {
+  NbMediaBreakpointsService, NbMenuService, NbSidebarService, NbThemeService,
+  NbSearchService,
+} from '@nebular/theme';
 
 import { UserData } from '../../../@core/data/users';
 import { LayoutService } from '../../../@core/utils';
@@ -59,7 +62,8 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
               private layoutService: LayoutService,
               private breakpointService: NbMediaBreakpointsService,
               private apiService: GGPoolApiService,
-              private router: Router) {
+              private router: Router,
+              private searchService: NbSearchService) {
     super();
   }
 
@@ -102,6 +106,11 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
         if (!hasNotice) {
           this.noticeBox.hide();
         }
+      });
+
+    this.searchService.onSearchSubmit()
+      .subscribe((data: any) => {
+        this.router.navigateByUrl('/farmer/' + data.term);
       });
   }
 

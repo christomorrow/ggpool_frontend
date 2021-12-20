@@ -25,6 +25,8 @@ export class NoticeBoxComponent {
 
   public hide(): void {
     this.show = false;
-    this.closeIntervalSub.unsubscribe();
+    if (this.closeIntervalSub) {
+      this.closeIntervalSub.unsubscribe();
+    }
   }
 }

@@ -29,6 +29,9 @@
       </nb-select>
       </nb-form-field>
     </nb-action>
+
+    <!--
+    TODO: Enable this for user authentication.
     <nb-action class="user-action" *nbIsGranted="['view', 'user']" >
       <nb-user [nbContextMenu]="userMenu"
                [onlyPicture]="userPictureOnly"
@@ -36,7 +39,7 @@
                [picture]="user?.picture">
       </nb-user>
     </nb-action>
+    -->
   </nb-actions>
+  <ngx-notice-box></ngx-notice-box>
 </div>
-
-<ngx-notice-box></ngx-notice-box>
