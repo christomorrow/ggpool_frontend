@@ -142,9 +142,10 @@ def farmer_info():
                 {
                     'date': (now + datetime.timedelta(minutes=j*10)).isoformat(),
                     'point': random.randrange(10, 200),
-                    'valid': True if random.randrange(0, 10) < 9 else False,  # Generate 10% invalid partials
+                    'valid': True if k % 2 else False,
                 }
                 for j in range(24 * 6)  # Each hour in a day have 6 increments of 10 minutes
+                for k in range(2)       # Loop an extra time so that we can have both valid/invalid at same time
             ],
         }
         for i in range(10)  # Number of harvesters

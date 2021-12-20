@@ -154,8 +154,7 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
 
     xAxisTimeSlot = xAxisStartSlice.concat(xAxisEndSlice);
 
-    // Now grab the aggregate space of each time in the same order as the reordered
-    // time slots.
+    // Now grab the aggregate data of each time slot in the new order
     const validPoints: number[] = [];
     const invalidPoints: number[] = [];
 
@@ -198,14 +197,14 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
         {
           name: 'Valid',
           type: 'bar',
-          barWidth: '30%',
+          barWidth: '50%',
           color: ['#3398DB'],
           data: validPoints,
         },
         {
           name: 'Invalid',
           type: 'bar',
-          barWidth: '30%',
+          barWidth: '50%',
           data: invalidPoints,
         },
       ],
