@@ -14,7 +14,13 @@ import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 export class TabFeesComponent extends BaseComponent implements OnInit {
 
   discountInfoSub;
-  discount: Discount;
+  // TODO: Figure out why this is needed to prevent errors. If you look in the console,
+  // it will throw a bunch of errors because discount is uninitialized.
+  discount: Discount = {
+    rank: 0,
+    tenure: 0,
+    promo: 0,
+  };
   finalFee: string;
 
   constructor(private themeService: NbThemeService,
