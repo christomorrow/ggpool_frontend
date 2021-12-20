@@ -88,7 +88,7 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
     const globalInfo = this.apiService.getGlobalInfo();
     const routerNav = this.router.events.pipe(filter(event => event instanceof NavigationEnd));
     this.globalInfoSub = combineLatest([globalInfo, routerNav]).subscribe(([info, nav]) => {
-        if (this.router.url === this.lastRouteUrl) {
+        if (this.router.url === this.lastRouteUrl || !info.notices) {
           return;
         }
         this.lastRouteUrl = this.router.url;
