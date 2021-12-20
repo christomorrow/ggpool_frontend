@@ -87,12 +87,13 @@ export interface FarmerInfo {
   xch: number;
   date: Date;
   total_paid_xch: number;
-  num_block_found: number;
+  num_found_block: number;
   block_rewards: BlockReward[];
   day_earning_xch: number;
   share_percent: number;
   shares: Share[];
   payouts: Payout[];
+  plot_size: number;
   found_blocks: FoundBlock[];
   discount: Discount;
   rank: number;

@@ -13,14 +13,7 @@ import { TableAnchorCellComponent } from './table/table-anchor-cell.component';
 })
 export class DashboardComponent extends BaseComponent implements OnInit {
 
-  cardSummary: any = {
-    globalNetspace: '34.35 EIB',
-    poolNetspace: '4.56 EiB',
-    farmersOnline: '45,410',
-    estTimeToWin: '141 seconds',
-    blocksFarmed: '978.25',
-    xchFarmed: '123',
-  };
+  cardSummary: any = {};
 
   recentlyFarmedTableSource: LocalDataSource = new LocalDataSource();
   globalInfoSub;
@@ -32,18 +25,6 @@ export class DashboardComponent extends BaseComponent implements OnInit {
   }
 
   ngOnInit() {
-    const mockData: FarmedBlock[] = [
-      {
-        'block': '123',
-        'coin_hash': 'hash',
-        'farmer_id': 'farmer_id',
-        'luck': 'you have absolutely no luck!',
-        'date': new Date(),
-        'amount': 123,
-      },
-    ];
-    this.recentlyFarmedTableSource.load(mockData);
-
     // If this API call succeeds, we will overwrite the above mock data.
     this.recentlyFarmedSub = this.apiService.getRecentlyFarmedTable()
       .subscribe((table: FarmedBlock[]) => {
