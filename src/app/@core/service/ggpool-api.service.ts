@@ -7,7 +7,7 @@ import { HeaderComponent } from '../../@theme/components/header/header.component
 
 import {
   GGPoolApiFetch, GlobalInfo, PoolInfo, FarmerInfo, FarmedBlock, Leaderboard, Leader, Netspace,
-  TotalFarmedBlock, BlockReward, Harvester, PlotSize, Partial, FoundBlock, Payout,
+  TotalFarmedBlock, BlockReward, Harvester, PlotSize, Partial, FoundBlock, Payout, Discount,
 } from '../data/ggpool-api-types';
 
 export class GGPoolApiEndpoint {
@@ -355,6 +355,13 @@ export class GGPoolApiService implements GGPoolApiFetch {
     return this.getFarmerInfo(queryParams)
       .pipe(
         map((farmerInfo: FarmerInfo) => farmerInfo.payouts),
+      );
+  }
+
+  getDiscountInfo(queryParams): Observable<Discount> {
+    return this.getFarmerInfo(queryParams)
+      .pipe(
+        map((farmerInfo: FarmerInfo) => farmerInfo.discount),
       );
   }
 }

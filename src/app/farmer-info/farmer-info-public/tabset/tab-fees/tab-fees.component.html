@@ -1,22 +1,7 @@
-<nb-card-header>
-  <h3>Fee Discounts</h3>
-  <div class="chart-header">
-    <ngx-legend-chart [legendItems]="chartLegend"></ngx-legend-chart>
-  </div>
-</nb-card-header>
+<h3>Rank Discount: {{ discount.rank }}</h3>
+<h3>Tenure Discount: {{ discount.tenure }}</h3>
+<h3>Promotion Discount: {{ discount.promo }}</h3>
 
-<nb-card-body>
-  <div class="chart-container">
-    <div echarts
-      [options]="option"
-      [merge]="option"
-      class="echart"
-      (chartInit)="onChartInit($event)">
-    </div>
-  </div>
-</nb-card-body>
-
-<nb-card-body>
-  <ng2-smart-table [settings]="tableSettings" [source]="source">
-  </ng2-smart-table>
-</nb-card-body>
+<nb-card>
+  Fee: {{ finalFee }}
+</nb-card>

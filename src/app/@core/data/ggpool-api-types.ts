@@ -80,7 +80,7 @@ export interface Leader {
  */
 
 export interface FarmerInfo {
-  launchder_id: string;
+  launcher_id: string;
   points: number;
   difficulty: number;
   is_pool_member: number;
