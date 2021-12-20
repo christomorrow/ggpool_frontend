@@ -224,23 +224,97 @@ export class GGPoolApiService implements GGPoolApiFetch {
       );
   }
 
-  getAggregatePointChart(queryParams): Observable<Partial[]> {
+  getAggregatePointsChart(queryParams): Observable<{
+                                                    [timeSlot: string]: {
+                                                      [isValid: string]: number,
+                                                    },
+                                                  }> {
     return this.getFarmerInfo(queryParams)
       .pipe(
         map((farmerInfo: FarmerInfo) => {
-          let partials: Partial[] = [];
 
-          // Aggregate partials from each harvester into one list
+          /*
+	   * Transform data into format:
+	   * {                            # 144 (24 hours * 6 (10-minutes)) time slots
+	   *     "21:00": {
+	   *         "validPoints": 123,     # Sum of all harvesters for slot
+	   *         "invalidPoints": 133,   # Sum of all harvesters for slot
+	   *     },
+	   *     "21:10": {...},
+	   *     "21:20": {...},
+	   *     ...,
+	   *     "20:50": {...},
+	   * }
+	   */
+
+          const validPointsKey = 'validPoints';
+          const invalidPointsKey = 'invalidPoints';
+
+          // This will container the aggregate data for each time slot
+          const pointsChartData = {};
+
+          // Generate 10 minute slots for one day as dictionary keys
+          for (let hour: number = 0; hour < 24; hour++) {
+            for (let min: number = 0; min < 60; min += 10) {
+
+              const hourStr: string = hour.toString().padStart(2, '0');
+              const minStr: string = min.toString().padStart(2, '0');
+              const timeStr: string = `${hourStr}:${minStr}`;
+
+              pointsChartData[timeStr] = {};
+              pointsChartData[timeStr][validPointsKey] = 0;
+              pointsChartData[timeStr][invalidPointsKey] = 0;
+            }
+          }
+
+          // 1. Combine all harvester partials into one list
+          let combinedPartialList: Partial[] = [];
+
           farmerInfo.harvesters.forEach((harvester: Harvester) => {
-            partials = partials.concat(harvester.partials);
+            combinedPartialList = combinedPartialList.concat(harvester.partials);
           });
 
-          // Change date field into Date object
-          partials.forEach((partial: Partial) => {
-            partial.date = new Date(partial.date);
-          });
+          // 2. Separate out the aggregate data into a 10 minute time slot
+          let slottedPartialList: { [timeSlot: string]: Partial[] };
 
-          return partials;
+          slottedPartialList = combinedPartialList.reduce((accumulator,
+                                                           partial: Partial) => {
+            const dataDate: Date = new Date(partial.date);
+            const bucketHour: number = dataDate.getHours();
+            const bucketMin: number = dataDate.getMinutes();
+            const bucketHourStr: string = bucketHour.toString().padStart(2, '0');
+            const bucketMinStr: string = (Math.floor(bucketMin / 10) * 10)
+                                              .toString()
+                                              .padStart(2, '0');
+
+            const bucketTimeStr = `${bucketHourStr}:${bucketMinStr}`;
+
+            if (bucketTimeStr in accumulator) {
+              accumulator[bucketTimeStr].push(partial);
+            } else {
+              accumulator[bucketTimeStr] = [partial];
+            }
+            return accumulator;
+          }, {});
+
+          // 3. Sum up the values for each slot and insert it into the final structure
+          for (const [timeSlot, partialList] of Object.entries(slottedPartialList)) {
+            let validPoints: number = 0;
+            let invalidPoints = 0;
+
+            partialList.forEach((partial: Partial) => {
+              if (partial.valid) {
+                validPoints += partial.point;
+              } else {
+                invalidPoints += partial.point;
+              }
+            });
+
+            pointsChartData[timeSlot][validPointsKey] = validPoints;
+            pointsChartData[timeSlot][invalidPointsKey] = invalidPoints;
+          }
+
+          return pointsChartData;
         }),
       );
   }

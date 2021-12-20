@@ -1,5 +1,5 @@
 <nb-card-header>
-  <h3>Aggregate Harvester Partials</h3>
+  <h3>Estimated Space</h3>
   <div class="chart-header">
     <ngx-legend-chart [legendItems]="chartLegend"></ngx-legend-chart>
   </div>
@@ -21,6 +21,11 @@
   </ng2-smart-table>
 </nb-card-body>
 
-<nb-card-body *ngFor="let harvester of harvesters">
-  <ngx-harvester-space-sparkline [value]="harvester.plot_size"></ngx-harvester-space-sparkline>
-</nb-card-body>
+<!--
+  TODO: IMPORTANT!!!
+
+  Figure out why this custom component prevents components below it from being displayed.
+  As an example, if we move the <nb-card-body>< directly below <ngx-harvester-aggregate-point-chart>
+  the table will not show.
+-->
+<ngx-harvester-aggregate-point-chart><ngx-harvester-aggregate-point-chart>

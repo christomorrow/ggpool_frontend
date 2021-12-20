@@ -114,9 +114,6 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
           // fixed at top
           return [point[0], '10%'];
         },
-        Americas: {
-          color: eTheme.secondLineGradFrom,
-        },
         axisPointer: {
           type: 'cross',
           lineStyle: {

@@ -23,7 +23,6 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
   option: any;
   chartLegend: { iconColor: string; title: string }[];
   harvesters: Harvester[];
-  farmerInfoSub;
   aggregateSpaceChartSub;
   harvesterChartSub;
 
@@ -51,11 +50,6 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         const eTheme: any = theme.variables.poolNetspace;
 
         this.setOptions(eTheme);
-
-        this.farmerInfoSub = this.apiService.getFarmerInfo(queryParams)
-          .subscribe((farmerInfo: FarmerInfo) => {
-            this.harvesters = farmerInfo.harvesters;
-          });
 
         this.aggregateSpaceChartSub = this.apiService.getAggregateSpaceChart(queryParams)
          .subscribe((aggregateSpaceByTimeSlot) => {
@@ -143,14 +137,15 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         right: 20,
         bottom: 50,
       },
+      // TODO: Figure out why using the theme fields below don't work. For now we have
+      // hardcoded the colors.
+      // color: [eTheme.secondLineGradForm, eTheme.thirdLineGradForm],
+      color: ['#3366ff', '#00d68f'],
       tooltip: {
         trigger: 'axis',
         position: (point, params, dom, rect, size) => {
           // fixed at top
           return [point[0], '10%'];
-        },
-        Americas: {
-          color: eTheme.secondLineGradFrom,
         },
         axisPointer: {
           type: 'cross',
@@ -320,36 +315,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
     // 'filter' and 'sort' are column attributes defined in `ng2-smart-table`.
     columns: {
       alias: {
-        title: 'Name',
-        type: 'text',
-        filter: false,
-        sort: false,
-      },
-      plot_size: {
-        title: 'Estimated Space',
-        type: 'text',
-        filter: false,
-        sort: false,
-        valuePrepareFunction: (value, row, cell) => {
-          const labels: string[] = ['GiB', 'TiB', 'PiB', 'EiB'];
-          const base: number = 1024;
-
-          // Convert input TiB to MiB
-          value *= base * base;
-
-          for (const label of labels) {
-            value /= base;
-
-            if (value < base) {
-              return `${value.toFixed(2)} ${label}`;
-            }
-          }
-
-          return `${value.toFixed(2)} ${labels[labels.length - 1]}`;
-        },
-      },
-      partial_percent: {
-        title: 'Partial Percent',
+        title: 'Harvester ID',
         type: 'text',
         filter: false,
         sort: false,
@@ -394,8 +360,31 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
           return `1 second ago`;
         },
       },
+      plot_size: {
+        title: 'Estimated Space',
+        type: 'text',
+        filter: false,
+        sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          const labels: string[] = ['GiB', 'TiB', 'PiB', 'EiB'];
+          const base: number = 1024;
+
+          // Convert input TiB to MiB
+          value *= base * base;
+
+          for (const label of labels) {
+            value /= base;
+
+            if (value < base) {
+              return `${value.toFixed(2)} ${label}`;
+            }
+          }
+
+          return `${value.toFixed(2)} ${labels[labels.length - 1]}`;
+        },
+      },
       plot_sizes: {
-        title: 'Space Sparkline (1 day)',
+        title: 'Est. Space Overview (1 day)',
         type: 'custom',
         filter: false,
         sort: false,
@@ -404,8 +393,14 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
           return JSON.stringify(value);
         },
       },
+      partial_percent: {
+        title: 'Partial Percent',
+        type: 'text',
+        filter: false,
+        sort: false,
+      },
       partials: {
-        title: 'Partial Sparkline (1 day)',
+        title: 'Partial Overview (1 day)',
         type: 'custom',
         filter: false,
         sort: false,

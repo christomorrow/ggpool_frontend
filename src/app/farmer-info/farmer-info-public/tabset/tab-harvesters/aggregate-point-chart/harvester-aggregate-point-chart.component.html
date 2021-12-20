@@ -1,0 +1,17 @@
+<nb-card-header>
+  <h3>Harvested Points</h3>
+  <div class="chart-header">
+    <ngx-legend-chart [legendItems]="chartLegend"></ngx-legend-chart>
+  </div>
+</nb-card-header>
+
+<nb-card-body>
+  <div class="chart-container">
+    <div echarts
+      [options]="option"
+      [merge]="option"
+      class="echart"
+      (chartInit)="onChartInit($event)">
+    </div>
+  </div>
+</nb-card-body>

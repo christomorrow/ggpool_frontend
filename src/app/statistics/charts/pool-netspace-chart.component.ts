@@ -151,9 +151,6 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
           // fixed at top
           return [point[0], '10%'];
         },
-        Americas: {
-          color: eTheme.secondLineGradFrom,
-        },
         axisPointer: {
           type: 'cross',
           lineStyle: {

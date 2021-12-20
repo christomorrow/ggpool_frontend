@@ -196,6 +196,7 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
       series: [
         {
           name: 'Valid',
+          stack: 'total',
           type: 'bar',
           barWidth: '50%',
           color: ['#3398DB'],
@@ -203,6 +204,7 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
         },
         {
           name: 'Invalid',
+          stack: 'total',
           type: 'bar',
           barWidth: '50%',
           data: invalidPoints,

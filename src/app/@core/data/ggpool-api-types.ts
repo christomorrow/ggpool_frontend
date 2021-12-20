@@ -148,7 +148,7 @@ export interface Harvester {
   online: boolean;
   partials: Partial[];
 
-  // TODO: Maybe we shouldddd have a separate server/client types where the client
+  // TODO: Maybe we should have a separate server/client types where the client
   // can inherit from the server type and then add additional fields.
   // The following fields are generated for client usage only
   partial_percent: string;

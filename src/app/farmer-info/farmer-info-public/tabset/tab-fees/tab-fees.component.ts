@@ -5,7 +5,7 @@ import { LocalDataSource } from 'ng2-smart-table';
 import { takeWhile } from 'rxjs/operators';
 
 import { BaseComponent } from '../../../../@core/base/base.component';
-import { Netspace, BlockReward, FarmerInfo } from '../../../../@core/data/ggpool-api-types';
+import { BlockReward, FarmerInfo } from '../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 
 @Component({
@@ -113,9 +113,6 @@ export class TabFeesComponent extends BaseComponent implements OnInit, OnChanges
         position: (point, params, dom, rect, size) => {
           // fixed at top
           return [point[0], '10%'];
-        },
-        Americas: {
-          color: eTheme.secondLineGradFrom,
         },
         axisPointer: {
           type: 'cross',
