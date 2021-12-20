@@ -65,6 +65,9 @@ export class TabPayoutsComponent extends BaseComponent implements OnInit {
         filter: false,
         sort: false,
       },
+      // TODO: We need to preprocess this duration field. There might be other tables
+      // and other columns that we need to do this before. Refer to other tables that
+      // are defining valuePrepareFunctio() for examples.
       duration: {
         title: 'Duration',
         type: 'text',
