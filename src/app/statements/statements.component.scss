@@ -5,4 +5,9 @@
     color: nb-theme(text-basic-color);
     white-space: pre-wrap;
   }
+
+  ::ng-deep .highlight-text {
+    color: #07b504;
+    font-weight: bold;
+  }
 }

@@ -16,6 +16,7 @@ import { TermsComponent } from './statements/terms/terms.component';
 import { PrivacyComponent } from './statements/privacy/privacy.component';
 import { AboutComponent } from './statements/about/about.component';
 import { FaqComponent } from './statements/faq/faq.component';
+import { FeesComponent } from './statements/fees/fees.component';
 import { FarmerInfoPublicComponent } from './farmer-info/farmer-info-public/farmer-info-public.component';
 
 export const routes: Routes = [
@@ -45,6 +46,10 @@ export const routes: Routes = [
       {
         path: 'privacy',
         component: PrivacyComponent,
+      },
+      {
+        path: 'fees',
+        component: FeesComponent,
       },
       {
         path: 'about',

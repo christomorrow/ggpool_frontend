@@ -10,6 +10,7 @@ import { Component } from '@angular/core';
     <div class="disclosures">
       <a [routerLink]="['/statements/terms']">Terms</a>
       <a [routerLink]="['/statements/privacy']">Privacy</a>
+      <a [routerLink]="['/statements/fees']">Fees</a>
       <a [routerLink]="['/statements/about']">About</a>
       <a [routerLink]="['/statements/faq']">FAQ</a>
     </div>
