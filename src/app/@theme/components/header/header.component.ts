@@ -51,7 +51,9 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
 
   static refreshInterval = new BehaviorSubject(60 * 1000);
   globalInfoSub;
+  coinPriceSub;
   private lastRouteUrl: string = '';
+  coinPrices: any = {};
 
   @ViewChild(NoticeBoxComponent) noticeBox: NoticeBoxComponent;
 
@@ -89,6 +91,7 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
       )
       .subscribe(themeName => this.currentTheme = themeName);
 
+    // Load notices if any for current route URL.
     const globalInfo = this.apiService.getGlobalInfo();
     const routerNav = this.router.events.pipe(filter(event => event instanceof NavigationEnd));
     this.globalInfoSub = combineLatest([globalInfo, routerNav]).subscribe(([info, nav]) => {
@@ -107,11 +110,17 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
           this.noticeBox.hide();
         }
       });
-
     this.searchService.onSearchSubmit()
       .subscribe((data: any) => {
         this.router.navigateByUrl('/farmer/' + data.term);
       });
+
+    this.coinPriceSub = globalInfo.subscribe((info: GlobalInfo) => {
+      this.coinPrices.btcPrice = info.btc_price;
+      if (info.coin_prices) {
+        this.coinPrices.xchPrice = info.coin_prices[info.coin_prices.length - 1].price;
+      }
+    });
   }
 
   ngOnDestroy() {

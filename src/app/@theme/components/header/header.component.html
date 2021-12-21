@@ -17,8 +17,16 @@
 
   <nb-actions size="small">
     <nb-action class="control-item">
+      <div class="coin-price">
+        <span><ion-icon nbPrefix name="logo-bitcoin"></ion-icon>${{ coinPrices.btcPrice }}</span>
+        <span><nb-icon icon="chia" pack="ggpool-icons"></nb-icon>${{ coinPrices.xchPrice }}</span>
+      </div>
+    </nb-action>
+
+    <nb-action class="control-item">
       <nb-search type="modal-move" placeholder="Launcher ID"></nb-search>
     </nb-action>
+
     <nb-action class="control-item">
       <nb-form-field>
       <nb-icon nbPrefix icon="clock-outline"></nb-icon>

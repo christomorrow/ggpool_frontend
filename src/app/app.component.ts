@@ -6,6 +6,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AnalyticsService } from './@core/utils/analytics.service';
 import { SeoService } from './@core/utils/seo.service';
+import { NbIconLibraries } from '@nebular/theme';
 
 @Component({
   selector: 'ngx-app',
@@ -17,7 +18,13 @@ import { SeoService } from './@core/utils/seo.service';
 })
 export class AppComponent implements OnInit {
 
-  constructor(private analytics: AnalyticsService, private seoService: SeoService) {
+  constructor(private analytics: AnalyticsService, private seoService: SeoService,
+              private iconLibraries: NbIconLibraries) {
+      this.iconLibraries.registerSvgPack(
+        'ggpool-icons',
+        {
+          'chia': '<img src="../assets/images/chia.svg" width="26px" height="26px">',
+        });
   }
 
   ngOnInit() {

@@ -74,4 +74,25 @@
         text-align: right;
     }
   }
+
+  .coin-price {
+    font-size: 15px;
+    font-weight: 600;
+    ion-icon {
+      font-size: 25px;
+      color: #f7931a;
+      margin-right: 3px;
+    }
+    span {
+      display: flex;
+      align-items: center;
+      justify-content: left;
+    }
+    :first-child {
+      padding-bottom: 2px;
+    }
+    nb-icon[icon='chia'] {
+      margin: 0 4px 5px 0;
+    }
+  }
 }
