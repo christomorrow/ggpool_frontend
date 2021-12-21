@@ -20,4 +20,16 @@ export abstract class BaseComponent implements OnInit, OnDestroy {
       }
     }
   }
+
+  formatTebibyte(tebibyte: number) {
+    const LABELS = ['TiB', 'PiB', 'EiB'];
+    const BASE = 1024;
+    for (const i = 0; i < LABELS.length; i++) {
+      if (tebibyte < BASE) {
+        return `${tebibyte.toFixed(3)} ${LABELS[i]}`;
+      }
+      tebibyte = tebibyte / BASE;
+    }
+    return `${tebibyte.toFixed(3)} EiB`;
+  }
 }

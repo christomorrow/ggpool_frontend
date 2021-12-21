@@ -38,7 +38,12 @@ export class DashboardComponent extends BaseComponent implements OnInit {
 
     this.poolInfoSub = this.apiService.getPoolInfo()
       .subscribe((info: PoolInfo) => {
-        this.cardSummary.poolNetspace = info.pool_netspace;
+        if (info.pool_netspaces) {
+          const netspace = info.pool_netspaces[info.pool_netspaces.length - 1].size;
+          const totalNetspace = Object.keys(netspace).reduce((sum, key) => sum + netspace[key], 0).toFixed(3);
+          this.cardSummary.poolNetspace = this.formatTebibyte(parseFloat(totalNetspace));
+        }
+
         this.cardSummary.farmersOnline = info.farmer_online;
         this.cardSummary.estTimeToWin = info.estimate_win_time;  // TODO: Change to minutes.
         this.cardSummary.blocksFarmed = info.block_farmed_day + ' (day)';
