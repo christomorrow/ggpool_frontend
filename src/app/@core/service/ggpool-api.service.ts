@@ -2,7 +2,7 @@ import { Injectable, isDevMode } from '@angular/core';
 import { Params } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, combineLatest, interval } from 'rxjs';
-import { shareReplay, switchMap, startWith, share, map, withLatestFrom } from 'rxjs/operators';
+import { shareReplay, switchMap, startWith, map } from 'rxjs/operators';
 import { HeaderComponent } from '../../@theme/components/header/header.component';
 
 import {
@@ -51,7 +51,7 @@ export class GGPoolApiService implements GGPoolApiFetch {
      if (!this.globalInfo) {
        this.globalInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
          switchMap(() => this.http.get<GlobalInfo>(this.apiServerAddress + GGPoolApiEndpoint.globalInfo)),
-         share(),
+         shareReplay(1),
        );
      }
      return this.globalInfo;
@@ -61,7 +61,7 @@ export class GGPoolApiService implements GGPoolApiFetch {
      if (!this.poolInfo) {
        this.poolInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
          switchMap(() => this.http.get<PoolInfo>(this.apiServerAddress + GGPoolApiEndpoint.poolInfo)),
-         share(),
+         shareReplay(1),
        );
      }
      return this.poolInfo;
@@ -74,7 +74,7 @@ export class GGPoolApiService implements GGPoolApiFetch {
          switchMap(() => this.http.get<FarmerInfo>(
              this.apiServerAddress + GGPoolApiEndpoint.farmerInfo,
              { params: { launcher_id: queryParams['launcher_id'] } })),
-         share(),
+         shareReplay(1),
        );
      }
      return this.farmerInfo[launcherId];
@@ -84,7 +84,7 @@ export class GGPoolApiService implements GGPoolApiFetch {
      if (!this.leaderboard) {
        this.leaderboard = combineLatest(this.autoRefresh, this.refreshToken).pipe(
          switchMap(() => this.http.get<Leaderboard>(this.apiServerAddress + GGPoolApiEndpoint.leaderboard)),
-         share(),
+         shareReplay(1),
        );
      }
      return this.leaderboard;
