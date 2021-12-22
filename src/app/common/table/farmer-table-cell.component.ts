@@ -6,7 +6,7 @@ import { ViewCell } from 'ng2-smart-table';
     <a [routerLink]="['/farmer', renderValue]">{{renderValue}}</a>
   `,
 })
-export class TableAnchorCellComponent implements ViewCell, OnInit {
+export class FarmerTableCellComponent implements ViewCell, OnInit {
   renderValue: string;
   @Input() value: string | number;
   @Input() rowData: any;

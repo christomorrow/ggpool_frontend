@@ -4,7 +4,7 @@ import { LocalDataSource } from 'ng2-smart-table';
 import { GGPoolApiService } from '../@core/service/ggpool-api.service';
 import { BaseComponent } from '../@core/base/base.component';
 import { FarmedBlock, GlobalInfo, PoolInfo, Notice } from '../@core/data/ggpool-api-types';
-import { TableAnchorCellComponent } from './table/table-anchor-cell.component';
+import { FarmerTableCellComponent } from '../common/table/farmer-table-cell.component';
 
 @Component({
   selector: 'ngx-dashboard', // This can be anything or removed
@@ -76,7 +76,7 @@ export class DashboardComponent extends BaseComponent implements OnInit {
         type: 'custom',
         filter: false,
         sort: false,
-        renderComponent: TableAnchorCellComponent,
+        renderComponent: FarmerTableCellComponent,
       },
       luck: {
         title: 'Luck',

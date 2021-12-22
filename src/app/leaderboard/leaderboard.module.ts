@@ -18,6 +18,7 @@ import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 import { ThemeModule } from '../@theme/theme.module';
 
 import { LeaderboardComponent } from './leaderboard.component';
+import { CommonModule } from '../common/common.module';
 
 // TODO: Clean up imports. We probably don't need any charts at a minimum.
 @NgModule({
@@ -31,6 +32,7 @@ import { LeaderboardComponent } from './leaderboard.component';
     NbListModule,
     LeafletModule,
     Ng2SmartTableModule,
+    CommonModule,
   ],
   declarations: [
     LeaderboardComponent,

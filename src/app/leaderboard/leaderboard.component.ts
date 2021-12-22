@@ -4,6 +4,7 @@ import { LocalDataSource } from 'ng2-smart-table';
 import { BaseComponent } from '../@core/base/base.component';
 import { GGPoolApiService } from '../@core/service/ggpool-api.service';
 import { Leader } from '../@core/data/ggpool-api-types';
+import { FarmerTableCellComponent } from '../common/table/farmer-table-cell.component';
 
 @Component({
   selector: 'ngx-leaderboard',  // This can be anything or removed
@@ -45,9 +46,10 @@ export class LeaderboardComponent extends BaseComponent implements OnInit {
       },
       launcher_id: {
         title: 'Farmer',
-        type: 'text',
+        type: 'custom',
         filter: false,
         sort: false,
+        renderComponent: FarmerTableCellComponent,
       },
       size: {
         title: 'Plot Size',
