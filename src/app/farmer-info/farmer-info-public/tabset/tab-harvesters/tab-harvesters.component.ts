@@ -4,6 +4,7 @@ import { NbThemeService } from '@nebular/theme';
 import { LocalDataSource } from 'ng2-smart-table';
 import { takeWhile } from 'rxjs/operators';
 
+import { Utils } from '../../../../@core/utils/utils';
 import { BaseComponent } from '../../../../@core/base/base.component';
 import { Netspace, BlockReward, FarmerInfo, PlotSize, Harvester } from '../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
@@ -366,21 +367,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         filter: false,
         sort: false,
         valuePrepareFunction: (value, row, cell) => {
-          const labels: string[] = ['GiB', 'TiB', 'PiB', 'EiB'];
-          const base: number = 1024;
-
-          // Convert input TiB to MiB
-          value *= base * base;
-
-          for (const label of labels) {
-            value /= base;
-
-            if (value < base) {
-              return `${value.toFixed(2)} ${label}`;
-            }
-          }
-
-          return `${value.toFixed(2)} ${labels[labels.length - 1]}`;
+          return Utils.formatTebibyte(value, 3);
         },
       },
       plot_sizes: {
@@ -394,7 +381,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         },
       },
       partial_percent: {
-        title: 'Partial Percent',
+        title: 'Partial %',
         type: 'text',
         filter: false,
         sort: false,

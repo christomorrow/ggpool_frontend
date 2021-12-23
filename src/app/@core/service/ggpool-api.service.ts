@@ -9,6 +9,7 @@ import {
   GGPoolApiFetch, GlobalInfo, PoolInfo, FarmerInfo, FarmedBlock, Leaderboard, Leader, Netspace,
   TotalFarmedBlock, BlockReward, Harvester, PlotSize, Partial, FoundBlock, Payout, Discount,
 } from '../data/ggpool-api-types';
+import { Utils } from '../utils/utils';
 
 export class GGPoolApiEndpoint {
   static readonly globalInfo: string = 'api/global_info';
@@ -39,7 +40,8 @@ export class GGPoolApiService implements GGPoolApiFetch {
 
   constructor(private http: HttpClient) {
     if (isDevMode()) {
-        this.apiServerAddress = 'http://localhost:8080/';
+        this.apiServerAddress = 'https://ggpool.org/';
+        // this.apiServerAddress = 'http://127.0.0.1:8080/';
     }
   }
 
@@ -326,12 +328,12 @@ export class GGPoolApiService implements GGPoolApiFetch {
           farmerInfo.harvesters.forEach((harvester: Harvester) => {
             const partialCount = harvester.valid_partial + harvester.invalid_partial;
             const validPartialPercent = harvester.valid_partial / partialCount;
-            const validPartialPercentStr = (validPartialPercent * 100).toFixed(2) + '%';
+            const validPartialPercentStr = (validPartialPercent * 100).toFixed(1) + '%';
 
             harvester.partial_percent = `${harvester.valid_partial}/${partialCount} (${validPartialPercentStr})`;
 
             if (harvester.alias === '') {
-              harvester.alias = harvester.harvester_id;
+              harvester.alias = harvester.harvester_id.substr(0, 10);
             }
           });
 

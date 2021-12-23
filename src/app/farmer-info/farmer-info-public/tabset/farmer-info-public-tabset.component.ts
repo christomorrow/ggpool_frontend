@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NbThemeService } from '@nebular/theme';
 
+import { Utils } from '../../../@core/utils/utils';
 import { BaseComponent } from '../../../@core/base/base.component';
 import { GGPoolApiService } from '../../../@core/service/ggpool-api.service';
 import { FarmedBlock, FarmerInfo } from '../../../@core/data/ggpool-api-types';
@@ -13,14 +14,7 @@ import { FarmedBlock, FarmerInfo } from '../../../@core/data/ggpool-api-types';
 })
 export class FarmerInfoPublicTabsetComponent extends BaseComponent implements OnInit {
 
-  cardSummary: any = {
-    estPlotSize: '1.401 PiB',
-    unpaidXch: 0.012345,
-    totalPaidXch: 123.456,
-    pplnsPoints: 99999,
-    blocksFound: 12,
-    roundShare: '0.00028%',
-  };
+  cardSummary: any = {};
   farmerInfoSub;
 
   constructor(private themeService: NbThemeService,
@@ -37,7 +31,7 @@ export class FarmerInfoPublicTabsetComponent extends BaseComponent implements On
 
         this.farmerInfoSub = this.apiService.getFarmerInfo(queryParams)
           .subscribe((info: FarmerInfo) => {
-            this.cardSummary.estPlotSize = info.plot_size;
+            this.cardSummary.estPlotSize = Utils.formatTebibyte(info.plot_size, 3);
             this.cardSummary.unpaidXch = info.xch;
             this.cardSummary.totalPaidXch = info.total_paid_xch;
             this.cardSummary.pplnsPoints = info.points;

@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { LocalDataSource } from 'ng2-smart-table';
 
+import { Utils } from '../@core/utils/utils';
 import { GGPoolApiService } from '../@core/service/ggpool-api.service';
 import { BaseComponent } from '../@core/base/base.component';
 import { FarmedBlock, GlobalInfo, PoolInfo, Notice } from '../@core/data/ggpool-api-types';
@@ -41,7 +42,7 @@ export class DashboardComponent extends BaseComponent implements OnInit {
         if (info.pool_netspaces) {
           const netspace = info.pool_netspaces[info.pool_netspaces.length - 1].size;
           const totalNetspace = Object.keys(netspace).reduce((sum, key) => sum + netspace[key], 0).toFixed(3);
-          this.cardSummary.poolNetspace = this.formatTebibyte(parseFloat(totalNetspace));
+          this.cardSummary.poolNetspace = Utils.formatTebibyte(parseFloat(totalNetspace));
         }
 
         this.cardSummary.farmersOnline = info.farmer_online;

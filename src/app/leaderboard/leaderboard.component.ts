@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { LocalDataSource } from 'ng2-smart-table';
 
+import { Utils } from '../@core/utils/utils';
 import { BaseComponent } from '../@core/base/base.component';
 import { GGPoolApiService } from '../@core/service/ggpool-api.service';
 import { Leader } from '../@core/data/ggpool-api-types';
@@ -56,6 +57,9 @@ export class LeaderboardComponent extends BaseComponent implements OnInit {
         type: 'text',
         filter: false,
         sort: false,
+        valuePrepareFunction: (value) => {
+          return Utils.formatTebibyte(value, 0);
+        },
       },
       points: {
         title: 'Points',
