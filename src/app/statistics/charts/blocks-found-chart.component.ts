@@ -115,7 +115,7 @@ export class BlocksFoundChartComponent extends BaseComponent implements OnInit, 
         },
       },
       grid: {
-        left: 10,
+        left: 30,
         top: 10,
         right: 20,
         bottom: 10,

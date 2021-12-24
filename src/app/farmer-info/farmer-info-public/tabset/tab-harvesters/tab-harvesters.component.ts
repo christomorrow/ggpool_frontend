@@ -112,11 +112,11 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
 
     this.chartLegend = [
       {
-        title: 'Estimated Space',
+        title: 'Estimated Space (TiB)',
         iconColor: eTheme.secondLineGradFrom,
       },
       {
-        title: 'Estimated Average Space',
+        title: 'Estimated Average Space (TiB)',
         iconColor: eTheme.thirdLineGradFrom,
       },
     ];
@@ -133,7 +133,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
     this.option = {
       renderer: 'svg',
       grid: {
-        left: 40,
+        left: 60,
         top: 20,
         right: 20,
         bottom: 50,
@@ -216,7 +216,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
 
   getChartSeriesEstSpace(eTheme, data) {
     return {
-      name: 'Estimated Space',
+      name: 'Estimated Space (TiB)',
       type: 'line',
       smooth: true,
       symbolSize: 20,
@@ -261,7 +261,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
 
   getChartSeriesEstAvgSpace(eTheme, data) {
     return {
-      name: 'Estimated Average Space',
+      name: 'Estimated Average Space (TiB)',
       type: 'line',
       smooth: true,
       symbolSize: 20,

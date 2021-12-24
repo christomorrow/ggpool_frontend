@@ -107,7 +107,7 @@ export class HarvesterAggregatePointChartComponent extends BaseComponent impleme
     return {
       renderer: 'svg',
       grid: {
-        left: 40,
+        left: 60,
         top: 20,
         right: 20,
         bottom: 50,
