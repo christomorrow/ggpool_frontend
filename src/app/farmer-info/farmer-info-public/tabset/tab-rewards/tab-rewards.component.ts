@@ -186,6 +186,7 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
       type: 'line',
       smooth: true,
       symbolSize: 20,
+      color: ['#ffc107'],  // This sets the tooltip legend colors
       itemStyle: {
         normal: {
           opacity: 0,

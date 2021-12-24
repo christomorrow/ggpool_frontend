@@ -40,8 +40,8 @@ export class GGPoolApiService implements GGPoolApiFetch {
 
   constructor(private http: HttpClient) {
     if (isDevMode()) {
-        this.apiServerAddress = 'https://ggpool.org/';
-        // this.apiServerAddress = 'http://127.0.0.1:8080/';
+        //this.apiServerAddress = 'https://ggpool.org/';
+        this.apiServerAddress = 'http://127.0.0.1:8080/';
     }
   }
 

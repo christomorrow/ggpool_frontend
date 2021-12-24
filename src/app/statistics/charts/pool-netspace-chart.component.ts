@@ -144,6 +144,7 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
         right: 20,
         bottom: 50,
       },
+      color: ['#151a30', '#007bff', '#20c997', '#ffc107'],  // Set legend tooltip colors
       tooltip: {
         trigger: 'axis',
         position: (point, params, dom, rect, size) => {
