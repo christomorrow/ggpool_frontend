@@ -178,7 +178,6 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
         axisPointer: {
           type: 'cross',
         },
-        backgroundColor: eTheme.tooltipBg,
       },
       grid: {
         left: 0,
