@@ -149,6 +149,7 @@ export class HarvesterSpaceSparklineComponent implements OnInit, OnDestroy, OnCh
         axisPointer: {
           type: 'cross',
         },
+        backgroundColor: eTheme.tooltipBg,
       },
       grid: {
         left: 0,

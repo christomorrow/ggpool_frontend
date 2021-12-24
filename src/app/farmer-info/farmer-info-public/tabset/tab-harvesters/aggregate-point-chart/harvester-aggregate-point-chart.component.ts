@@ -114,9 +114,12 @@ export class HarvesterAggregatePointChartComponent extends BaseComponent impleme
       },
       tooltip: {
         trigger: 'axis',
-        position: (point, params, dom, rect, size) => {
-          // fixed at top
-          return [point[0], '10%'];
+        position: function (pos, params, dom, rect, size) {
+          // Tooltip will be fixed on the right if mouse hovering on the left,
+          // and on the left if hovering on the right.
+          const obj = { top: 60 };
+          obj[['left', 'right'][+(pos[0] < size.viewSize[0] / 2)]] = '20%';
+          return obj;
         },
         axisPointer: {
           type: 'cross',

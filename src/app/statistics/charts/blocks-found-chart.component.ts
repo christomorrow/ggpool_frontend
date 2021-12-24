@@ -113,6 +113,7 @@ export class BlocksFoundChartComponent extends BaseComponent implements OnInit, 
         axisPointer: {
           type: 'shadow',
         },
+        backgroundColor: eTheme.tooltipBg,
       },
       grid: {
         left: 30,

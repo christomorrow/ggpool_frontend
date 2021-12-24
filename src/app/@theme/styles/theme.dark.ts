@@ -22,7 +22,7 @@ export const DARK_THEME = {
     },
 
     poolNetspace: {
-      tooltipBg: baseThemeVariables.bg,
+      tooltipBg: 'rgba(34, 43, 69, 0.75)',
       tooltipLineColor: 'rgba(0, 0, 0, 0)',
       tooltipLineWidth: '0',
       tooltipBorderColor: baseThemeVariables.border2,

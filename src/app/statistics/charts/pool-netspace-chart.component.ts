@@ -147,10 +147,12 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
       color: ['#151a30', '#007bff', '#20c997', '#ffc107'],  // Set legend tooltip colors
       tooltip: {
         trigger: 'axis',
-        position: (point, params, dom, rect, size) => {
-          // TODO: Fix tooltip getting cut off all the way to the right
-          // fixed at top
-          return [point[0], '10%'];
+        position: function (pos, params, dom, rect, size) {
+          // Tooltip will be fixed on the right if mouse hovering on the left,
+          // and on the left if hovering on the right.
+          const obj = { top: 60 };
+          obj[['left', 'right'][+(pos[0] < size.viewSize[0] / 2)]] = '20%';
+          return obj;
         },
         axisPointer: {
           type: 'cross',
