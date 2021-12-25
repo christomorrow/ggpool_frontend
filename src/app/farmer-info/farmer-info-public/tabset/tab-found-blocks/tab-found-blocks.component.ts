@@ -5,6 +5,7 @@ import { LocalDataSource } from 'ng2-smart-table';
 import { BaseComponent } from '../../../../@core/base/base.component';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 import { FoundBlock } from '../../../../@core/data/ggpool-api-types';
+import { BlockTableCellComponent } from '../../../../common/table/block-table-cell.component';
 
 @Component({
   selector: 'ngx-farmer-info-public-found-blocks',
@@ -49,9 +50,10 @@ export class TabFoundBlocksComponent extends BaseComponent implements OnInit {
       },
       block: {
         title: 'Block #',
-        type: 'text',
+        type: 'custom',
         filter: false,
         sort: false,
+        renderComponent: BlockTableCellComponent,
       },
       hash: {
         title: 'Hash',

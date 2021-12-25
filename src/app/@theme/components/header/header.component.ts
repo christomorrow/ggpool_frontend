@@ -101,7 +101,7 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
         this.lastRouteUrl = this.router.url;
         let hasNotice = false;
         info.notices.forEach((notice: Notice) => {
-          if (notice.page === this.router.url) {
+          if (notice.enable && notice.page === this.router.url) {
             this.noticeBox.display(notice.title, notice.message);
             hasNotice = true;
           }

@@ -7,6 +7,7 @@ import { takeWhile } from 'rxjs/operators';
 import { BaseComponent } from '../../../../@core/base/base.component';
 import { Netspace, BlockReward, FarmerInfo } from '../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
+import { BlockTableCellComponent } from '../../../../common/table/block-table-cell.component';
 
 @Component({
   selector: 'ngx-farmer-info-public-rewards',
@@ -239,9 +240,10 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
     columns: {
       block: {
         title: 'Block #',
-        type: 'text',
+        type: 'custom',
         filter: false,
         sort: false,
+        renderComponent: BlockTableCellComponent,
       },
       date: {
         title: 'Date',

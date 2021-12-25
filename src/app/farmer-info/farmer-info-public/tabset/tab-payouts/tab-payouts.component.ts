@@ -5,6 +5,7 @@ import { LocalDataSource } from 'ng2-smart-table';
 import { BaseComponent } from '../../../../@core/base/base.component';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 import { Payout } from '../../../../@core/data/ggpool-api-types';
+import { BlockTableCellComponent } from '../../../../common/table/block-table-cell.component';
 
 @Component({
   selector: 'ngx-farmer-info-public-payouts',
@@ -61,9 +62,10 @@ export class TabPayoutsComponent extends BaseComponent implements OnInit {
       },
       block: {
         title: 'Block',
-        type: 'text',
+        type: 'custom',
         filter: false,
         sort: false,
+        renderComponent: BlockTableCellComponent,
       },
       // TODO: We need to preprocess this duration field. There might be other tables
       // and other columns that we need to do this before. Refer to other tables that

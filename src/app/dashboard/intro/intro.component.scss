@@ -24,11 +24,11 @@
   -------------------------------- */
   .cd-intro {
     position: relative;
-    width: 50%;
+    width: 60%;
     /* vertically align its content */
     display: table;
     overflow: hidden;
-    margin-bottom: 50px;
+    margin-bottom: 30px;
   }
 
   .cd-intro-content {
@@ -39,10 +39,6 @@
     padding: 0 5%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-  .cd-intro-content h1 {
-    font-size: 2.4rem;
-    color: #ffffff;
   }
   .cd-intro-content p {
     font-size: 1.4rem;
@@ -65,16 +61,16 @@
   }
   @media only screen and (min-width: 768px) {
     .cd-intro-content h1 {
-      font-size: 5.2rem;
+      font-size: 4rem;
       font-weight: 300;
       line-height: 1;
+      margin: 0;
     }
     .cd-intro-content p {
       font-size: 1.6rem;
-      margin: 1.5em 0 1.9em;
+      margin: 1.1em 0 1.5em;
     }
   }
-
   .cd-btn {
     display: inline-block;
     padding: 1.2em 1.4em;
@@ -95,12 +91,12 @@
   }
   @media only screen and (min-width: 480px) {
     .cd-btn {
-      padding: 1.2em 1.6em;
+      padding: 1em 1.4em;
     }
   }
   @media only screen and (min-width: 768px) {
     .cd-btn {
-      padding: 1.4em 1.8em;
+      padding: 1.2em 1.6em;
     }
   }
 

@@ -16,6 +16,7 @@ export interface Notice {
   title: string;
   message: string;
   type: string;
+  enable: boolean;
 }
 
 export interface CoinPrice {

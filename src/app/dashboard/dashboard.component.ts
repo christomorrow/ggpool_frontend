@@ -6,6 +6,7 @@ import { GGPoolApiService } from '../@core/service/ggpool-api.service';
 import { BaseComponent } from '../@core/base/base.component';
 import { FarmedBlock, GlobalInfo, PoolInfo, Notice } from '../@core/data/ggpool-api-types';
 import { FarmerTableCellComponent } from '../common/table/farmer-table-cell.component';
+import { BlockTableCellComponent } from '../common/table/block-table-cell.component';
 
 @Component({
   selector: 'ngx-dashboard', // This can be anything or removed
@@ -62,9 +63,10 @@ export class DashboardComponent extends BaseComponent implements OnInit {
     columns: {
       block: {
         title: 'Block #',
-        type: 'text',
+        type: 'custom',
         filter: false,
         sort: false,
+        renderComponent: BlockTableCellComponent,
       },
       coin_hash: {
         title: 'Coin Hash',
