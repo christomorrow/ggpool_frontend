@@ -5,37 +5,40 @@
   <div class="card-col">
     <nb-card>
       <nb-card-header>Estimated Plot Size</nb-card-header>
-      <nb-card-body>{{ cardSummary.estPlotSize }}</nb-card-body>
+      <nb-card-body><span nbTooltip="This is an estimate of your total farm size across all harvesters. This number varies and fluctuate within your actual farm size.  Reward is NOT made based off this number." nbTooltipStatus="primary">{{ cardSummary.estPlotSize }}</span></nb-card-body>
     </nb-card>
   </div>
   <div class="card-col">
     <nb-card>
       <nb-card-header>Unpaid XCH</nb-card-header>
-      <nb-card-body>{{ cardSummary.unpaidXch }}</nb-card-body>
+      <nb-card-body><span nbTooltip="The amount of XCH earned but not yet paid. Payout is made once you've reached the threshold." nbTooltipStatus="primary">{{ cardSummary.unpaidXch }}</span></nb-card-body>
     </nb-card>
   </div>
   <div class="card-col">
     <nb-card>
       <nb-card-header>Total Paid XCH</nb-card-header>
-      <nb-card-body>{{ cardSummary.totalPaidXch }}</nb-card-body>
+      <nb-card-body><span nbTooltip="Total paid XCH with GG Pool." nbTooltipStatus="primary">{{ cardSummary.totalPaidXch }}</span></nb-card-body>
     </nb-card>
   </div>
   <div class="card-col">
     <nb-card>
       <nb-card-header>PPLNS Points</nb-card-header>
-      <nb-card-body>{{ cardSummary.pplnsPoints }}</nb-card-body>
+      <nb-card-body>
+        <span nbTooltip="Your current total points since the last time period." nbTooltipStatus="primary">{{ cardSummary.pplnsPoints }}</span><br/>
+        <span nbTooltip="Your point percent compare to the pool." nbTooltipStatus="primary">{{ this.cardSummary.roundShare }}</span>
+      </nb-card-body>
     </nb-card>
   </div>
   <div class="card-col">
     <nb-card>
       <nb-card-header>Blocks Found</nb-card-header>
-      <nb-card-body>{{ cardSummary.blocksFound }}</nb-card-body>
+      <nb-card-body><span nbTooltip="Total number of blocks you've found with GG Pool." nbTooltipStatus="primary">{{ cardSummary.blocksFound }}</span></nb-card-body>
     </nb-card>
   </div>
   <div class="card-col">
     <nb-card>
-      <nb-card-header>Round Share</nb-card-header>
-      <nb-card-body>{{ cardSummary.roundShare }}</nb-card-body>
+      <nb-card-header>Daily Earnings</nb-card-header>
+      <nb-card-body>{{ cardSummary.dayEarningXch }} XCH&nbsp; ${{ cardSummary.dayEarningUsd }}</nb-card-body>
     </nb-card>
   </div>
 </div>

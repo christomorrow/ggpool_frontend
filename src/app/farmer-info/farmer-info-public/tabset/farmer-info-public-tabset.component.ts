@@ -5,7 +5,7 @@ import { NbThemeService } from '@nebular/theme';
 import { Utils } from '../../../@core/utils/utils';
 import { BaseComponent } from '../../../@core/base/base.component';
 import { GGPoolApiService } from '../../../@core/service/ggpool-api.service';
-import { FarmedBlock, FarmerInfo } from '../../../@core/data/ggpool-api-types';
+import { FarmedBlock, FarmerInfo, GlobalInfo } from '../../../@core/data/ggpool-api-types';
 
 @Component({
   selector: 'ngx-farmer-info-public-tabset',
@@ -14,8 +14,11 @@ import { FarmedBlock, FarmerInfo } from '../../../@core/data/ggpool-api-types';
 })
 export class FarmerInfoPublicTabsetComponent extends BaseComponent implements OnInit {
 
-  cardSummary: any = {};
+  cardSummary: any = {
+      dayEarningXch: 0,
+  };
   farmerInfoSub;
+  globalInfoSub;
 
   constructor(private themeService: NbThemeService,
               private apiService: GGPoolApiService,
@@ -38,6 +41,12 @@ export class FarmerInfoPublicTabsetComponent extends BaseComponent implements On
             this.cardSummary.pplnsPoints = info.points;
             this.cardSummary.blocksFound = info.num_found_block;
             this.cardSummary.roundShare = info.share_percent + '%';  // Each block = 2 coins.
+            this.cardSummary.dayEarningXch = info.day_earning_xch.toFixed(4);
+
+            this.globalInfoSub = this.apiService.getGlobalInfo().subscribe((globalInfo: GlobalInfo) => {
+                const coinPrice = globalInfo.coin_prices[globalInfo.coin_prices.length - 1].price;
+                this.cardSummary.dayEarningUsd = (this.cardSummary.dayEarningXch * coinPrice).toFixed(2);
+              });
           });
       });
   }

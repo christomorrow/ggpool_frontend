@@ -16,6 +16,7 @@ import {
   NbTabsetModule,
   NbThemeModule,
   NbFormFieldModule,
+  NbTooltipModule,
 } from '@nebular/theme';
 import { NbEvaIconsModule } from '@nebular/eva-icons';
 import { NbSecurityModule } from '@nebular/security';
@@ -61,6 +62,8 @@ const NB_MODULES = [
   NbEvaIconsModule,
   NbTabsetModule,
   NbFormFieldModule,
+  IonicModule.forRoot(),
+  NbTooltipModule,
 ];
 const COMPONENTS = [
   NoticeBoxComponent,
@@ -82,7 +85,7 @@ const PIPES = [
 ];
 
 @NgModule({
-  imports: [CommonModule, RouterModule, ...NB_MODULES, IonicModule.forRoot()],
+  imports: [CommonModule, RouterModule, ...NB_MODULES],
   exports: [CommonModule, ...PIPES, ...COMPONENTS],
   declarations: [...COMPONENTS, ...PIPES],
 })

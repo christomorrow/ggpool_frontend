@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NbTabsetModule, NbCardModule, NbTreeGridModule } from '@nebular/theme';
+import { NbTabsetModule, NbCardModule, NbTreeGridModule, NbTooltipModule } from '@nebular/theme';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { Ng2SmartTableModule } from 'ng2-smart-table';
 
@@ -26,6 +26,7 @@ import { TabFeesComponent } from './tab-fees/tab-fees.component';
     NgxEchartsModule,
     Ng2SmartTableModule,
     StatisticsModule,
+    NbTooltipModule,
   ],
   declarations: [
     FarmerInfoPublicTabsetComponent,
