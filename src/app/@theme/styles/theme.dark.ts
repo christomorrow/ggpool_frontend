@@ -38,7 +38,7 @@ export const DARK_THEME = {
 
       itemBorderColor: baseThemeVariables.primary,
       lineStyle: 'solid',
-      lineWidth: '4',
+      lineWidth: '3',
 
       // first line
       firstAreaGradFrom: baseThemeVariables.bg3,

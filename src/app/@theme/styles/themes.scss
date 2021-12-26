@@ -89,4 +89,7 @@ $nb-themes: nb-register-theme((
   slide-out-background: linear-gradient(270deg, #222b45 0%, #151a30 100%),
   slide-out-shadow-color: 0 4px 14px 0 #8f9bb3,
   slide-out-shadow-color-rtl: 0 4px 14px 0 #8f9bb3,
+
+  // Adjust normal font color for whole website to a dimmer white.
+  text-basic-color: #ccccc8,
 ), dark, dark);
