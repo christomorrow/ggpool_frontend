@@ -16,6 +16,8 @@ import { TabRewardsComponent } from './tab-rewards/tab-rewards.component';
 import { TabFoundBlocksComponent } from './tab-found-blocks/tab-found-blocks.component';
 import { TabPayoutsComponent } from './tab-payouts/tab-payouts.component';
 import { TabFeesComponent } from './tab-fees/tab-fees.component';
+import { FeePiChartComponent } from './tab-fees/fee-pi-chart/fee-pi-chart.component';
+
 
 @NgModule({
   imports: [
@@ -38,6 +40,7 @@ import { TabFeesComponent } from './tab-fees/tab-fees.component';
     TabFoundBlocksComponent,
     TabPayoutsComponent,
     TabFeesComponent,
+    FeePiChartComponent,
   ],
   exports: [
     FarmerInfoPublicTabsetComponent,
@@ -49,6 +52,7 @@ import { TabFeesComponent } from './tab-fees/tab-fees.component';
     TabFoundBlocksComponent,
     TabPayoutsComponent,
     TabFeesComponent,
+    FeePiChartComponent,
   ],
 })
 export class FarmerInfoPublicTabsetModule {}

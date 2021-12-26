@@ -1,7 +1,33 @@
-<h3>Rank Discount: {{ discount.rank }}</h3>
-<h3>Tenure Discount: {{ discount.tenure }}</h3>
-<h3>Promotion Discount: {{ discount.promo }}</h3>
+<ngx-fee-pi-chart [values]="pieChartValues"></ngx-fee-pi-chart>
 
 <nb-card>
-  Fee: {{ finalFee }}
+  <table class="waffle" cellspacing="0" cellpadding="0">
+    <thead>
+      <tr>
+        <th style="width:150px;" class="column-header"><h6>Fees Breakdown</h6></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="s0">Base Fee</td>
+        <td class="s1">1.00%</td>
+      </tr>
+      <tr>
+        <td class="s0">Rank Discount</td>
+        <td class="s2">{{ discount.rank }}%</td>
+      </tr>
+      <tr>
+        <td class="s0">Tenure Discount</td>
+        <td class="s2">{{ discount.tenure }}%</td>
+      </tr>
+      <tr>
+        <td class="s0">Promotion Discount</td>
+        <td class="s3">{{ discount.promo }}%</td>
+      </tr>
+      <tr>
+        <td class="s0">Your Fee</td>
+        <td class="s1">{{ finalFee }}</td>
+      </tr>
+    </tbody>
+  </table>
 </nb-card>

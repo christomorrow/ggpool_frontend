@@ -22,6 +22,7 @@ export class TabFeesComponent extends BaseComponent implements OnInit {
     promo: 0,
   };
   finalFee: string;
+  pieChartValues: { name: string; value: number }[];
 
   constructor(private themeService: NbThemeService,
               private apiService: GGPoolApiService,
@@ -38,10 +39,15 @@ export class TabFeesComponent extends BaseComponent implements OnInit {
 
         this.discountInfoSub = this.apiService.getDiscountInfo(queryParams)
           .subscribe((discount: Discount) => {
-            const fees = 1 - discount.rank - discount.tenure - discount.promo;
-
             this.discount = discount;
+            let fees = 1 - (discount.rank - discount.tenure - discount.promo);
+            fees = Math.max(0, fees);
             this.finalFee = fees.toFixed(2) + '%';
+            this.pieChartValues = [
+              {name: 'rank', value: discount.rank},
+              {name: 'tenure', value: discount.tenure},
+              {name: 'promo', value: discount.promo},
+            ];
           });
       });
   }

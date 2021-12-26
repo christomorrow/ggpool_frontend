@@ -1,0 +1,31 @@
+@import '../../../../../@theme/styles/themes';
+
+@include nb-install-component() {
+
+  .visitors-statistics {
+    width: 100%;
+  }
+
+  .visitors-title {
+    margin-top: 1rem;
+  }
+
+  .statistics-chart {
+    width: max-content;
+    margin: 0 auto;
+
+    .echart {
+      display: block;
+      width: 20em;
+      padding: 0;
+    }
+  }
+
+  .chart-values {
+    display: flex;
+  }
+
+  .chart-value {
+    flex: 1;
+  }
+}
