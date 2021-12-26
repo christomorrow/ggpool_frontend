@@ -52,7 +52,17 @@ npm run build -- --configuration production --aot
 # Delete old artifacts if they exist
 rm -rf /var/www/ggpool.org/html/static
 cp -r dist /var/www/ggpool.org/html/static
-``
+```
+
+## Analyze build bundle
+```
+# Run once:
+npm install -g webpack-bundle-analyzer
+
+# Run analyzer:
+ng build --stats-json
+webpack-bundle-analyzer dist/stats.json
+```
 
 # Learnings
 
