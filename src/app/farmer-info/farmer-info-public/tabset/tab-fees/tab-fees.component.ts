@@ -14,8 +14,6 @@ import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 export class TabFeesComponent extends BaseComponent implements OnInit {
 
   discountInfoSub;
-  // TODO: Figure out why this is needed to prevent errors. If you look in the console,
-  // it will throw a bunch of errors because discount is uninitialized.
   discount: Discount = {
     rank: 0,
     tenure: 0,
@@ -40,7 +38,7 @@ export class TabFeesComponent extends BaseComponent implements OnInit {
         this.discountInfoSub = this.apiService.getDiscountInfo(queryParams)
           .subscribe((discount: Discount) => {
             this.discount = discount;
-            let fees = 1 - (discount.rank - discount.tenure - discount.promo);
+            let fees = 1 - (discount.rank + discount.tenure + discount.promo);
             fees = Math.max(0, fees);
             this.finalFee = fees.toFixed(2) + '%';
             this.pieChartValues = [

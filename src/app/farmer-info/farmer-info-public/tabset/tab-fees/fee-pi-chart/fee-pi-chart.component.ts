@@ -36,14 +36,13 @@ export class FeePiChartComponent implements OnDestroy, OnChanges {
       )
       .subscribe(config => {
         const variables: any = config.variables;
-        this.setOptions(variables, [...this.values]);
+        if (this.values !== undefined) {
+          this.setOptions(variables, [...this.values]);
+        }
     });
   }
 
   setOptions(variables, values) {
-    if (values === undefined) {
-      return;
-    }
     const visitorsPie: any = variables.visitorsPie;
     const piColors = ['#92A8D1', '#88B04B', '#34568B', '##6B5B95'];
     const data = [];
