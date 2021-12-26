@@ -47,7 +47,7 @@ See ggpool_processors/README.md to install API server.
 npm install -g @angular/cli
 
 # Bundling build
-ng build --configuration production
+npm run build -- --configuration production --aot
 
 # Delete old artifacts if they exist
 rm -rf /var/www/ggpool.org/html/static
