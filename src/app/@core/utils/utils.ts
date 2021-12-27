@@ -6,11 +6,11 @@ export class Utils {
     const BASE = 1024;
     for (let i = 0; i < LABELS.length; i++) {
       if (tebibyte < BASE) {
-        return `${tebibyte.toFixed(precision)} ${LABELS[i]}`;
+        return [tebibyte.toFixed(precision), LABELS[i]];
       }
       tebibyte = tebibyte / BASE;
     }
-    return `${tebibyte.toFixed(precision)} EiB`;
+    return [tebibyte.toFixed(precision), 'EiB'];
   }
 
 }

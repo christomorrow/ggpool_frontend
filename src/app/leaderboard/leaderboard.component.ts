@@ -58,7 +58,7 @@ export class LeaderboardComponent extends BaseComponent implements OnInit {
         filter: false,
         sort: false,
         valuePrepareFunction: (value) => {
-          return Utils.formatTebibyte(value, 0);
+          return Utils.formatTebibyte(value, 0).join (' ');
         },
       },
       points: {

@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
  */
 
 export interface GlobalInfo {
-  global_netspace: number;
+  global_netspace: string;
   coin_prices: CoinPrice[];
   btc_price: number;
   notices: Notice[];
@@ -31,7 +31,7 @@ export interface CoinPrice {
 export interface PoolInfo {
   pool_point: number;
   farmer_online: number;
-  estimate_win_time: number;
+  estimate_win_time: string;
   block_farmed_day: number;
   block_farmed_month: number;
   coin_per_tib: number;

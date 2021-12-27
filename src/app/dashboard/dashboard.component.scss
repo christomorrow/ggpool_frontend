@@ -8,24 +8,40 @@
   }
 
   .card-row {
-    display: flex;
-    margin: 0 -0.5rem;
+    margin: 0 0 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   }
 
-  .card-col {
-    flex: 1 0 calc(10% - 1rem);
-    margin: 0 0.5rem;
-  }
-
-  .card-row .card-col nb-card {
+  .card-row nb-card {
+    margin: 9px 0;
+    padding: 8px 10px;
+    width: 150px;
+    height: 74px;
     background: rgba(30, 30, 55, 1);
+    text-align: left;
   }
 
-  .card-row .card-col nb-card-header {
+  .card-row nb-card nb-card-header {
+    padding: 0;
+    margin-top: 4px;
+    margin-bottom: 2px;
     border-bottom: none;
   }
 
-  .card-row .card-col nb-card-body {
+  .card-row nb-card nb-card-body {
+    padding: 0;
     text-align: left;
+    color: #818e9b;
+  }
+
+  .header-value {
+    font-size: 22px;
+  }
+
+  .header-unit {
+    font-size: 14px;
+    font-weight: normal;
+    padding-left: 4px;
   }
 }

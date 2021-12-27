@@ -264,7 +264,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
 
   getChartSeriesEstAvgSpace(eTheme, data) {
     return {
-      name: 'Estimated Average Space (TiB)',
+      name: 'Average Space (TiB)',
       type: 'line',
       smooth: true,
       symbolSize: 20,
@@ -319,7 +319,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
     // 'filter' and 'sort' are column attributes defined in `ng2-smart-table`.
     columns: {
       alias: {
-        title: 'Harvester ID',
+        title: 'Harvester',
         type: 'text',
         filter: false,
         sort: false,
@@ -365,16 +365,16 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         },
       },
       plot_size: {
-        title: 'Estimated Space',
+        title: 'Space',
         type: 'text',
         filter: false,
         sort: false,
         valuePrepareFunction: (value, row, cell) => {
-          return Utils.formatTebibyte(value, 3);
+          return Utils.formatTebibyte(value, 3).join (' ');
         },
       },
       plot_sizes: {
-        title: 'Est. Space Overview (1 day)',
+        title: 'Space Overview (1 day)',
         type: 'custom',
         filter: false,
         sort: false,

@@ -16,6 +16,7 @@ export class FarmerInfoPublicTabsetComponent extends BaseComponent implements On
 
   cardSummary: any = {
       dayEarningXch: 0,
+      estPlotSize: {},
   };
   farmerInfoSub;
   globalInfoSub;
@@ -35,7 +36,11 @@ export class FarmerInfoPublicTabsetComponent extends BaseComponent implements On
         this.farmerInfoSub = this.apiService.getFarmerInfo(queryParams)
           .subscribe((info: FarmerInfo) => {
             this.cardSummary.launcherId = info.launcher_id;
-            this.cardSummary.estPlotSize = Utils.formatTebibyte(info.plot_size, 3);
+
+            const estPlotSizes = Utils.formatTebibyte(info.plot_size, 3);
+            this.cardSummary.estPlotSize.value = estPlotSizes[0];
+            this.cardSummary.estPlotSize.unit = estPlotSizes[1];
+
             this.cardSummary.unpaidXch = info.xch;
             this.cardSummary.totalPaidXch = info.total_paid_xch;
             this.cardSummary.pplnsPoints = info.points;

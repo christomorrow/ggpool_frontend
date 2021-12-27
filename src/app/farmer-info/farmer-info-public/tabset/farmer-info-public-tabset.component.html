@@ -1,44 +1,58 @@
-<nb-card>
+<nb-card class="launcher-id-bar">
   <nb-card-header>{{ cardSummary.launcherId }}</nb-card-header>
 </nb-card>
 <div class="card-row">
   <div class="card-col">
-    <nb-card>
-      <nb-card-header>Estimated Plot Size</nb-card-header>
-      <nb-card-body><span nbTooltip="This is an estimate of your total farm size across all harvesters. This number varies and fluctuate within your actual farm size.  Reward is NOT made based off this number." nbTooltipStatus="primary">{{ cardSummary.estPlotSize }}</span></nb-card-body>
+    <nb-card nbTooltip="This is an estimate of your total farm size across all harvesters. This number varies and fluctuate within your actual farm size.  Reward is NOT made based off this number." nbTooltipStatus="primary">
+      <nb-card-header>
+        <span class="header-value">{{ cardSummary.estPlotSize.value }}</span>
+        <span class="header-unit">{{ cardSummary.estPlotSize.unit }}</span>
+      </nb-card-header>
+      <nb-card-body>Estimated Plot Size</nb-card-body>
     </nb-card>
   </div>
   <div class="card-col">
     <nb-card>
-      <nb-card-header>Unpaid XCH</nb-card-header>
-      <nb-card-body><span nbTooltip="The amount of XCH earned but not yet paid. Payout is made once you've reached the threshold." nbTooltipStatus="primary">{{ cardSummary.unpaidXch }}</span></nb-card-body>
+      <nb-card-header nbTooltip="The amount of XCH earned but not yet paid. Payout is made once you've reached the threshold." nbTooltipStatus="primary">
+        <span class="header-value">{{ cardSummary.unpaidXch }}</span>
+        <span class="header-unit">XCH</span>
+      </nb-card-header>
+      <nb-card-body>Unpaid XCH</nb-card-body>
     </nb-card>
   </div>
   <div class="card-col">
     <nb-card>
-      <nb-card-header>Total Paid XCH</nb-card-header>
-      <nb-card-body><span nbTooltip="Total paid XCH with GG Pool." nbTooltipStatus="primary">{{ cardSummary.totalPaidXch }}</span></nb-card-body>
+      <nb-card-header nbTooltip="Total paid XCH with GG Pool." nbTooltipStatus="primary">
+        <span class="header-value">{{ cardSummary.totalPaidXch }}</span>
+        <span class="header-unit">XCH</span>
+      </nb-card-header>
+      <nb-card-body>Total Paid XCH</nb-card-body>
     </nb-card>
   </div>
   <div class="card-col">
     <nb-card>
-      <nb-card-header>PPLNS Points</nb-card-header>
-      <nb-card-body>
-        <span nbTooltip="Your current total points since the last time period." nbTooltipStatus="primary">{{ cardSummary.pplnsPoints }}</span><br/>
-        <span nbTooltip="Your point percent compare to the pool." nbTooltipStatus="primary">{{ this.cardSummary.roundShare }}</span>
-      </nb-card-body>
+      <nb-card-header>
+        <span class="header-value" nbTooltip="Your current total PPLNS points since the last time period." nbTooltipStatus="primary">{{ cardSummary.pplnsPoints }}</span>
+        <span class="header-unit" nbTooltip="Your point percent compare to the pool." nbTooltipStatus="primary">points</span>
+      </nb-card-header>
+      <nb-card-body>{{ cardSummary.roundShare }} share</nb-card-body>
     </nb-card>
   </div>
   <div class="card-col">
     <nb-card>
-      <nb-card-header>Blocks Found</nb-card-header>
-      <nb-card-body><span nbTooltip="Total number of blocks you've found with GG Pool." nbTooltipStatus="primary">{{ cardSummary.blocksFound }}</span></nb-card-body>
+      <nb-card-header nbTooltip="Total number of blocks you've found with GG Pool." nbTooltipStatus="primary">
+        <span class="header-value">{{ cardSummary.blocksFound }}</span>
+      </nb-card-header>
+      <nb-card-body>Blocks Found</nb-card-body>
     </nb-card>
   </div>
   <div class="card-col">
     <nb-card>
-      <nb-card-header>Daily Earnings</nb-card-header>
-      <nb-card-body>{{ cardSummary.dayEarningXch }} XCH&nbsp; ${{ cardSummary.dayEarningUsd }}</nb-card-body>
+      <nb-card-header>
+        <span class="header-value">{{ cardSummary.dayEarningXch }}</span>
+        <span class="header-unit">XCH / day</span>
+      </nb-card-header>
+      <nb-card-body>${{ cardSummary.dayEarningUsd }} / day</nb-card-body>
     </nb-card>
   </div>
 </div>

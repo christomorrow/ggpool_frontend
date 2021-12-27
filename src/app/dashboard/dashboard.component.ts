@@ -15,7 +15,11 @@ import { BlockTableCellComponent } from '../common/table/block-table-cell.compon
 })
 export class DashboardComponent extends BaseComponent implements OnInit {
 
-  cardSummary: any = {};
+  cardSummary: any = {
+    estTimeToWin: {},
+    poolNetspace: {},
+    globalNetspace: {},
+  };
 
   recentlyFarmedTableSource: LocalDataSource = new LocalDataSource();
   globalInfoSub;
@@ -35,7 +39,9 @@ export class DashboardComponent extends BaseComponent implements OnInit {
 
     this.globalInfoSub = this.apiService.getGlobalInfo()
       .subscribe((info: GlobalInfo) => {
-        this.cardSummary.globalNetspace = info.global_netspace;
+        const globalNetspaces = info.global_netspace.split(' ');
+        this.cardSummary.globalNetspace.value = globalNetspaces[0];
+        this.cardSummary.globalNetspace.unit = globalNetspaces[1];
       });
 
     this.poolInfoSub = this.apiService.getPoolInfo()
@@ -43,12 +49,18 @@ export class DashboardComponent extends BaseComponent implements OnInit {
         if (info.pool_netspaces) {
           const netspace = info.pool_netspaces[info.pool_netspaces.length - 1].size;
           const totalNetspace = Object.keys(netspace).reduce((sum, key) => sum + netspace[key], 0).toFixed(3);
-          this.cardSummary.poolNetspace = Utils.formatTebibyte(parseFloat(totalNetspace));
+          const formatedNetspaces = Utils.formatTebibyte(parseFloat(totalNetspace));
+          this.cardSummary.poolNetspace.value = formatedNetspaces[0];
+          this.cardSummary.poolNetspace.unit = formatedNetspaces[1];
         }
 
         this.cardSummary.farmersOnline = info.farmer_online;
-        this.cardSummary.estTimeToWin = info.estimate_win_time;  // TODO: Change to minutes.
-        this.cardSummary.blocksFarmed = info.block_farmed_day + ' (day)';
+
+        const timeToWins = info.estimate_win_time.split(' ');
+        this.cardSummary.estTimeToWin.value = timeToWins[0];
+        this.cardSummary.estTimeToWin.unit = timeToWins[1];
+
+        this.cardSummary.blocksFarmed = info.block_farmed_day;
         this.cardSummary.xchFarmed = info.block_farmed_day * 2;  // Each block = 2 coins.
       });
   }
