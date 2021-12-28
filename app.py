@@ -35,9 +35,10 @@ def global_info():
     ]
 
     return json.dumps({
-        'global_netspace': 111111,
+        'global_netspace': '111111 GiB',
         'coin_prices': coin_prices,
         'btc_price': '123457',
+        'block_farmed_day': 123,
     })
 
 
@@ -77,7 +78,7 @@ def pool_info():
     ]
 
     return json.dumps({
-        'global_netspace': 999.99,
+        'global_netspace': '999.99 GiB',
         'pool_netspace': 123.45,
         'farmer_online': 25,
         'estimate_win_time': 11102,

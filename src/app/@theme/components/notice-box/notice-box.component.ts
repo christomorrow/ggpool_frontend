@@ -18,7 +18,7 @@ export class NoticeBoxComponent {
     this.show = true;
     this.title = title;
     this.message = message;
-    this.closeIntervalSub = interval(8000).subscribe(() => {
+    this.closeIntervalSub = interval(10000).subscribe(() => {
         this.hide();
     });
   }
