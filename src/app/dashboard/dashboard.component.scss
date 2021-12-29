@@ -1,4 +1,5 @@
 @import '../@theme/styles/themes';
+@import '~@nebular/theme/styles/global/breakpoints';
 
 @include nb-install-component() {
   :host {
@@ -44,4 +45,34 @@
     font-weight: normal;
     padding-left: 4px;
   }
+
+  ::ng-deep ng2-smart-table table td {
+    max-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  ::ng-deep ng2-smart-table table td:nth-child(2) {
+    width: 60%;
+  }
+
+  @include media-breakpoint-down(sm) {
+    .card-row nb-card {
+      margin: 3px 0;
+    }
+    nb-card-header h3 {
+      font-size: 1.5em;
+    }
+    ::ng-deep ng2-smart-table table th:nth-child(2),
+    ::ng-deep ng2-smart-table td:nth-child(2),
+    ::ng-deep ng2-smart-table table th:nth-child(4),
+    ::ng-deep ng2-smart-table td:nth-child(4),
+    ::ng-deep ng2-smart-table table th:nth-child(6),
+    ::ng-deep ng2-smart-table td:nth-child(6) {
+      display: none;
+      visibility: hidden;
+    }
+  }
+
 }

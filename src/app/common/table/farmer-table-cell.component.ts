@@ -5,6 +5,16 @@ import { ViewCell } from 'ng2-smart-table';
   template: `
     <a [routerLink]="['/farmer', renderValue]">{{renderValue}}</a>
   `,
+  styles: [
+    `
+      a {
+        display: block;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+    `,
+  ],
 })
 export class FarmerTableCellComponent implements ViewCell, OnInit {
   renderValue: string;

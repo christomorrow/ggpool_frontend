@@ -16,7 +16,7 @@
       margin: 0 15px;
       white-space: nowrap;
       text-decoration: none;
-      font-size: 18px;
+      font-size: 1.2rem;
   }
 
   .socials {
@@ -36,6 +36,19 @@
   @include media-breakpoint-down(is) {
     .socials {
       font-size: 1.5rem;
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    flex-direction: column-reverse;
+    .copyright {
+      font-size: 0.8rem;
+    }
+    .disclosures > * {
+      font-size: 1rem;
+    }
+    .disclosures {
+      margin: 1em 0;
     }
   }
 }

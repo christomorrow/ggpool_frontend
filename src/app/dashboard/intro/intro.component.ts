@@ -13,6 +13,6 @@ export class IntroComponent {
   constructor(private dialogService: NbDialogService) {}
 
   public showPopup(): void {
-    this.dialogService.open(JoinDialogComponent, {});
+    this.dialogService.open(JoinDialogComponent, { hasScroll: true });
   }
 }

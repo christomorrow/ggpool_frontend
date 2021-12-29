@@ -52,4 +52,10 @@
       }
     }
   }
+
+  @include media-breakpoint-down(sm) {
+    nb-card-header h3 {
+      font-size: 1.5em;
+    }
+  }
 }

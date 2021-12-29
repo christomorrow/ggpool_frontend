@@ -13,10 +13,6 @@
     height: 100%;
   }
 
-  nb-card-header {
-    border-bottom: none;
-  }
-
   .echart {
     display: block;
     height: 100%;
@@ -45,6 +41,21 @@
     display: flex;
     justify-content: space-between;
     margin-top: 10px;
+  }
+
+  nb-card-header {
+    border-bottom: none;
+    padding: 0;
+  }
+  nb-card-header h3 {
+    padding-top: 0.5em;
+  }
+
+  @include media-breakpoint-down(sm) {
+    nb-card-header h3 {
+      font-size: 1.5em;
+      padding-top: 0;
+    }
   }
 
   @include media-breakpoint-down(is) {

@@ -45,6 +45,24 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
     },
   ];
 
+  items = [
+    {
+      title: 'Home',
+      link: '/',
+      icon: 'home-outline',
+    },
+    {
+      title: 'Leaderboard',
+      link: '/leaderboard',
+      icon: 'award-outline',
+    },
+    {
+      title: 'Statistics',
+      link: '/statistics',
+      icon: 'bar-chart-outline',
+    },
+  ];
+
   currentTheme = 'default';
 
   userMenu = [ { title: 'Profile' }, { title: 'Log out' } ];
@@ -121,6 +139,8 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
         this.coinPrices.xchPrice = info.coin_prices[info.coin_prices.length - 1].price;
       }
     });
+
+
   }
 
   ngOnDestroy() {

@@ -42,7 +42,7 @@
       }
     }
 
-    .logo {
+    .page {
       padding: 0 1rem;
       font-size: 1.25rem;
       @include nb-ltr(border-left, 1px solid nb-theme(divider-color));
@@ -51,21 +51,8 @@
       text-decoration: none;
       max-width: 100%;
     }
-  }
-
-  @include media-breakpoint-down(sm) {
-    .control-item {
-      display: none;
-    }
-    .user-action {
-      border: none;
-      padding: 0;
-    }
-  }
-
-  @include media-breakpoint-down(is) {
-    nb-select {
-      display: none;
+    .mobile {
+      display: 'none';
     }
   }
 
@@ -93,6 +80,25 @@
     }
     nb-icon[icon='chia'] {
       margin: 0 4px 5px 0;
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    .control-item.desktop {
+      display: none;
+    }
+    .user-action {
+      border: none;
+      padding: 0;
+    }
+    .logo {
+      width: 50%;
+    }
+    .page {
+      display: none;
+    }
+    .control-item.mobile {
+      display: 'block';
     }
   }
 }

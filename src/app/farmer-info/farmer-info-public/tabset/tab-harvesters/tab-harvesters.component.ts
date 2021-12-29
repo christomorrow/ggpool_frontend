@@ -112,11 +112,11 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
 
     this.chartLegend = [
       {
-        title: 'Estimated Space (TiB)',
+        title: 'Space (TiB)',
         iconColor: eTheme.secondLineGradFrom,
       },
       {
-        title: 'Estimated Average Space (TiB)',
+        title: 'Average Space (TiB)',
         iconColor: eTheme.thirdLineGradFrom,
       },
     ];
@@ -322,22 +322,13 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         title: 'Harvester',
         type: 'text',
         filter: false,
-        sort: false,
-      },
-      online: {
-        title: 'Status',
-        type: 'text',
-        filter: false,
-        sort: false,
-        valuePrepareFunction: (value, row, cell) => {
-          return value ? 'Online' : 'Offline';
-        },
+        sort: true,
       },
       last_seen: {
         title: 'Last Seen',
         type: 'text',
         filter: false,
-        sort: false,
+        sort: true,
         valuePrepareFunction: (value, row, cell) => {
           // TODO: We can probably make this more efficient by not creating a new
           // Date object for the current date each time.
@@ -368,7 +359,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         title: 'Space',
         type: 'text',
         filter: false,
-        sort: false,
+        sort: true,
         valuePrepareFunction: (value, row, cell) => {
           return Utils.formatTebibyte(value, 3).join (' ');
         },

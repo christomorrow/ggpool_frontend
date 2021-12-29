@@ -1,4 +1,5 @@
 @import '../../@theme/styles/themes';
+@import '~@nebular/theme/styles/global/breakpoints';
 
 @include nb-install-component() {
   ion-icon {
@@ -24,11 +25,11 @@
   -------------------------------- */
   .cd-intro {
     position: relative;
-    width: 60%;
+    width: 50%;
     /* vertically align its content */
     display: table;
     overflow: hidden;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
   }
 
   .cd-intro-content {
@@ -36,7 +37,7 @@
     display: table-cell;
     vertical-align: middle;
     text-align: center;
-    padding: 0 5%;
+    padding: 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -44,7 +45,7 @@
     font-size: 1.4rem;
     font-weight: 700;
     line-height: 1.4;
-    margin: 1em 0 0;
+    margin: 0;
     color: #6d7a97;
   }
   .cd-intro-content .action-wrapper {
@@ -56,7 +57,6 @@
     display: table;
   }
   .cd-intro-content .action-wrapper > * {
-    float: left;
     margin-bottom: 5px;
   }
   @media only screen and (min-width: 768px) {
@@ -68,7 +68,7 @@
     }
     .cd-intro-content p {
       font-size: 1.6rem;
-      margin: 1em 0;
+      margin: 1em 0 0.1em;
     }
   }
   .cd-btn {
@@ -81,24 +81,11 @@
     letter-spacing: 1px;
     background-color: #202e4a;
     border-radius: 0.25em;
-    margin-right: 1.5em;
     margin-top: 1em;
-  }
-  .cd-btn:nth-of-type(2) {
-    margin-right: 0;
   }
   .cd-btn.main-action {
     background-color: #fb5e58;
-  }
-  @media only screen and (min-width: 480px) {
-    .cd-btn {
-      padding: 1em 1.4em;
-    }
-  }
-  @media only screen and (min-width: 768px) {
-    .cd-btn {
-      padding: 1.2em 1.6em;
-    }
+    margin-right: 1em;
   }
 
   .cd-intro-content h1,
@@ -331,6 +318,19 @@
       -ms-transform: perspective(800px) rotateX(0);
       -o-transform: perspective(800px) rotateX(0);
       transform: perspective(800px) rotateX(0);
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    .cd-intro-content h1 {
+      margin: 0;
+    }
+    .cd-btn.main-action {
+      margin-right: 0;
+    }
+    .cd-btn {
+      margin-top: 0.5em;
+      font-size: 1rem;
     }
   }
 }

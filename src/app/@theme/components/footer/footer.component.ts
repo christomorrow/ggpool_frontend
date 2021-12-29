@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'ngx-footer',
   styleUrls: ['./footer.component.scss'],
   template: `
-    <span>
+    <span class="copyright">
       © {{ date.getFullYear() }} GG Pool
     </span>
     <div class="disclosures">
