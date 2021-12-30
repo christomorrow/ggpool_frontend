@@ -31,12 +31,35 @@
     </nb-accordion-item-body>
   </nb-accordion-item>
 
+
   <nb-accordion-item>
     <nb-accordion-item-header>
-      Proof of Space, how is it verified?
+      Proof of Space / Why is my netspace less than I actually have?
     </nb-accordion-item-header>
     <nb-accordion-item-body>
-      Your plots generate a cryptographically signed partial solution that proves that you needed space to generate the partial.  When the pool receives a reward, the reward is divided by the amount of partials each user uploaded.
+      The netspace is a calculation based on partials you send to the pool within a specific time limit, in this case 5 hour rolling average.
+    </nb-accordion-item-body>
+  </nb-accordion-item>
+
+  <nb-accordion-item>
+    <nb-accordion-item-header>
+      How does the Chia Official Pooling Protocol work?
+    </nb-accordion-item-header>
+    <nb-accordion-item-body>
+      Chia Pools are a group of farmers utilizing the same pool key.  When a farmer in the pool wins a block, the rewards are shared.
+
+      The farmer who wins the block receives 0.25 XCH and the remaining 1.75 XCH is shared among the rest of the pool, minus fees, based on the PPLNS system.
+    </nb-accordion-item-body>
+  </nb-accordion-item>
+
+  <nb-accordion-item>
+    <nb-accordion-item-header>
+      What is Pay-Per-Last N Shares (PPLNS) system?
+    </nb-accordion-item-header>
+    <nb-accordion-item-body>
+      The system rewards farmers once a block has been found based on two criteria, valid shares (N partials) that are sent within a time window. Difficulty of each valid partial is taken into account.
+
+      Note: that you may lose all your work (shares) if you disconnect from the pool before the block is found.
     </nb-accordion-item-body>
   </nb-accordion-item>
 
@@ -45,7 +68,8 @@
       What are the pool fees?
     </nb-accordion-item-header>
     <nb-accordion-item-body>
-      Pool base fee is 1%. Tenure and rank fee discount is up to 25% of 1%.  Pool also may offer promo fee discounts.  Please note, GG Pool is currently in pre-launch and fees are subjected to change.
+      Current fee is 0.00 until 2/1/2022.
+      Pool base fee is 1%. Tenure and rank fee discount is up to 30% of 1%. Pool also may offer promo fee discounts. Please note, GG Pool is currently in pre-launch and fees are subject to change. Refer to the fees page for more details.
     </nb-accordion-item-body>
   </nb-accordion-item>
 
@@ -54,7 +78,9 @@
       What is the payout process?
     </nb-accordion-item-header>
     <nb-accordion-item-body>
-      Payout are made automatically when farmer reached the payout threshold (default 0.1 XCH).  Payout threshold may be changed by loging in to farmer's private page.
+      Payouts are made automatically when the farmer reaches the payout threshold (default 0.1 XCH).
+
+      Payout threshold may be changed by logging in to the farmer's private page (in development).
     </nb-accordion-item-body>
   </nb-accordion-item>
 
@@ -69,18 +95,28 @@
 
   <nb-accordion-item>
     <nb-accordion-item-header>
-      Syncing issues?
+      Syncing issues? Faster synching?
     </nb-accordion-item-header>
     <nb-accordion-item-body>
-      If you are having syncing issues, you may want to try the following:
-      <ul>
-        <li>Windows Firewall</li>
-        <li>Router Update</li>
-        <li>UPNP errors</li>
-        <li>Timezone Settings</li>
-        <li>Router on Router</li>
-        <li>Port Check</li>
-      </ul>
+      Check out <a href="https://github.com/Chia-Network/chia-blockchain/wiki/Resolving-Sync-Issues---Port-8444" target="_blank">Resolving Sync Issues Wiki</a>
+    </nb-accordion-item-body>
+  </nb-accordion-item>
+
+  <nb-accordion-item>
+    <nb-accordion-item-header>
+      Where can I ask my questions?
+    </nb-accordion-item-header>
+    <nb-accordion-item-body>
+      Join us on <a href="https://discord.gg/GDwtJyf7Ps" target="_blank">Discord</a>
+    </nb-accordion-item-body>
+  </nb-accordion-item>
+
+  <nb-accordion-item>
+    <nb-accordion-item-header>
+      More Questions?
+    </nb-accordion-item-header>
+    <nb-accordion-item-body>
+      The Chia Network website has many resources: <a href="https://github.com/Chia-Network/chia-blockchain/wiki/FAQ " target="_blank">chia-blockchain FAQ</a>
     </nb-accordion-item-body>
   </nb-accordion-item>
 </nb-accordion>
