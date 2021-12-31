@@ -25,4 +25,8 @@
   @include ngx-layout();
 
   @include nb-overrides();
+
+  // Fix npm --prod breaking mobile view.
+  // https://github.com/mdbootstrap/mdb4-angular-ui-kit/issues/4
+  min-width: 0!important;
 };
