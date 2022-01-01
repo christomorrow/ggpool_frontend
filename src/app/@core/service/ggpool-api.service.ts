@@ -136,101 +136,40 @@ export class GGPoolApiService implements GGPoolApiFetch {
       );
   }
 
-  getAggregateSpaceChart(queryParams): Observable<{
-                                                    [timeSlot: string]: {
-                                                      [spaceType: string]: number,
-                                                    },
-                                                  }> {
+  getAggregateSpaceChart(queryParams): Observable<
+      { [timeSlot: string]: { [spaceType: string]: number } }> {
     return this.getFarmerInfo(queryParams)
       .pipe(
         map((farmerInfo: FarmerInfo) => {
-
-          /*
-	   * Transform data into format:
-	   * {                            # 144 (24 hours * 6 (10-minutes)) time slots
-	   *     "21:00": {
-	   *         "estSpace": 123,     # Sum of all harvesters for slot
-	   *         "estAvgSpace": 133,  # Sum of all harvesters for slot
-	   *     },
-	   *     "21:10": {...},
-	   *     "21:20": {...},
-	   *     ...,
-	   *     "20:50": {...},
-	   * }
-	   */
-
-          const estSpaceKey = 'estSpace';
-          const estAvgSpaceKey = 'estAvgSpace';
-
-          // This will container the aggregate data for each time slot
-          const spaceChartData = {};
-
-          // Generate 10 minute slots for one day as dictionary keys
-          for (let hour: number = 0; hour < 24; hour++) {
-            for (let min: number = 0; min < 60; min += 10) {
-
-              const hourStr: string = hour.toString().padStart(2, '0');
-              const minStr: string = min.toString().padStart(2, '0');
-              const timeStr: string = `${hourStr}:${minStr}`;
-
-              spaceChartData[timeStr] = {};
-              spaceChartData[timeStr][estSpaceKey] = 0;
-              spaceChartData[timeStr][estAvgSpaceKey] = 0;
-            }
-          }
-
-          // 1. Combine all harvester plot sizes into one list
-          let combinedPlotSizeList: PlotSize[] = [];
-
+          // Transform data into expected objects for createTimeBuckets().
+          const spaceData = [];
+          const averageData = [];
           farmerInfo.harvesters.forEach((harvester: Harvester) => {
-            combinedPlotSizeList = combinedPlotSizeList.concat(harvester.plot_sizes);
-          });
-
-          // 2. Separate out the aggregate data into a 10 minute time slot
-          let slottedPlotSizeList: { [timeSlot: string]: PlotSize[] };
-
-          slottedPlotSizeList = combinedPlotSizeList.reduce((accumulator,
-                                                             plotSize: PlotSize) => {
-            const dataDate: Date = new Date(plotSize.date);
-            const bucketHour: number = dataDate.getHours();
-            const bucketMin: number = dataDate.getMinutes();
-            const bucketHourStr: string = bucketHour.toString().padStart(2, '0');
-            const bucketMinStr: string = (Math.floor(bucketMin / 10) * 10)
-                                              .toString()
-                                              .padStart(2, '0');
-
-            const bucketTimeStr = `${bucketHourStr}:${bucketMinStr}`;
-
-            if (bucketTimeStr in accumulator) {
-              accumulator[bucketTimeStr].push(plotSize);
-            } else {
-              accumulator[bucketTimeStr] = [plotSize];
-            }
-            return accumulator;
-          }, {});
-
-          // 3. Sum up the values for each slot and insert it into the final structure
-          for (const [timeSlot, plotSizeList] of Object.entries(slottedPlotSizeList)) {
-            let estSpace = 0;
-            let estAvgSpace = 0;
-
-            plotSizeList.forEach((plotSize: PlotSize) => {
-              estSpace += plotSize.size;
-              estAvgSpace += plotSize.average;
+            harvester.plot_sizes.forEach((plot: PlotSize) => {
+              spaceData.push({
+                date: plot.date,
+                value: plot.size,
+              });
+              averageData.push({
+                date: plot.date,
+                value: plot.average,
+              });
             });
-            spaceChartData[timeSlot][estSpaceKey] = estSpace;
-            spaceChartData[timeSlot][estAvgSpaceKey] = estAvgSpace;
-          }
-          return spaceChartData;
+          });
+          return Utils.createTimeBuckets(
+            {
+              'estSpace': spaceData,
+              'estAvgSpace': averageData,
+            },
+            'value',
+            true,
+          );
         }),
       );
   }
 
-  getAggregatePointsChart(queryParams): Observable<{
-                                                    [timeSlot: string]: {
-                                                      [isValid: string]: number,
-                                                    },
-                                                  }> {
+  getAggregatePointsChart(queryParams): Observable<
+      {[timeSlot: string]: { [isValid: string]: number } }> {
     return this.getFarmerInfo(queryParams)
       .pipe(
         map((farmerInfo: FarmerInfo) => {
