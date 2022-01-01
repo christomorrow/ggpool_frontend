@@ -79,20 +79,25 @@ export class HarvesterAggregatePointChartComponent extends BaseComponent impleme
     // Now grab the aggregate data of each time in the same order as the reordered time slots.
     const validPoints: number[] = [];
     const invalidPoints: number[] = [];
-
+    const pendingPoints: number[] = [];
     xAxisTimeSlot.forEach((timeSlot: string) => {
       const slotData = aggregatePointsByTimeSlot[timeSlot];
-
       validPoints.push(slotData['validPoints']);
+      pendingPoints.push(slotData['pendingPoints']);
       invalidPoints.push(slotData['invalidPoints']);
     });
 
-    this.option = this.getAggregatePointsChartOptions(eTheme, validPoints, invalidPoints);
+    this.option = this.getAggregatePointsChartOptions(
+        eTheme, validPoints, pendingPoints, invalidPoints);
 
     this.chartLegend = [
       {
         title: 'Valid',
         iconColor: '#3398DB',
+      },
+      {
+        title: 'Pending',
+        iconColor: '#fce181',
       },
       {
         title: 'Invalid',
@@ -103,7 +108,7 @@ export class HarvesterAggregatePointChartComponent extends BaseComponent impleme
     this.option = { ...this.option };
   }
 
-  getAggregatePointsChartOptions(eTheme, validPoints, invalidPoints) {
+  getAggregatePointsChartOptions(eTheme, validPoints, pendingPoints, invalidPoints) {
     return {
       renderer: 'svg',
       grid: {
@@ -190,6 +195,14 @@ export class HarvesterAggregatePointChartComponent extends BaseComponent impleme
           barWidth: '50%',
           color: ['#3398DB'],
           data: validPoints,
+        },
+        {
+          name: 'Pending',
+          stack: 'total',
+          type: 'bar',
+          barWidth: '50%',
+          color: ['#fce181'],
+          data: pendingPoints,
         },
         {
           name: 'Invalid',

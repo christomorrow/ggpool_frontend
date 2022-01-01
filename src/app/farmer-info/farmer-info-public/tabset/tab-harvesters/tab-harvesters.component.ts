@@ -323,11 +323,20 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         filter: false,
         sort: true,
       },
+      plot_size: {
+        title: 'Space',
+        type: 'text',
+        filter: false,
+        sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          return Utils.formatTebibyte(value, 3).join (' ');
+        },
+      },
       last_seen: {
         title: 'Last Seen',
         type: 'text',
         filter: false,
-        sort: true,
+        sort: false,
         valuePrepareFunction: (value, row, cell) => {
           // TODO: We can probably make this more efficient by not creating a new
           // Date object for the current date each time.
@@ -354,15 +363,6 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
           return `1 second ago`;
         },
       },
-      plot_size: {
-        title: 'Space',
-        type: 'text',
-        filter: false,
-        sort: true,
-        valuePrepareFunction: (value, row, cell) => {
-          return Utils.formatTebibyte(value, 3).join (' ');
-        },
-      },
       plot_sizes: {
         title: 'Space Overview (1 day)',
         type: 'custom',
@@ -373,12 +373,6 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
           return JSON.stringify(value);
         },
       },
-      partial_percent: {
-        title: 'Point %',
-        type: 'text',
-        filter: false,
-        sort: false,
-      },
       partials: {
         title: 'Points Overview (1 day)',
         type: 'custom',
@@ -388,6 +382,12 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         valuePrepareFunction: (value, row, cell) => {
           return JSON.stringify(value);
         },
+      },
+      partial_percent: {
+        title: 'Point %',
+        type: 'text',
+        filter: false,
+        sort: false,
       },
     },
   };

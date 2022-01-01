@@ -240,11 +240,14 @@ export class GGPoolApiService implements GGPoolApiFetch {
           });
 
           const validPoints: Partial[] = [];
+          const pendingPoints: Partial[] = [];
           const invalidPoints: Partial[] = [];
           combinedPartialList.forEach((partial: Partial) => {
-            if (partial.valid) {
+            if (partial.valid === 1) {
               validPoints.push(partial);
-            } else {
+            } else if (partial.valid === 0) {
+              pendingPoints.push(partial);
+            } else if (partial.valid === -1) {
               invalidPoints.push(partial);
             }
           });
@@ -252,10 +255,11 @@ export class GGPoolApiService implements GGPoolApiFetch {
           return Utils.createTimeBuckets(
             {
               'validPoints': validPoints,
+              'pendingPoints': pendingPoints,
               'invalidPoints': invalidPoints,
             },
             'point',
-            false,
+            true,
           );
         }),
       );

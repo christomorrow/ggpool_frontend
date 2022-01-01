@@ -135,7 +135,7 @@ export interface FoundBlock {
 export interface Partial {
   date: Date;
   point: number;
-  valid: boolean;
+  valid: number;
 }
 
 export interface Payout {

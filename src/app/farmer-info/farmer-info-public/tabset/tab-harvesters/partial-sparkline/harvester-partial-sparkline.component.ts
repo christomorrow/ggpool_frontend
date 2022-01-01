@@ -43,20 +43,24 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
     const partials: Partial[] = JSON.parse(this.value);
     const validPartials: Partial[] = [];
     const invalidPartials: Partial[] = [];
+    const pendingPartials: Partial[] = [];
     partials.forEach((partial: Partial) => {
-      if (partial.valid) {
+      if (partial.valid === 1) {
         validPartials.push(partial);
-      } else {
+      } else if (partial.valid === 0) {
+        pendingPartials.push(partial);
+      } else if (partial.valid === -1) {
         invalidPartials.push(partial);
       }
     });
     const slottedData = Utils.createTimeBuckets(
       {
         'validPoints': validPartials,
+        'pendingPoints': pendingPartials,
         'invalidPoints': invalidPartials,
       },
       'point',
-      false,
+      true,
     );
 
     this.themeService.getJsTheme()
@@ -93,21 +97,22 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
 
     // Now grab the aggregate data of each time slot in the new order
     const validPoints: number[] = [];
+    const pendingPoints: number[] = [];
     const invalidPoints: number[] = [];
 
     xAxisTimeSlot.forEach((timeSlot: string) => {
       const slotData = slottedPartials[timeSlot];
-
       validPoints.push(slotData['validPoints']);
+      pendingPoints.push(slotData['pendingPoints']);
       invalidPoints.push(slotData['invalidPoints']);
     });
 
-    this.option = this.getChartOptions(eTheme, validPoints, invalidPoints);
+    this.option = this.getChartOptions(eTheme, validPoints, pendingPoints, invalidPoints);
     this.option.xAxis.data = xAxisTimeSlot;
     this.option = { ...this.option };
   }
 
-  getChartOptions(eTheme, validPoints, invalidPoints) {
+  getChartOptions(eTheme, validPoints, pendingPoints, invalidPoints) {
     return {
       renderer: 'svg',
       tooltip: {
@@ -138,6 +143,14 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
           barWidth: '50%',
           color: ['#3398DB'],
           data: validPoints,
+        },
+        {
+          name: 'Pending',
+          stack: 'total',
+          type: 'bar',
+          barWidth: '50%',
+          color: ['#fce181'],
+          data: pendingPoints,
         },
         {
           name: 'Invalid',
