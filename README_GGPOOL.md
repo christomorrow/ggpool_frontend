@@ -64,6 +64,19 @@ ng build --stats-json
 webpack-bundle-analyzer dist/stats.json
 ```
 
+## Serve prod locally
+Note CORS currently does not work in this mode, so there prod JSON data is not available.
+```
+# Install once:
+npm install http-server -g
+
+# On first terminal:
+ng build --prod
+
+# On second terminal:
+http-server dist
+```
+
 # Learnings
 
 For the purposes of extending our UI application, developers should only need to touch files in `<root_repo>/src/app` and beyond.

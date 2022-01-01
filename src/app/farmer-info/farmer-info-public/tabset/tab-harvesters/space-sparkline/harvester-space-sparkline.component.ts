@@ -5,6 +5,7 @@ import { ViewCell } from 'ng2-smart-table';
 
 import { LayoutService } from '../../../../../@core/utils/layout.service';
 
+import { Utils } from '../../../../../@core/utils/utils';
 import { PlotSize } from '../../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../../@core/service/ggpool-api.service';
 
@@ -40,7 +41,7 @@ export class HarvesterSpaceSparklineComponent implements OnInit, OnDestroy, OnCh
 
   ngOnInit(): void {
     const plotSizes: PlotSize[] = JSON.parse(this.value);
-    const chartSeries = this.createTimeBuckets(plotSizes);
+    const chartSeries = Utils.createTimeBuckets({'size': plotSizes}, 'size', false);
 
     this.themeService.getJsTheme()
       .pipe(
@@ -51,59 +52,6 @@ export class HarvesterSpaceSparklineComponent implements OnInit, OnDestroy, OnCh
 
         this.loadSpaceSparklineChart(theme, chartSeries);
       });
-  }
-
-  createTimeBuckets(plotSizes: PlotSize[]) {
-    const spaceKey: string = 'space';
-    const spaceSparklineData = {};
-
-    // 1. Generate 10 minute slots for one day as dictionary keys
-    for (let hour: number = 0; hour < 24; hour++) {
-      for (let min: number = 0; min < 60; min += 10) {
-
-        const hourStr: string = hour.toString().padStart(2, '0');
-        const minStr: string = min.toString().padStart(2, '0');
-        const timeStr: string = `${hourStr}:${minStr}`;
-
-        spaceSparklineData[timeStr] = {};
-        spaceSparklineData[timeStr][spaceKey] = 0;
-      }
-    }
-
-    // 2. Separate out PlotSize into 10 minute time slots
-    const slottedPlotSizeList: { [timeSlot: string]: PlotSize[] } = {};
-
-    for (let i = 0; i < plotSizes.length; i++) {
-      const plotSize = plotSizes[i];
-      const dataDate: Date = new Date(plotSize.date);
-      const bucketHour: number = dataDate.getHours();
-      const bucketMin: number = dataDate.getMinutes();
-      const bucketHourStr: string = bucketHour.toString().padStart(2, '0');
-      const bucketMinStr: string = (Math.floor(bucketMin / 10) * 10)
-                                        .toString()
-                                        .padStart(2, '0');
-
-      const bucketTimeStr = `${bucketHourStr}:${bucketMinStr}`;
-
-      if (bucketTimeStr in slottedPlotSizeList) {
-        slottedPlotSizeList[bucketTimeStr].push(plotSize);
-      } else {
-        slottedPlotSizeList[bucketTimeStr] = [plotSize];
-      }
-    }
-
-     // 3. Sum up the values for each slot and insert it into the final structure
-     for (const [timeSlot, plotSizeList] of Object.entries(slottedPlotSizeList)) {
-       let space = 0;
-
-       plotSizeList.forEach((plotSize: PlotSize) => {
-           space += plotSize.size;
-       });
-
-       spaceSparklineData[timeSlot][spaceKey] = space;
-     }
-
-     return spaceSparklineData;
   }
 
   loadSpaceSparklineChart(eTheme, slottedPlotSizes) {
@@ -132,8 +80,7 @@ export class HarvesterSpaceSparklineComponent implements OnInit, OnDestroy, OnCh
 
     xAxisTimeSlot.forEach((timeSlot: string) => {
       const slotData = slottedPlotSizes[timeSlot];
-
-      space.push(slotData['space']);
+      space.push(slotData['size']);
     });
 
     this.option = this.getChartOptions(eTheme, space);

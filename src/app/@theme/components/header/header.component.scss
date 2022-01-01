@@ -51,9 +51,10 @@
       text-decoration: none;
       max-width: 100%;
     }
-    .mobile {
-      display: 'none';
-    }
+  }
+
+  .mobile {
+    display: none;
   }
 
   nb-select ::ng-deep {
@@ -87,6 +88,9 @@
     .control-item.desktop {
       display: none;
     }
+    .control-item.mobile {
+      display: flex;
+    }
     .user-action {
       border: none;
       padding: 0;
@@ -96,9 +100,6 @@
     }
     .page {
       display: none;
-    }
-    .control-item.mobile {
-      display: 'block';
     }
   }
 }

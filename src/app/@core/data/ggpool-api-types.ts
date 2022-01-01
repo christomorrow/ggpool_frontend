@@ -155,7 +155,6 @@ export interface Harvester {
   valid_partial: number;
   invalid_partial: number;
   last_seen: Date;
-  online: boolean;
   partials: Partial[];
 
   // TODO: Maybe we should have a separate server/client types where the client

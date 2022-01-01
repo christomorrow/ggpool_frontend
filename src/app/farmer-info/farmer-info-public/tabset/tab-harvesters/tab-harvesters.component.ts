@@ -97,7 +97,6 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
 
     xAxisTimeSlot.forEach((timeSlot: string) => {
       const slotData = aggregateSpaceByTimeSlot[timeSlot];
-
       estSpace.push(slotData['estSpace']);
       estAvgSpace.push(slotData['estAvgSpace']);
     });
@@ -375,13 +374,13 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         },
       },
       partial_percent: {
-        title: 'Partial %',
+        title: 'Point %',
         type: 'text',
         filter: false,
         sort: false,
       },
       partials: {
-        title: 'Partial Overview (1 day)',
+        title: 'Points Overview (1 day)',
         type: 'custom',
         filter: false,
         sort: false,

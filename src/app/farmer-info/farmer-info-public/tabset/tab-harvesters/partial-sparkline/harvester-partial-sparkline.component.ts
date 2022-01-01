@@ -5,6 +5,7 @@ import { ViewCell } from 'ng2-smart-table';
 
 import { LayoutService } from '../../../../../@core/utils/layout.service';
 
+import { Utils } from '../../../../../@core/utils/utils';
 import { Partial } from '../../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../../@core/service/ggpool-api.service';
 
@@ -40,7 +41,23 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
 
   ngOnInit(): void {
     const partials: Partial[] = JSON.parse(this.value);
-    const slottedData = this.createTimeBuckets(partials);
+    const validPartials: Partial[] = [];
+    const invalidPartials: Partial[] = [];
+    partials.forEach((partial: Partial) => {
+      if (partial.valid) {
+        validPartials.push(partial);
+      } else {
+        invalidPartials.push(partial);
+      }
+    });
+    const slottedData = Utils.createTimeBuckets(
+      {
+        'validPoints': validPartials,
+        'invalidPoints': invalidPartials,
+      },
+      'point',
+      false,
+    );
 
     this.themeService.getJsTheme()
       .pipe(
@@ -51,86 +68,6 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
 
         this.loadPartialSparklineChart(theme, slottedData);
       });
-  }
-
-  createTimeBuckets(partials: Partial[]) {
-
-    /*
-     * TODO: We should probably make a utility module for performing transofmrations
-     * like this. The data transformation done here is similar to what is being done
-     * in getAggregateSpaceChart().
-     *
-     * Transform data into format:
-     * {
-     *     "21:00": {
-     *         "validPoints": 945,
-     *         "invalidPoints": 3,
-     *     },
-     *     "21:10": {...},
-     *     "21:20": {...},
-     *     ...,
-     *     "20:50": {...},
-     * }
-     */
-
-     const validPointsKey = 'validPoints';
-     const invalidPointsKey = 'invalidPoints';
-     const partialSparklineData = {};
-
-     // 1. Generate 10 minute slots for one day as dictionary keys
-     for (let hour: number = 0; hour < 24; hour++) {
-       for (let min: number = 0; min < 60; min += 10) {
-
-         const hourStr: string = hour.toString().padStart(2, '0');
-         const minStr: string = min.toString().padStart(2, '0');
-         const timeStr: string = `${hourStr}:${minStr}`;
-
-         partialSparklineData[timeStr] = {};
-         partialSparklineData[timeStr][validPointsKey] = 0;
-         partialSparklineData[timeStr][invalidPointsKey] = 0;
-       }
-     }
-
-     // 2. Separate out partials into 10 minute time slots
-     const slottedPartialList: { [timeSlot: string]: Partial[] } = {};
-
-     for (let i = 0; i < partials.length; i++) {
-       const partial = partials[i];
-       const dataDate: Date = new Date(partial.date);
-       const bucketHour: number = dataDate.getHours();
-       const bucketMin: number = dataDate.getMinutes();
-       const bucketHourStr: string = bucketHour.toString().padStart(2, '0');
-       const bucketMinStr: string = (Math.floor(bucketMin / 10) * 10)
-                                         .toString()
-                                         .padStart(2, '0');
-
-       const bucketTimeStr = `${bucketHourStr}:${bucketMinStr}`;
-
-       if (bucketTimeStr in slottedPartialList) {
-         slottedPartialList[bucketTimeStr].push(partial);
-       } else {
-         slottedPartialList[bucketTimeStr] = [partial];
-       }
-     }
-
-     // 3. Sum up the values for each slot and insert it into the final structure
-     for (const [timeSlot, partialList] of Object.entries(slottedPartialList)) {
-       let validPoints = 0;
-       let invalidPoints = 0;
-
-       partialList.forEach((partial: Partial) => {
-         if (partial.valid) {
-           validPoints += partial.point;
-         } else {
-           invalidPoints += partial.point;
-         }
-       });
-
-       partialSparklineData[timeSlot][validPointsKey] = validPoints;
-       partialSparklineData[timeSlot][invalidPointsKey] = invalidPoints;
-     }
-
-     return partialSparklineData;
   }
 
   loadPartialSparklineChart(eTheme, slottedPartials) {
