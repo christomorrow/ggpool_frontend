@@ -1,3 +1,5 @@
+@import '~bootstrap/scss/mixins/breakpoints';
+@import '~@nebular/theme/styles/global/breakpoints';
 @import '../../styles/themes';
 
 @include nb-install-component() {
@@ -17,9 +19,9 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    width: 700px;
     height: 250px;
-    right: -350px;
+    width: 250px;
+    right: 25px;
     top: 100px;
   }
 
@@ -47,7 +49,8 @@
   }
 
   p {
-    margin-top: -5px;
+    margin: -5px 0 0;
+    padding: 0;
     color: darken($dark, 25%);
     letter-spacing: 1px;
   }
@@ -58,9 +61,8 @@
 
   .success-box {
     position: absolute;
-    width: 35%;
+    width: 100%;
     height: 100%;
-    left: 12%;
     background: linear-gradient(to bottom right, $success 40%, $secondary 100%);
     border-radius: 20px;
     perspective: 40px;
@@ -181,6 +183,7 @@
     text-align: center;
     height: 40%;
     top: 37%;
+    padding: 5px;
   }
 
   .button-box {
@@ -238,6 +241,18 @@
     }
     100% {
       left: 25%;
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    .container {
+      height: 205px;
+      width: 200px;
+      right: 1px;
+      top: 79px;
+    }
+    .message {
+      padding: 1px;
     }
   }
 }

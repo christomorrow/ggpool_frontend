@@ -83,7 +83,10 @@ export class HarvesterAggregatePointChartComponent extends BaseComponent impleme
         iconColor: '#C23531',
       },
     ];
-    this.option.xAxis.data = [...aggregatePointsByTimeSlot.keys()];
+    const xAxisSeries = [...aggregatePointsByTimeSlot.keys()].map(function(element) {
+      return element.replace(/^\d+:/g, '');
+    });
+    this.option.xAxis.data = xAxisSeries;
     this.option = { ...this.option };
   }
 
@@ -133,7 +136,7 @@ export class HarvesterAggregatePointChartComponent extends BaseComponent impleme
         axisLabel: {
           color: eTheme.axisTextColor,
           fontSize: eTheme.axisFontSize,
-          interval: 17, // Display x-label once per 3 hours
+          interval: (window.innerWidth > 480) ? 17 : 25, // Display x-label once per 3 hours
         },
         axisLine: {
           lineStyle: {

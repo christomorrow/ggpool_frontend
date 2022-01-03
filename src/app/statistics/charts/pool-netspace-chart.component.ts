@@ -182,7 +182,7 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
         axisLabel: {
           color: eTheme.axisTextColor,
           fontSize: eTheme.axisFontSize,
-          interval: 4, // TODO: Experiment with X-Axis name display interval
+          interval: (window.innerWidth > 480) ? 4 : 20, // TODO: Experiment with X-Axis name display interval
         },
         axisLine: {
           lineStyle: {

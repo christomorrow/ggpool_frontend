@@ -99,7 +99,10 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         iconColor: eTheme.thirdLineGradFrom,
       },
     ];
-    this.option.xAxis.data = [...aggregateSpaceByTimeSlot.keys()];
+    const xAxisSeries = [...aggregateSpaceByTimeSlot.keys()].map(function(element) {
+      return element.replace(/^\d+:/g, '');
+    });
+    this.option.xAxis.data = xAxisSeries;
     this.option.series = [yAxisEstSpace, yAxisEstAvgSpace];
     this.option = { ...this.option };
   }
@@ -158,7 +161,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         axisLabel: {
           color: eTheme.axisTextColor,
           fontSize: eTheme.axisFontSize,
-          interval: 17, // Display x-label once per 3 hours
+          interval: (window.innerWidth > 480) ? 17 : 25, // Display x-label once per 3 hours
         },
         axisLine: {
           lineStyle: {
