@@ -56,36 +56,15 @@ export class HarvesterAggregatePointChartComponent extends BaseComponent impleme
    */
 
   loadAggregatePointsChart(eTheme, aggregatePointsByTimeSlot) {
-    const currentDate: Date = new Date();
-    const currentHour: number = currentDate.getHours();
-    const currentMin: number = currentDate.getMinutes();
-
-    // This will be used to rearrange the x and y data based on the current time.
-    // We want to show a 24-hour window where the start/end times are now.
-    const slicePoint: number = currentHour * 6 + Math.ceil(currentMin / 10);
-
-    // It is important to sort the keys because attributes of an object are not
-    // ordered the same way it is created or inserted. Looping through attributes
-    // of an Object is non-deterministic. Here, we want the timeslots to be sorted.
-    let xAxisTimeSlot: string[] = Object.keys(aggregatePointsByTimeSlot).sort();
-
-    // Now that the time slot keys are sorted, we need to reorder it based on
-    // the current time.
-    const xAxisStartSlice: string[] = xAxisTimeSlot.slice(slicePoint);
-    const xAxisEndSlice: string[] = xAxisTimeSlot.slice(0, slicePoint);
-
-    xAxisTimeSlot = xAxisStartSlice.concat(xAxisEndSlice);
-
     // Now grab the aggregate data of each time in the same order as the reordered time slots.
     const validPoints: number[] = [];
     const invalidPoints: number[] = [];
     const pendingPoints: number[] = [];
-    xAxisTimeSlot.forEach((timeSlot: string) => {
-      const slotData = aggregatePointsByTimeSlot[timeSlot];
-      validPoints.push(slotData['validPoints']);
-      pendingPoints.push(slotData['pendingPoints']);
-      invalidPoints.push(slotData['invalidPoints']);
-    });
+    for (const value of aggregatePointsByTimeSlot.values()) {
+      validPoints.push(value['validPoints']);
+      pendingPoints.push(value['pendingPoints']);
+      invalidPoints.push(value['invalidPoints']);
+    }
 
     this.option = this.getAggregatePointsChartOptions(
         eTheme, validPoints, pendingPoints, invalidPoints);
@@ -104,7 +83,7 @@ export class HarvesterAggregatePointChartComponent extends BaseComponent impleme
         iconColor: '#C23531',
       },
     ];
-    this.option.xAxis.data = xAxisTimeSlot;
+    this.option.xAxis.data = [...aggregatePointsByTimeSlot.keys()];
     this.option = { ...this.option };
   }
 

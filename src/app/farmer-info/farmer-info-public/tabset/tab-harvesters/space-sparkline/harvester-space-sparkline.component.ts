@@ -55,36 +55,14 @@ export class HarvesterSpaceSparklineComponent implements OnInit, OnDestroy, OnCh
   }
 
   loadSpaceSparklineChart(eTheme, slottedPlotSizes) {
-    const currentDate: Date = new Date();
-    const currentHour: number = currentDate.getHours();
-    const currentMin: number = currentDate.getMinutes();
-
-    // This will be used to rearrange the x and y data based on the current time.
-    // We want to show a 24-hour window where the start/end times are now.
-    const slicePoint: number = currentHour * 6 + Math.ceil(currentMin / 10);
-
-    // It is important to sort the keys because attributes of an object are not
-    // ordered the same way it is created or inserted. Looping through attributes
-    // of an Object is non-deterministic. Here, we want the timeslots to be sorted.
-    let xAxisTimeSlot: string[] = Object.keys(slottedPlotSizes).sort();
-
-    // Now that the time slot keys are sorted, we need to reorder it based on
-    // the current time.
-    const xAxisStartSlice: string[] = xAxisTimeSlot.slice(slicePoint);
-    const xAxisEndSlice: string[] = xAxisTimeSlot.slice(0, slicePoint);
-
-    xAxisTimeSlot = xAxisStartSlice.concat(xAxisEndSlice);
-
     // Now grab the aggregate data of each time slot in the new order
     const space: number[] = [];
-
-    xAxisTimeSlot.forEach((timeSlot: string) => {
-      const slotData = slottedPlotSizes[timeSlot];
-      space.push(slotData['size']);
-    });
+    for (const value of slottedPlotSizes.values()) {
+      space.push(value['size']);
+    }
 
     this.option = this.getChartOptions(eTheme, space);
-    this.option.xAxis.data = xAxisTimeSlot;
+    this.option.xAxis.data = [...slottedPlotSizes.keys()];
     this.option = { ...this.option };
   }
 

@@ -30,46 +30,62 @@ export class Utils {
   * @param    {String} dataDict  Dict of objects.  Objects must contain attributes 'date'.
   * @param    {String} valueName  The property name of data (e.g. size, avg).
   * @param    {Boolean} is_sum  Whether data is an aggregate, otherwise we take the last data point.
-  * @return   {Dict} Dicionary of data with 24 hour in 10 minute increment time slot.
+  * @return   {Map} Orderd dict of data with 24 hour in 10 minute increment time slot.
   */
   public static createTimeBuckets(dataDict: {[key: string]: any[]}, valueName, is_sum) {
     const dataKeys = Object.keys(dataDict);
-    const bucketedData = {};
+    const bucketedData = new Map();
+
+    // 1. Generate 144x10 minute slots for one day as dictionary keys starting from a day ago.
     const dateNow = new Date();
-    const aDayAgo = dateNow.getTime() - (24 * 60 * 60 * 1000);
-
-    // 1. Generate 10 minute slots for one day as dictionary keys.
-    for (let hour: number = 0; hour < 24; hour++) {
-      for (let min: number = 0; min < 60; min += 10) {
-        const hourStr: string = hour.toString().padStart(2, '0');
-        const minStr: string = min.toString().padStart(2, '0');
-        const timeSlot: string = `${hourStr}:${minStr}`;
-        bucketedData[timeSlot] = {};
-        dataKeys.forEach((key: string) => {
-          bucketedData[timeSlot][key] = 0;
-        });
-      }
+    const minuteDiff = dateNow.getMinutes() - Math.floor(dateNow.getMinutes() / 10) * 10;
+    const timeADayAgo = dateNow.getTime() - (24 * 60 * 60 * 1000) - (minuteDiff * 60 * 1000);
+    const startDate = new Date(timeADayAgo);
+    for (let i = 0; i < 144; i++) {
+      startDate.setMinutes(startDate.getMinutes() + 10);
+      const dayStr: number = startDate.getDate();
+      const hourStr: string = startDate.getHours().toString().padStart(2, '0');
+      const minStr: string = startDate.getMinutes().toString().padStart(2, '0');
+      const timeSlot: string = `${dayStr}:${hourStr}:${minStr}`;
+      const data = {};
+      dataKeys.forEach((key: string) => {
+        data[key] = 0;
+      });
+      bucketedData.set(timeSlot, data);
     }
+    const lastTimeSlot = Array.from(bucketedData.keys()).pop();
 
+    let hasLastValue = false;
     for (const [key, dataList] of Object.entries(dataDict)) {
+      let timeSlot = '';
       for (let i = 0; i < dataList.length; i++) {
         const data = dataList[i];
         const date = new Date(data.date);
-        if (date.getTime() >= aDayAgo) {
-          const bucketHour: number = date.getHours();
-          const bucketMin: number = date.getMinutes();
-          const bucketHourStr: string = bucketHour.toString().padStart(2, '0');
-          const bucketMinStr: string = (Math.floor(bucketMin / 10) * 10).toString().padStart(2, '0');
-          const timeSlot = `${bucketHourStr}:${bucketMinStr}`;
-          if (key in bucketedData[timeSlot] && is_sum) {
-            bucketedData[timeSlot][key] += data[valueName];
+        const bucketDay: number = date.getDate();
+        const bucketHour: number = date.getHours();
+        const bucketMin: number = date.getMinutes();
+        const bucketHourStr: string = bucketHour.toString().padStart(2, '0');
+        const bucketMinStr: string = (Math.floor(bucketMin / 10) * 10).toString().padStart(2, '0');
+        timeSlot = `${bucketDay}:${bucketHourStr}:${bucketMinStr}`;
+        if (bucketedData.has(timeSlot)) {
+          const bucketItem = bucketedData.get(timeSlot);
+          if (is_sum) {
+            bucketItem[key] += data[valueName];
           } else {
-            bucketedData[timeSlot][key] = data[valueName];
+            bucketItem[key] = data[valueName];
           }
         }
       }
+      if (lastTimeSlot === timeSlot) {
+        hasLastValue = true;
+      }
+    }
+    // Delete last bucket if we don't have any value.  This prevents graph dipping to 0.
+    if (!hasLastValue) {
+      bucketedData.delete(lastTimeSlot);
     }
     return bucketedData;
   }
+
 
 }

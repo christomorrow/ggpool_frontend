@@ -75,40 +75,18 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
   }
 
   loadPartialSparklineChart(eTheme, slottedPartials) {
-    const currentDate: Date = new Date();
-    const currentHour: number = currentDate.getHours();
-    const currentMin: number = currentDate.getMinutes();
-
-    // This will be used to rearrange the x and y data based on the current time.
-    // We want to show a 24-hour window where the start/end times are now.
-    const slicePoint: number = currentHour * 6 + Math.ceil(currentMin / 10);
-
-    // It is important to sort the keys because attributes of an object are not
-    // ordered the same way it is created or inserted. Looping through attributes
-    // of an Object is non-deterministic. Here, we want the timeslots to be sorted.
-    let xAxisTimeSlot: string[] = Object.keys(slottedPartials).sort();
-
-    // Now that the time slot keys are sorted, we need to reorder it based on
-    // the current time.
-    const xAxisStartSlice: string[] = xAxisTimeSlot.slice(slicePoint);
-    const xAxisEndSlice: string[] = xAxisTimeSlot.slice(0, slicePoint);
-
-    xAxisTimeSlot = xAxisStartSlice.concat(xAxisEndSlice);
-
     // Now grab the aggregate data of each time slot in the new order
     const validPoints: number[] = [];
     const pendingPoints: number[] = [];
     const invalidPoints: number[] = [];
-
-    xAxisTimeSlot.forEach((timeSlot: string) => {
-      const slotData = slottedPartials[timeSlot];
-      validPoints.push(slotData['validPoints']);
-      pendingPoints.push(slotData['pendingPoints']);
-      invalidPoints.push(slotData['invalidPoints']);
-    });
+    for (const value of slottedPartials.values()) {
+      validPoints.push(value['validPoints']);
+      pendingPoints.push(value['pendingPoints']);
+      invalidPoints.push(value['invalidPoints']);
+    }
 
     this.option = this.getChartOptions(eTheme, validPoints, pendingPoints, invalidPoints);
-    this.option.xAxis.data = xAxisTimeSlot;
+    this.option.xAxis.data = [...slottedPartials.keys()];
     this.option = { ...this.option };
   }
 

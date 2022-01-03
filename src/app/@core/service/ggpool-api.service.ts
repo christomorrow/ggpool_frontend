@@ -136,8 +136,7 @@ export class GGPoolApiService implements GGPoolApiFetch {
       );
   }
 
-  getAggregateSpaceChart(queryParams): Observable<
-      { [timeSlot: string]: { [spaceType: string]: number } }> {
+  getAggregateSpaceChart(queryParams): Observable<Map<any, any>> {
     return this.getFarmerInfo(queryParams)
       .pipe(
         map((farmerInfo: FarmerInfo) => {
@@ -168,8 +167,7 @@ export class GGPoolApiService implements GGPoolApiFetch {
       );
   }
 
-  getAggregatePointsChart(queryParams): Observable<
-      {[timeSlot: string]: { [isValid: string]: number } }> {
+  getAggregatePointsChart(queryParams): Observable<Map<any, any>> {
     return this.getFarmerInfo(queryParams)
       .pipe(
         map((farmerInfo: FarmerInfo) => {
