@@ -82,10 +82,27 @@ export class Utils {
     }
     // Delete last bucket if we don't have any value.  This prevents graph dipping to 0.
     if (!hasLastValue) {
-      bucketedData.delete(lastTimeSlot);
+      bucketedData.set(lastTimeSlot, {});
     }
     return bucketedData;
   }
 
+  public static roundPrecision(value: number, precision: number) {
+    return Math.round(value * precision) / precision;
+  }
 
+  public static getAverageSeries(series) {
+    // Creates an average line over |series|.
+    // TODO: There's a better implementation called cubic regression (best fit line).
+    const averages: number[] = [];
+    const getAverage = (array) => array.reduce((a, b) => a + b) / array.length;
+    const avgWindow = 4;
+    for (let i = 0; i < series.length; i++) {
+      const startIndex = Math.max(0, i - avgWindow);
+      const endIndex = Math.max(0, i + avgWindow);
+      const avgValue = Utils.roundPrecision(getAverage(series.slice(startIndex, endIndex)), 3);
+      averages.push(avgValue);
+    }
+    return averages;
+  }
 }

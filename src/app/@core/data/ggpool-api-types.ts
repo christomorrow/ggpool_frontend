@@ -110,7 +110,6 @@ export interface Discount {
 export interface PlotSize {
   date: Date;
   size: number;
-  average: number;
 }
 
 export interface Share {

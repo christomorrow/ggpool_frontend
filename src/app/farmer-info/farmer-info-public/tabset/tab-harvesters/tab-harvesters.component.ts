@@ -73,11 +73,13 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
     // Now grab the aggregate space of each time in the same order as the reordered
     // time slots.
     const estSpace: number[] = [];
-    const estAvgSpace: number[] = [];
     for (const value of aggregateSpaceByTimeSlot.values()) {
-      estSpace.push(value['estSpace'].toFixed(3));
-      estAvgSpace.push(value['estAvgSpace'].toFixed(3));
+      if ('estSpace' in value) {
+        estSpace.push(Utils.roundPrecision(value['estSpace'], 3));
+      }
     }
+
+    const estAvgSpace: number[] = Utils.getAverageSeries(estSpace);
 
     const yAxisEstSpace = this.getChartSeriesEstSpace(eTheme, estSpace);
     const yAxisEstAvgSpace = this.getChartSeriesEstAvgSpace(eTheme, estAvgSpace);

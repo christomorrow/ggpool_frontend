@@ -142,25 +142,16 @@ export class GGPoolApiService implements GGPoolApiFetch {
         map((farmerInfo: FarmerInfo) => {
           // Transform data into expected objects for createTimeBuckets().
           const spaceData = [];
-          const averageData = [];
           farmerInfo.harvesters.forEach((harvester: Harvester) => {
             harvester.plot_sizes.forEach((plot: PlotSize) => {
-              spaceData.push({
-                date: plot.date,
-                value: plot.size,
-              });
-              averageData.push({
-                date: plot.date,
-                value: plot.average,
-              });
+              spaceData.push(plot);
             });
           });
           return Utils.createTimeBuckets(
             {
               'estSpace': spaceData,
-              'estAvgSpace': averageData,
             },
-            'value',
+            'size',
             true,
           );
         }),
