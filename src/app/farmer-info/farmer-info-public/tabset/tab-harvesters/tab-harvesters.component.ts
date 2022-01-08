@@ -332,7 +332,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         onComponentInitFunction(instance) {
           instance.dataKey = 'plot_size';
           instance.valuePrepareFunction = (value) => {
-            return Utils.formatTebibyte(value, 3).join (' ');
+            instance.renderValue = Utils.formatTebibyte(value, 3).join (' ');
           };
         },
       },
@@ -354,32 +354,35 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
             const minDiff: number = secDiff / 60;
             const hourDiff: number = minDiff / 60;
             const dayDiff: number = hourDiff / 24;
-
             if (dayDiff >= 1) {
-              return `${Math.floor(dayDiff)} days ago`;
+              instance.renderValue = `${Math.floor(dayDiff)}d`;
+            } else if (hourDiff >= 1) {
+              instance.renderValue = `${Math.floor(hourDiff)}h`;
+            } else if (minDiff >= 1) {
+              instance.renderValue = `${Math.floor(minDiff)}m`;
+            } else if (secDiff >= 1) {
+              instance.renderValue = `${Math.floor(secDiff)}s`;
+            } else {
+              instance.renderValue = `1s`;
             }
-            if (hourDiff >= 1) {
-              return `${Math.floor(hourDiff)} hours ago`;
+            if (hourDiff > 1) {
+              instance.styleClass = 'alert';
+              instance.tooltipContent = 'This harvester has not send in partial recently.';
+            } else {
+              instance.styleClass = '';
             }
-            if (minDiff >= 1) {
-              return `${Math.floor(minDiff)} minutes ago`;
-            }
-            if (secDiff >= 1) {
-              return `${Math.floor(secDiff)} seconds ago`;
-            }
-            return `1 second ago`;
           };
         },
       },
       plot_sizes: {
-        title: 'Space Overview (1 day)',
+        title: 'Space Overview',
         type: 'custom',
         filter: false,
         sort: false,
         renderComponent: HarvesterSpaceSparklineComponent,
       },
       partials: {
-        title: 'Points Overview (1 day)',
+        title: 'Points Overview',
         type: 'custom',
         filter: false,
         sort: false,

@@ -100,7 +100,9 @@ export class HarvesterPartialSparklineComponent
     }
 
     this.option = this.getChartOptions(eTheme, validPoints, pendingPoints, invalidPoints);
-    this.option.xAxis.data = [...slottedPartials.keys()];
+    this.option.xAxis.data = [...slottedPartials.keys()].map(function(element) {
+      return element.replace(/^\d+:/g, '');
+    });
     this.option = { ...this.option };
   }
 

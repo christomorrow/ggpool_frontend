@@ -60,7 +60,9 @@ export class HarvesterSpaceSparklineComponent extends BaseComponent implements O
     }
 
     this.option = this.getChartOptions(space);
-    this.option.xAxis.data = [...slottedPlotSizes.keys()];
+    this.option.xAxis.data = [...slottedPlotSizes.keys()].map(function(element) {
+      return element.replace(/^\d+:/g, '');
+    });
     this.option =  { ...this.option };
   }
 

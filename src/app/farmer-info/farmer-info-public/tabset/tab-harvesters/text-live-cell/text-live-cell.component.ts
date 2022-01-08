@@ -12,12 +12,20 @@ import { BaseComponent } from '../../../../../@core/base/base.component';
   selector: 'ngx-text-live-cell',
   template: `
     <div *ngIf='tooltipContent !== undefined'>
-        <span [nbTooltip]="tooltipContent">{{ renderValue }}</span>
+        <span [nbTooltip]="tooltipContent" class="{{ styleClass }}">{{ renderValue }}</span>
     </div>
     <div *ngIf='tooltipContent === undefined'>
-        {{ renderValue }}
+        <span class="{{ styleClass }}">{{ renderValue }}</span>
     </div>
   `,
+  styles: [
+    `
+    .alert {
+      color: #e34f4b;
+      padding: 0;
+    }
+    `,
+  ],
 })
 export class TextLiveCellComponent extends BaseComponent implements ViewCell, OnInit {
 
@@ -32,6 +40,7 @@ export class TextLiveCellComponent extends BaseComponent implements ViewCell, On
   dataLoaded = false;
   tooltipContent: string;
   showTooltip: boolean = false;
+  styleClass: string;
 
   constructor(private changeDetector: ChangeDetectorRef) {
     super();
@@ -47,7 +56,7 @@ export class TextLiveCellComponent extends BaseComponent implements ViewCell, On
         for (const data of dataList.values()) {
           if (data.harvester_id === this.rowData.harvester_id) {
             if (this.valuePrepareFunction) {
-              this.renderValue = this.valuePrepareFunction(data[this.dataKey]);
+              this.valuePrepareFunction(data[this.dataKey]);
             } else {
               this.renderValue = data[this.dataKey];
             }
