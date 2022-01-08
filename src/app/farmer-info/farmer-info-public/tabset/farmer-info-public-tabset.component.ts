@@ -31,7 +31,7 @@ export class FarmerInfoPublicTabsetComponent extends BaseComponent implements On
     this.themeService.getJsTheme()
       .subscribe(theme => {
         const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
-        const queryParams = { launcher_id: launcherId };
+        const queryParams = { launcher_id: launcherId.replace(/^(0x)/, '') };
 
         this.farmerInfoSub = this.apiService.getFarmerInfo(queryParams)
           .subscribe((info: FarmerInfo) => {

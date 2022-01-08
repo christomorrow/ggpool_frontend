@@ -160,6 +160,9 @@ export interface Harvester {
   // can inherit from the server type and then add additional fields.
   // The following fields are generated for client usage only
   partial_percent: string;
+  tooltip_content: string;
+  // Holds API service observerable used by individual chart to refresh the latest data.
+  api_service_observer: any;
 }
 
 export abstract class GGPoolApiFetch {

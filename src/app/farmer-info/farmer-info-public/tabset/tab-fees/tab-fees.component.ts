@@ -32,7 +32,7 @@ export class TabFeesComponent extends BaseComponent implements OnInit {
     this.themeService.getJsTheme()
       .subscribe(theme => {
         const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
-        const queryParams = { launcher_id: launcherId };
+        const queryParams = { launcher_id: launcherId.replace(/^(0x)/, '') };
         const eTheme: any = theme.variables.poolNetspace;
 
         this.discountInfoSub = this.apiService.getDiscountInfo(queryParams)

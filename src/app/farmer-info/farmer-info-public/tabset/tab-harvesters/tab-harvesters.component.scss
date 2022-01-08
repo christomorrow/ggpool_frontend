@@ -73,8 +73,13 @@
       display: none;
       visibility: hidden;
     }
-    ::ng-deep ng2-smart-table td {
-      padding: 5px;
-    }
+  }
+  ::ng-deep ng2-smart-table tr {
+    // Increase row size, otherwise it will jitter on refresh if we call source.load(...);
+    height: 60px;
+  }
+  ::ng-deep ng2-smart-table td {
+    padding-top: 0;
+    padding-bottom: 0;
   }
 }

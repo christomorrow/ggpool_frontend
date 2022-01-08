@@ -29,6 +29,7 @@ export class LeaderboardComponent extends BaseComponent implements OnInit {
   }
 
   leaderboardTableSettings = {
+    hideSubHeader: true,
     actions: {
       add: false,
       edit: false,

@@ -88,7 +88,8 @@ export class Utils {
   }
 
   public static roundPrecision(value: number, precision: number) {
-    return Math.round(value * precision) / precision;
+    const decimal_place = 10 ** precision;
+    return Math.round(value * decimal_place) / decimal_place;
   }
 
   public static getAverageSeries(series) {

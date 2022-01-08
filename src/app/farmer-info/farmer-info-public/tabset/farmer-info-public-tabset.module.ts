@@ -17,6 +17,7 @@ import { TabFoundBlocksComponent } from './tab-found-blocks/tab-found-blocks.com
 import { TabPayoutsComponent } from './tab-payouts/tab-payouts.component';
 import { TabFeesComponent } from './tab-fees/tab-fees.component';
 import { FeePiChartComponent } from './tab-fees/fee-pi-chart/fee-pi-chart.component';
+import { TextLiveCellComponent } from './tab-harvesters/text-live-cell/text-live-cell.component';
 
 
 @NgModule({
@@ -41,12 +42,14 @@ import { FeePiChartComponent } from './tab-fees/fee-pi-chart/fee-pi-chart.compon
     TabPayoutsComponent,
     TabFeesComponent,
     FeePiChartComponent,
+    TextLiveCellComponent,
   ],
   exports: [
     FarmerInfoPublicTabsetComponent,
     HarvesterAggregatePointChartComponent,
     HarvesterPartialSparklineComponent,
     HarvesterSpaceSparklineComponent,
+    TextLiveCellComponent,
     TabHarvestersComponent,
     TabRewardsComponent,
     TabFoundBlocksComponent,

@@ -24,7 +24,7 @@ export class TabFoundBlocksComponent extends BaseComponent implements OnInit {
 
   ngOnInit() {
     const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
-    const queryParams = { launcher_id: launcherId };
+    const queryParams = { launcher_id: launcherId.replace(/^(0x)/, '') };
     this.foundBlocksTableSub = this.apiService.getFoundBlocksTable(queryParams)
       .subscribe((data: FoundBlock[]) => {
         this.source.load(data);

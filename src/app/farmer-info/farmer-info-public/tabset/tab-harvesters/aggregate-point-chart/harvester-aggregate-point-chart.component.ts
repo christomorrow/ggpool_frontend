@@ -1,7 +1,6 @@
 import { Component, OnInit, OnChanges } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NbThemeService } from '@nebular/theme';
-import { LocalDataSource } from 'ng2-smart-table';
 import { takeWhile } from 'rxjs/operators';
 
 import { BaseComponent } from '../../../../../@core/base/base.component';
@@ -14,7 +13,6 @@ import { GGPoolApiService } from '../../../../../@core/service/ggpool-api.servic
 })
 export class HarvesterAggregatePointChartComponent extends BaseComponent implements OnInit, OnChanges {
 
-  source: LocalDataSource = new LocalDataSource();
   echartsInstance: any;
   option: any;
   chartLegend: { iconColor: string; title: string }[];
@@ -40,7 +38,7 @@ export class HarvesterAggregatePointChartComponent extends BaseComponent impleme
     this.themeService.getJsTheme()
       .subscribe(theme => {
         const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
-        const queryParams = { launcher_id: launcherId };
+        const queryParams = { launcher_id: launcherId.replace(/^(0x)/, '') };
         const eTheme: any = theme.variables.poolNetspace;
 
         this.aggregatePointsChartSub = this.apiService.getAggregatePointsChart(queryParams)
@@ -162,7 +160,6 @@ export class HarvesterAggregatePointChartComponent extends BaseComponent impleme
           show: false,
         },
         splitLine: {
-
           lineStyle: {
             color: eTheme.yAxisSplitLine,
             width: '1',

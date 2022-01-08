@@ -1,3 +1,8 @@
+<nb-card-body>
+  <ng2-smart-table [settings]="tableSettings" [source]="source">
+  </ng2-smart-table>
+</nb-card-body>
+
 <nb-card-header>
   <h3>Estimated Space</h3>
   <div class="chart-header">
@@ -17,8 +22,3 @@
 </nb-card-body>
 
 <ngx-harvester-aggregate-point-chart></ngx-harvester-aggregate-point-chart>
-
-<nb-card-body>
-  <ng2-smart-table [settings]="tableSettings" [source]="source">
-  </ng2-smart-table>
-</nb-card-body>

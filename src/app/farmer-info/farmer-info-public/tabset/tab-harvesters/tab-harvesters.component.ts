@@ -11,6 +11,8 @@ import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 
 import { HarvesterPartialSparklineComponent } from './partial-sparkline/harvester-partial-sparkline.component';
 import { HarvesterSpaceSparklineComponent } from './space-sparkline/harvester-space-sparkline.component';
+import { TextLiveCellComponent } from './text-live-cell/text-live-cell.component';
+
 
 @Component({
   selector: 'ngx-farmer-info-public-harvesters',
@@ -47,7 +49,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
     this.themeService.getJsTheme()
       .subscribe(theme => {
         const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
-        const queryParams = { launcher_id: launcherId };
+        const queryParams = { launcher_id: launcherId.replace(/^(0x)/, '') };
         const eTheme: any = theme.variables.poolNetspace;
 
         this.setOptions(eTheme);
@@ -57,11 +59,29 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
             this.loadEstimatedSpaceChart(eTheme, aggregateSpaceByTimeSlot);
           });
 
+        // Only load table data if harvester row has changed, otherwise indivial cell will refresh
+        // its own data and view.
         this.harvesterChartSub = this.apiService.getHarvesterTable(queryParams)
           .subscribe((harvesters: Harvester[]) => {
-            this.loadHarvesterTable(eTheme, harvesters);
+            if (this.harvesterChanged(harvesters)) {
+              for (const value of harvesters.values()) {
+                // Injects harvester data observer to individual cell can subscribe to.
+                value.api_service_observer = this.apiService.getHarvesterTable(queryParams);
+              }
+              this.source.load(harvesters);
+              this.harvesters = harvesters;
+            }
           });
       });
+  }
+
+  harvesterChanged(harvesters) {
+    if (this.harvesters === undefined) {
+      return true;
+    }
+    const aKeys = this.harvesters.keys();
+    const bKeys = harvesters.keys();
+    return JSON.stringify(aKeys) !== JSON.stringify(bKeys);
   }
 
   /*
@@ -105,10 +125,6 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
     this.option.xAxis.data = xAxisSeries;
     this.option.series = [yAxisEstSpace, yAxisEstAvgSpace];
     this.option = { ...this.option };
-  }
-
-  loadHarvesterTable(eTheme, harvesters: Harvester[]) {
-    this.source.load(harvesters);
   }
 
   setOptions(eTheme) {
@@ -290,6 +306,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
   }
 
   tableSettings = {
+    hideSubHeader: true,
     actions: {
       add: false,
       edit: false,
@@ -304,46 +321,54 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         title: 'Harvester',
         type: 'text',
         filter: false,
-        sort: true,
+        sort: false,
       },
       plot_size: {
         title: 'Space',
-        type: 'text',
+        type: 'custom',
         filter: false,
         sort: false,
-        valuePrepareFunction: (value, row, cell) => {
-          return Utils.formatTebibyte(value, 3).join (' ');
+        renderComponent: TextLiveCellComponent,
+        onComponentInitFunction(instance) {
+          instance.dataKey = 'plot_size';
+          instance.valuePrepareFunction = (value) => {
+            return Utils.formatTebibyte(value, 3).join (' ');
+          };
         },
       },
       last_seen: {
         title: 'Last Seen',
-        type: 'text',
+        type: 'custom',
         filter: false,
         sort: false,
-        valuePrepareFunction: (value, row, cell) => {
-          // TODO: We can probably make this more efficient by not creating a new
-          // Date object for the current date each time.
-          const currentDate: Date = new Date();
-          const lastSeenDate: Date = new Date(value);
-          const msDiff: number = currentDate.getTime() - lastSeenDate.getTime();
-          const secDiff: number = Math.floor(msDiff / 1000);
-          const minDiff: number = secDiff / 60;
-          const hourDiff: number = minDiff / 60;
-          const dayDiff: number = hourDiff / 24;
+        renderComponent: TextLiveCellComponent,
+        onComponentInitFunction(instance) {
+          instance.dataKey = 'last_seen';
+          instance.valuePrepareFunction = (value) => {
+            // TODO: We can probably make this more efficient by not creating a new
+            // Date object for the current date each time.
+            const currentDate: Date = new Date();
+            const lastSeenDate: Date = new Date(value);
+            const msDiff: number = currentDate.getTime() - lastSeenDate.getTime();
+            const secDiff: number = Math.floor(msDiff / 1000);
+            const minDiff: number = secDiff / 60;
+            const hourDiff: number = minDiff / 60;
+            const dayDiff: number = hourDiff / 24;
 
-          if (dayDiff >= 1) {
-            return `${Math.floor(dayDiff)} days ago`;
-          }
-          if (hourDiff >= 1) {
-            return `${Math.floor(hourDiff)} hours ago`;
-          }
-          if (minDiff >= 1) {
-            return `${Math.floor(minDiff)} minutes ago`;
-          }
-          if (secDiff >= 1) {
-            return `${Math.floor(secDiff)} seconds ago`;
-          }
-          return `1 second ago`;
+            if (dayDiff >= 1) {
+              return `${Math.floor(dayDiff)} days ago`;
+            }
+            if (hourDiff >= 1) {
+              return `${Math.floor(hourDiff)} hours ago`;
+            }
+            if (minDiff >= 1) {
+              return `${Math.floor(minDiff)} minutes ago`;
+            }
+            if (secDiff >= 1) {
+              return `${Math.floor(secDiff)} seconds ago`;
+            }
+            return `1 second ago`;
+          };
         },
       },
       plot_sizes: {
@@ -352,9 +377,6 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         filter: false,
         sort: false,
         renderComponent: HarvesterSpaceSparklineComponent,
-        valuePrepareFunction: (value, row, cell) => {
-          return JSON.stringify(value);
-        },
       },
       partials: {
         title: 'Points Overview (1 day)',
@@ -362,15 +384,17 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
         filter: false,
         sort: false,
         renderComponent: HarvesterPartialSparklineComponent,
-        valuePrepareFunction: (value, row, cell) => {
-          return JSON.stringify(value);
-        },
       },
       partial_percent: {
-        title: 'Point %',
-        type: 'text',
+        title: 'Valid',
+        type: 'custom',
         filter: false,
         sort: false,
+        renderComponent: TextLiveCellComponent,
+        onComponentInitFunction(instance) {
+          instance.dataKey = 'partial_percent';
+          instance.showTooltip = true;
+        },
       },
     },
   };

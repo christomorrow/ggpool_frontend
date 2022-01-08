@@ -130,7 +130,7 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
       });
     this.searchService.onSearchSubmit()
       .subscribe((data: any) => {
-        this.router.navigateByUrl('/farmer/' + data.term);
+        this.router.navigateByUrl('/farmer/' + data.term.replace(/^(0x)/, ''));
       });
 
     this.coinPriceSub = globalInfo.subscribe((info: GlobalInfo) => {
@@ -139,8 +139,6 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
         this.coinPrices.xchPrice = info.coin_prices[info.coin_prices.length - 1].price;
       }
     });
-
-
   }
 
   ngOnDestroy() {

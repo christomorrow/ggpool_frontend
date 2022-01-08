@@ -200,19 +200,14 @@ export class GGPoolApiService implements GGPoolApiFetch {
           farmerInfo.harvesters.forEach((harvester: Harvester) => {
             const partialCount = harvester.valid_partial + harvester.invalid_partial;
             const validPartialPercent = harvester.valid_partial / partialCount;
-            const validPartialPercentStr = (validPartialPercent * 100).toFixed(1) + '%';
-
-            harvester.partial_percent = `${harvester.valid_partial}/${partialCount} (${validPartialPercentStr})`;
+            harvester.partial_percent = (validPartialPercent * 100).toFixed(1) + '%';
+            harvester.tooltip_content = `${harvester.valid_partial}/${partialCount}`;
 
             if (harvester.alias === '') {
-              harvester.alias = harvester.harvester_id.substr(0, 10);
+              harvester.alias = harvester.harvester_id.substr(0, 5);
             }
           });
-
-          farmerInfo.harvesters.sort((x, y) => {
-            return new Date(x.last_seen).getTime() - new Date(y.last_seen).getTime();
-          });
-
+          farmerInfo.harvesters.sort((a, b) => a.alias.localeCompare(b.alias));
           return farmerInfo.harvesters;
         }),
       );

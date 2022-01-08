@@ -7,6 +7,7 @@ import { LayoutService } from '../../@core/utils/layout.service';
 import { BaseComponent } from '../../@core/base/base.component';
 import { Netspace } from '../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../@core/service/ggpool-api.service';
+import { Utils } from '../../@core/utils/utils';
 
 @Component({
   selector: 'ngx-pool-netspace-chart',
@@ -73,7 +74,7 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
               let sizeSum: any = 0;
 
               regionKeys.forEach((region: string) => {
-                const regionSize = netspace.size[region];
+                const regionSize = Utils.roundPrecision(netspace.size[region], 3);
 
                 if (region in regionSizes) {
                   regionSizes[region].push(regionSize);
@@ -83,7 +84,7 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
                 sizeSum += netspace.size[region];
               });
 
-              sizeSum = sizeSum.toFixed(3);
+              sizeSum = Utils.roundPrecision(sizeSum, 3);
               if (combinedKey in regionSizes) {
                 regionSizes[combinedKey].push(sizeSum);
               } else {

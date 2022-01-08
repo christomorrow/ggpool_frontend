@@ -66,6 +66,7 @@ export class DashboardComponent extends BaseComponent implements OnInit {
   }
 
   recentlyFarmedTableSettings = {
+    hideSubHeader: true,
     actions: {
       add: false,
       edit: false,

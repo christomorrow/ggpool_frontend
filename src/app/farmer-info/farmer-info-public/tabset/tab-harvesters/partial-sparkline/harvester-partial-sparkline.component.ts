@@ -6,15 +6,16 @@ import { ViewCell } from 'ng2-smart-table';
 import { LayoutService } from '../../../../../@core/utils/layout.service';
 
 import { Utils } from '../../../../../@core/utils/utils';
-import { Partial } from '../../../../../@core/data/ggpool-api-types';
-import { GGPoolApiService } from '../../../../../@core/service/ggpool-api.service';
+import { Partial, Harvester } from '../../../../../@core/data/ggpool-api-types';
+import { BaseComponent } from '../../../../../@core/base/base.component';
 
 @Component({
   selector: 'ngx-harvester-partial-sparkline',
   styleUrls: ['./harvester-partial-sparkline.component.scss'],
   templateUrl: './harvester-partial-sparkline.component.html',
 })
-export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, OnChanges, ViewCell {
+export class HarvesterPartialSparklineComponent
+  extends BaseComponent implements OnInit, OnDestroy, OnChanges, ViewCell {
   private alive = true;
 
   @Input() value: string;
@@ -22,10 +23,12 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
 
   echartsInstance: any;
   option: any;
+  harvesterChartSub;
+  dataLoaded = false;
 
   constructor(private themeService: NbThemeService,
               private layoutService: LayoutService) {
-
+    super();
     this.layoutService.onSafeChangeLayoutSize()
       .pipe(
         takeWhile(() => this.alive),
@@ -40,7 +43,30 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
   }
 
   ngOnInit(): void {
-    const partials: Partial[] = JSON.parse(this.value);
+    this.themeService.getJsTheme()
+      .pipe(
+        takeWhile(() => this.alive),
+      )
+      .subscribe(theme => {
+        const eTheme: any = theme.variables.poolNetspace;
+
+        this.harvesterChartSub = this.rowData.api_service_observer
+          .subscribe((harvesters: Harvester[]) => {
+            // Selects the correct harvester row data for this chart.
+            for (const harvester of harvesters.values()) {
+              if (harvester.harvester_id === this.rowData.harvester_id) {
+                this.loadPartialSparklineChart(theme, harvester.partials);
+                if (this.dataLoaded) {
+                  this.echartsInstance.setOption(this.option);
+                }
+                this.dataLoaded = true;
+              }
+            }
+          });
+      });
+  }
+
+  loadPartialSparklineChart(eTheme, partials) {
     const validPartials: Partial[] = [];
     const invalidPartials: Partial[] = [];
     const pendingPartials: Partial[] = [];
@@ -53,7 +79,7 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
         invalidPartials.push(partial);
       }
     });
-    const slottedData = Utils.createTimeBuckets(
+    const slottedPartials = Utils.createTimeBuckets(
       {
         'validPoints': validPartials,
         'pendingPoints': pendingPartials,
@@ -63,18 +89,6 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
       true,
     );
 
-    this.themeService.getJsTheme()
-      .pipe(
-        takeWhile(() => this.alive),
-      )
-      .subscribe(theme => {
-        const eTheme: any = theme.variables.poolNetspace;
-
-        this.loadPartialSparklineChart(theme, slottedData);
-      });
-  }
-
-  loadPartialSparklineChart(eTheme, slottedPartials) {
     // Now grab the aggregate data of each time slot in the new order
     const validPoints: number[] = [];
     const pendingPoints: number[] = [];
@@ -156,6 +170,7 @@ export class HarvesterPartialSparklineComponent implements OnInit, OnDestroy, On
   }
 
   ngOnDestroy() {
+    super.ngOnDestroy();
     this.alive = false;
   }
 }
