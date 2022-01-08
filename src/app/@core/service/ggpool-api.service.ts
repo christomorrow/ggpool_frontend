@@ -204,7 +204,7 @@ export class GGPoolApiService implements GGPoolApiFetch {
             harvester.tooltip_content = `${harvester.valid_partial}/${partialCount}`;
 
             if (harvester.alias === '') {
-              harvester.alias = harvester.harvester_id.substr(0, 5);
+              harvester.alias = harvester.harvester_id.substr(0, 8);
             }
           });
           farmerInfo.harvesters.sort((a, b) => a.alias.localeCompare(b.alias));

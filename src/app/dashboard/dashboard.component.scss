@@ -58,12 +58,16 @@
     width: 60%;
   }
 
+  nb-card-header h3 {
+    font-size: 1.5em;
+  }
+
   @include media-breakpoint-down(sm) {
     .card-row nb-card {
       margin: 3px 0;
     }
     nb-card-header h3 {
-      font-size: 1.5em;
+      font-size: 1.25em;
     }
     ::ng-deep ng2-smart-table table th:nth-child(2),
     ::ng-deep ng2-smart-table td:nth-child(2),
