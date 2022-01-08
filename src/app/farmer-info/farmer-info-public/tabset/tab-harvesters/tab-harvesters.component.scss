@@ -78,8 +78,28 @@
     // Increase row size, otherwise it will jitter on refresh if we call source.load(...);
     height: 60px;
   }
+  ::ng-deep ng2-smart-table {
+    table thead {
+      tr {
+        height: 40px;
+      }
+    }
+  }
+
   ::ng-deep ng2-smart-table td {
-    padding-top: 0;
-    padding-bottom: 0;
+    padding: 0 10px;
+  }
+
+  ::ng-deep ng2-smart-table {
+    table {
+      tbody,
+        thead {
+          tr {
+            th {
+              padding: 0 0 0 10px;
+            }
+          }
+      }
+    }
   }
 }
