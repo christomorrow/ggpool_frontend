@@ -5,7 +5,7 @@ import { LocalDataSource } from 'ng2-smart-table';
 import { BaseComponent } from '../../../../@core/base/base.component';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 import { FoundBlock } from '../../../../@core/data/ggpool-api-types';
-import { BlockTableCellComponent } from '../../../../common/table/block-table-cell.component';
+import { LinkedTableCellComponent } from '../../../../common/table/linked-table-cell.component';
 
 @Component({
   selector: 'ngx-farmer-info-public-found-blocks',
@@ -47,19 +47,29 @@ export class TabFoundBlocksComponent extends BaseComponent implements OnInit {
         type: 'text',
         filter: false,
         sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          return new Date(value).toLocaleString();
+        },
       },
       block: {
-        title: 'Block #',
+        title: 'Block',
         type: 'custom',
         filter: false,
         sort: false,
-        renderComponent: BlockTableCellComponent,
+        renderComponent: LinkedTableCellComponent,
+        onComponentInitFunction(instance) {
+          instance.link = 'https://www.chiaexplorer.com/blockchain/block/height/';
+        },
       },
       hash: {
         title: 'Hash',
-        type: 'text',
+        type: 'custom',
         filter: false,
         sort: false,
+        renderComponent: LinkedTableCellComponent,
+        onComponentInitFunction(instance) {
+          instance.link = 'https://www.chiaexplorer.com/blockchain/address/';
+        },
       },
     },
   };

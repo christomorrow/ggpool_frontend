@@ -7,7 +7,7 @@ import { takeWhile } from 'rxjs/operators';
 import { BaseComponent } from '../../../../@core/base/base.component';
 import { Netspace, BlockReward, FarmerInfo } from '../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
-import { BlockTableCellComponent } from '../../../../common/table/block-table-cell.component';
+import { LinkedTableCellComponent } from '../../../../common/table/linked-table-cell.component';
 
 @Component({
   selector: 'ngx-farmer-info-public-rewards',
@@ -239,17 +239,23 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
     // 'filter' and 'sort' are column attributes defined in `ng2-smart-table`.
     columns: {
       block: {
-        title: 'Block #',
+        title: 'Block',
         type: 'custom',
         filter: false,
         sort: false,
-        renderComponent: BlockTableCellComponent,
+        renderComponent: LinkedTableCellComponent,
+        onComponentInitFunction(instance) {
+          instance.link = 'https://www.chiaexplorer.com/blockchain/block/height/';
+        },
       },
       date: {
         title: 'Date',
         type: 'text',
         filter: false,
         sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          return new Date(value).toLocaleString();
+        },
       },
       reward: {
         title: 'Reward (XCH)',
@@ -262,6 +268,9 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
         type: 'text',
         filter: false,
         sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          return (value > 0 ? value.toFixed(4) : 0) + '%';
+        },
       },
       fee: {
         title: 'Fees (XCH)',
@@ -269,7 +278,7 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
         filter: false,
         sort: false,
         valuePrepareFunction: (value, row, cell) => {
-          return value.toFixed(12);
+          return value > 0 ? value.toFixed(4) : 0;
         },
       },
       fee_percent: {
@@ -278,7 +287,7 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
         filter: false,
         sort: false,
         valuePrepareFunction: (value, row, cell) => {
-          return value.toFixed(4) + '%';
+          return (value > 0 ? value.toFixed(4) : 0) + '%';
         },
       },
     },
