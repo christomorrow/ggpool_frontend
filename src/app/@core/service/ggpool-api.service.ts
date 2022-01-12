@@ -1,8 +1,8 @@
 import { Injectable, isDevMode } from '@angular/core';
 import { Params } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, combineLatest, interval } from 'rxjs';
-import { shareReplay, switchMap, startWith, map } from 'rxjs/operators';
+import { Observable, BehaviorSubject, combineLatest, interval, EMPTY} from 'rxjs';
+import { shareReplay, switchMap, startWith, map, catchError } from 'rxjs/operators';
 import { HeaderComponent } from '../../@theme/components/header/header.component';
 
 import {
@@ -52,7 +52,8 @@ export class GGPoolApiService implements GGPoolApiFetch {
    getGlobalInfo(): Observable<GlobalInfo> {
      if (!this.globalInfo) {
        this.globalInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
-         switchMap(() => this.http.get<GlobalInfo>(this.apiServerAddress + GGPoolApiEndpoint.globalInfo)),
+         switchMap(() => this.http.get<GlobalInfo>(this.apiServerAddress + GGPoolApiEndpoint.globalInfo)
+          .pipe(catchError(err => EMPTY ))),
          shareReplay(1),
        );
      }
@@ -62,7 +63,8 @@ export class GGPoolApiService implements GGPoolApiFetch {
    getPoolInfo(): Observable<PoolInfo> {
      if (!this.poolInfo) {
        this.poolInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
-         switchMap(() => this.http.get<PoolInfo>(this.apiServerAddress + GGPoolApiEndpoint.poolInfo)),
+         switchMap(() => this.http.get<PoolInfo>(this.apiServerAddress + GGPoolApiEndpoint.poolInfo)
+          .pipe(catchError(err => EMPTY ))),
          shareReplay(1),
        );
      }
@@ -75,7 +77,8 @@ export class GGPoolApiService implements GGPoolApiFetch {
        this.farmerInfo[launcherId] = combineLatest(this.autoRefresh, this.refreshToken).pipe(
          switchMap(() => this.http.get<FarmerInfo>(
              this.apiServerAddress + GGPoolApiEndpoint.farmerInfo,
-             { params: { launcher_id: queryParams['launcher_id'] } })),
+             { params: { launcher_id: queryParams['launcher_id'] } })
+          .pipe(catchError(err => EMPTY ))),
          shareReplay(1),
        );
      }
@@ -85,7 +88,8 @@ export class GGPoolApiService implements GGPoolApiFetch {
    getLeaderboard(): Observable<Leaderboard> {
      if (!this.leaderboard) {
        this.leaderboard = combineLatest(this.autoRefresh, this.refreshToken).pipe(
-         switchMap(() => this.http.get<Leaderboard>(this.apiServerAddress + GGPoolApiEndpoint.leaderboard)),
+         switchMap(() => this.http.get<Leaderboard>(this.apiServerAddress + GGPoolApiEndpoint.leaderboard)
+          .pipe(catchError(err => EMPTY ))),
          shareReplay(1),
        );
      }
