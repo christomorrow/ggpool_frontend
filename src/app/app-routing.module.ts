@@ -9,7 +9,7 @@ import {
   NbResetPasswordComponent,
 } from '@nebular/auth';
 
-import { DashboardComponent } from './dashboard/dashboard.component';
+import { HomeComponent } from './home/home.component';
 import { LeaderboardComponent } from './leaderboard/leaderboard.component';
 import { StatisticsComponent } from './statistics/statistics.component';
 import { TermsComponent } from './statements/terms/terms.component';
@@ -22,7 +22,7 @@ import { FarmerInfoPublicComponent } from './farmer-info/farmer-info-public/farm
 export const routes: Routes = [
   {
     path: '',
-    component: DashboardComponent,
+    component: HomeComponent,
   },
   {
     path: 'leaderboard',

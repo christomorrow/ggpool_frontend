@@ -8,11 +8,11 @@ import { FarmedBlock, GlobalInfo, PoolInfo, Notice } from '../@core/data/ggpool-
 import { LinkedTableCellComponent } from '../common/table/linked-table-cell.component';
 
 @Component({
-  selector: 'ngx-dashboard', // This can be anything or removed
-  styleUrls: ['./dashboard.component.scss'],
-  templateUrl: './dashboard.component.html',
+  selector: 'ngx-home', // This can be anything or removed
+  styleUrls: ['./home.component.scss'],
+  templateUrl: './home.component.html',
 })
-export class DashboardComponent extends BaseComponent implements OnInit {
+export class HomeComponent extends BaseComponent implements OnInit {
 
   cardSummary: any = {
     estTimeToWin: {},
