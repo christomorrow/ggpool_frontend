@@ -51,11 +51,24 @@ export class TabPayoutsComponent extends BaseComponent implements OnInit {
           return new Date(value).toLocaleString();
         },
       },
-      status: {
-        title: 'Status',
+      block: {
+        title: 'Block',
+        type: 'custom',
+        filter: false,
+        sort: false,
+        renderComponent: LinkedTableCellComponent,
+        onComponentInitFunction(instance) {
+          instance.link = 'https://www.chiaexplorer.com/blockchain/block/height/';
+        },
+      },
+      amount: {
+        title: 'Amount',
         type: 'text',
         filter: false,
         sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          return value.toFixed(6);
+        },
       },
       coin_id: {
         title: 'Coin ID',
@@ -67,27 +80,17 @@ export class TabPayoutsComponent extends BaseComponent implements OnInit {
           instance.link = 'https://www.chiaexplorer.com/blockchain/address/';
         },
       },
-      block: {
-        title: 'Block',
-        type: 'custom',
+      status: {
+        title: 'Status',
+        type: 'text',
         filter: false,
         sort: false,
-        renderComponent: LinkedTableCellComponent,
-        onComponentInitFunction(instance) {
-          instance.link = 'https://www.chiaexplorer.com/blockchain/block/height/';
-        },
       },
       // TODO: We need to preprocess this duration field. There might be other tables
       // and other columns that we need to do this before. Refer to other tables that
       // are defining valuePrepareFunctio() for examples.
       duration: {
         title: 'Duration',
-        type: 'text',
-        filter: false,
-        sort: false,
-      },
-      amount: {
-        title: 'Amount',
         type: 'text',
         filter: false,
         sort: false,

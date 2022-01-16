@@ -10,14 +10,39 @@
     font-size: 1.5em;
   }
 
-  ::ng-deep ng2-smart-table table td {
+  ::ng-deep ng2-smart-table table td:nth-child(4) {
     max-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  ::ng-deep ng2-smart-table table td:nth-child(3) {
-    width: 30%;
+  ::ng-deep ng2-smart-table table td:nth-child(5) {
+    width: 15%;
+  }
+
+  ::ng-deep ng2-smart-table td {
+    padding-left: 10px;
+  }
+
+  ::ng-deep ng2-smart-table {
+    table {
+      tbody,
+        thead {
+          tr {
+            th {
+              padding-left: 10px;
+            }
+          }
+      }
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    ::ng-deep ng2-smart-table table th:nth-child(n+4),
+    ::ng-deep ng2-smart-table td:nth-child(n+4) {
+      display: none;
+      visibility: hidden;
+    }
   }
 }

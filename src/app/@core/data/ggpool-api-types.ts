@@ -32,8 +32,6 @@ export interface PoolInfo {
   pool_point: number;
   farmer_online: number;
   estimate_win_time: string;
-  block_farmed_day: number;
-  block_farmed_month: number;
   coin_per_tib: number;
   pool_netspace: number;
   total_farmed_blocks: TotalFarmedBlock[];

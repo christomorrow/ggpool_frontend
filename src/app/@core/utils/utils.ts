@@ -106,4 +106,9 @@ export class Utils {
     }
     return averages;
   }
+
+  public static numDaysBetween(d1, d2) {
+    const diff = Math.abs(d1.getTime() - d2.getTime());
+    return diff / (1000 * 60 * 60 * 24);
+  }
 }

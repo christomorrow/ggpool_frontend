@@ -9,13 +9,13 @@ cd %PROJECT_PATH%
 
 call npm run build -- --prod
 
-ssh -i %RSA_PATH% ubuntu@%SERVER_IP% "sudo systemctl stop nginx"
-
-ssh -i %RSA_PATH% ubuntu@%SERVER_IP% "rm -R /var/www/ggpool.org/dist"
-
 tar -czvf dist.gz dist
 
 scp -r -i %RSA_PATH% %PROJECT_PATH%\dist.gz ubuntu@%SERVER_IP%:/home/ubuntu
+
+ssh -i %RSA_PATH% ubuntu@%SERVER_IP% "sudo systemctl stop nginx"
+
+ssh -i %RSA_PATH% ubuntu@%SERVER_IP% "rm -R /var/www/ggpool.org/dist"
 
 ssh -i %RSA_PATH% ubuntu@%SERVER_IP% "tar -xzvf ~/dist.gz -C /var/www/ggpool.org/"
 

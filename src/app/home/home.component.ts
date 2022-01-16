@@ -59,8 +59,10 @@ export class HomeComponent extends BaseComponent implements OnInit {
         this.cardSummary.estTimeToWin.value = timeToWins[0];
         this.cardSummary.estTimeToWin.unit = timeToWins[1];
 
-        this.cardSummary.blocksFarmed = info.block_farmed_day;
-        this.cardSummary.xchFarmed = info.block_farmed_day * 2;  // Each block = 2 coins.
+        const dateNow = new Date();
+        this.cardSummary.blocksFarmed = info.farmed_blocks.filter(
+            (block) => Utils.numDaysBetween(dateNow, new Date(block.date)) <= 7).length;
+        this.cardSummary.xchFarmed = this.cardSummary.blocksFarmed * 2;  // Each block = 2 coins.
       });
   }
 
