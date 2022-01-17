@@ -11,7 +11,6 @@ import {
 } from '@nebular/theme';
 import { ChartModule } from 'angular2-chartjs';
 import { NgxEchartsModule } from 'ngx-echarts';
-import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 
 import { ThemeModule } from '../@theme/theme.module';
@@ -34,8 +33,9 @@ import { BlocksFoundChartComponent } from './charts/blocks-found-chart.component
     NbListModule,
     ChartModule,
     NbProgressBarModule,
-    NgxEchartsModule,
-    NgxChartsModule,
+    NgxEchartsModule.forRoot({
+      echarts: () => import('echarts'),
+    }),
     LeafletModule,
   ],
   declarations: [

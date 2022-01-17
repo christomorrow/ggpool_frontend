@@ -1,6 +1,6 @@
 import { Component, OnInit, OnChanges, OnDestroy } from '@angular/core';
 import { NbThemeService } from '@nebular/theme';
-import { delay, takeWhile } from 'rxjs/operators';
+import { delay } from 'rxjs/operators';
 
 import { LayoutService } from '../../@core/utils/layout.service';
 
@@ -14,9 +14,7 @@ import { Utils } from '../../@core/utils/utils';
   styleUrls: ['./charts-common.component.scss'],
   templateUrl: './pool-netspace-chart.component.html',
 })
-export class PoolNetspaceChartComponent extends BaseComponent implements OnInit, OnDestroy, OnChanges {
-
-  private alive = true;
+export class PoolNetspaceChartComponent extends BaseComponent implements OnInit, OnChanges {
 
   echartsInstance: any;
   option: any;
@@ -27,27 +25,17 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
               private layoutService: LayoutService,
               private apiService: GGPoolApiService) {
     super();
-    this.layoutService.onSafeChangeLayoutSize()
-      .pipe(
-        takeWhile(() => this.alive),
-      )
-      .subscribe(() => this.resizeChart());
-  }
-
-  ngOnChanges(): void {
-    if (this.option) {
-      this.option = { ...this.option };
-    }
   }
 
   ngOnInit(): void {
     this.themeService.getJsTheme()
+      // Add tiny delay to fix chart loading flakiness.
+      // TODO: Investigate a proper fix.
       .pipe(
-        takeWhile(() => this.alive),
+        delay(100),
       )
       .subscribe(theme => {
         const eTheme: any = theme.variables.poolNetspace;
-
         this.setOptions(eTheme);
 
         this.poolNetspaceChartSub = this.apiService.getPoolNetspaceChart()
@@ -92,10 +80,9 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
               }
             });
 
-            /*
-	     * TODO: There is a lot of repeated code here. Think of a way to clean this up.
-	     */
-
+           /*
+    	     * TODO: There is a lot of repeated code here. Think of a way to clean this up.
+    	     */
             const firstLine = this.getFirstLine(eTheme);
             const secondLine = this.getSecondLine(eTheme);
             const thirdLine = this.getThirdLine(eTheme);
@@ -116,6 +103,12 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
             this.option = { ...this.option };
           });
       });
+  }
+
+  ngOnChanges(): void {
+    if (this.option) {
+      this.option = { ...this.option };
+    }
   }
 
   setLegend(theme, regions: string[]) {
@@ -404,10 +397,5 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
         this.echartsInstance.resize();
       }, 0);
     }
-  }
-
-  ngOnDestroy() {
-    this.alive = false;
-    super.ngOnDestroy();
   }
 }
