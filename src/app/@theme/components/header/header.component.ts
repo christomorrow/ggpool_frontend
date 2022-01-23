@@ -11,8 +11,9 @@ import { Subject, combineLatest, BehaviorSubject } from 'rxjs';
 import { Router, NavigationEnd } from '@angular/router';
 
 import { NoticeBoxComponent } from '../notice-box/notice-box.component';
+import { GGPoolAccountService } from '../../../@core/service/ggpool-account.service';
 import { GGPoolApiService } from '../../../@core/service/ggpool-api.service';
-import { GlobalInfo, Notice } from '../../../@core/data/ggpool-api-types';
+import { GlobalInfo, AccountInfo, Notice } from '../../../@core/data/ggpool-api-types';
 import { BaseComponent } from '../../../@core/base/base.component';
 
 @Component({
@@ -23,8 +24,7 @@ import { BaseComponent } from '../../../@core/base/base.component';
 export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy {
 
   private destroy$: Subject<void> = new Subject<void>();
-  userPictureOnly: boolean = false;
-  user: any;
+  userPictureOnly: boolean = true;
 
   themes = [
     {
@@ -65,22 +65,24 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
 
   currentTheme = 'default';
 
-  userMenu = [ { title: 'Profile' }, { title: 'Log out' } ];
+  registeredUserMenu = [ { title: 'Log out' } ];
+  unregisteredUserMenu = [ { title: 'Register' }, { title: 'Log out' } ];
 
   static refreshInterval = new BehaviorSubject(60 * 1000);
+  accountMenuClickSub;
   globalInfoSub;
   coinPriceSub;
   private lastRouteUrl: string = '';
   coinPrices: any = {};
+  accountInfo: AccountInfo;
 
   @ViewChild(NoticeBoxComponent) noticeBox: NoticeBoxComponent;
 
   constructor(private sidebarService: NbSidebarService,
               private menuService: NbMenuService,
               private themeService: NbThemeService,
-              private userService: UserData,
-              private layoutService: LayoutService,
               private breakpointService: NbMediaBreakpointsService,
+              private accountService: GGPoolAccountService,
               private apiService: GGPoolApiService,
               private router: Router,
               private searchService: NbSearchService) {
@@ -90,9 +92,10 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
   ngOnInit() {
     this.currentTheme = this.themeService.currentTheme;
 
-    this.userService.getUsers()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((users: any) => this.user = users.nick);
+    /* TODO: Maybe use this in the future. If not, delete it.
+     * Comment this out for now since we want to show a logged in icon at the
+     * top right. This is left here for reference in case we need to use these
+     * media breakpoints.
 
     const { xl } = this.breakpointService.getBreakpointsMap();
     this.themeService.onMediaQueryChange()
@@ -102,6 +105,8 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
       )
       .subscribe((isLessThanXl: boolean) => this.userPictureOnly = isLessThanXl);
 
+    */
+
     this.themeService.onThemeChange()
       .pipe(
         map(({ name }) => name),
@@ -109,9 +114,17 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
       )
       .subscribe(themeName => this.currentTheme = themeName);
 
+    this.accountMenuClickSub = this.menuService.onItemClick().subscribe((event) => {
+      if (event.item.title === 'Log out') {
+        this.accountService.logout();
+        this.router.navigateByUrl('/');
+      }
+    });
+
     // Load notices if any for current route URL.
     const globalInfo = this.apiService.getGlobalInfo();
     const routerNav = this.router.events.pipe(filter(event => event instanceof NavigationEnd));
+
     this.globalInfoSub = combineLatest([globalInfo, routerNav]).subscribe(([info, nav]) => {
         if (this.router.url === this.lastRouteUrl || !info.notices) {
           return;
@@ -128,6 +141,7 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
           this.noticeBox.hide();
         }
       });
+
     this.searchService.onSearchSubmit()
       .subscribe((data: any) => {
         this.router.navigateByUrl('/farmer/' + data.term.replace(/^(0x)/, ''));
@@ -149,18 +163,6 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
 
   changeTheme(themeName: string) {
     this.themeService.changeTheme(themeName);
-  }
-
-  toggleSidebar(): boolean {
-    this.sidebarService.toggle(true, 'menu-sidebar');
-    this.layoutService.changeLayoutSize();
-
-    return false;
-  }
-
-  navigateHome() {
-    this.menuService.navigateHome();
-    return false;
   }
 
   refreshIntervalChange(value) {

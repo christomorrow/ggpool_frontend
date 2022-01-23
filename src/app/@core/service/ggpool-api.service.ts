@@ -6,12 +6,16 @@ import { shareReplay, switchMap, startWith, map } from 'rxjs/operators';
 import { HeaderComponent } from '../../@theme/components/header/header.component';
 
 import {
-  GGPoolApiFetch, GlobalInfo, PoolInfo, FarmerInfo, FarmedBlock, Leaderboard, Leader, Netspace,
+  GGPoolApi, GlobalInfo, PoolInfo, FarmerInfo, AccountInfo, FarmedBlock, Leaderboard, Leader, Netspace,
   TotalFarmedBlock, BlockReward, Harvester, PlotSize, Partial, FoundBlock, Payout, Discount,
 } from '../data/ggpool-api-types';
 import { Utils } from '../utils/utils';
 
 export class GGPoolApiEndpoint {
+  static readonly register: string = 'api/register';
+  static readonly login: string = 'api/login';
+  static readonly logout: string = 'api/logout';
+  static readonly accountInfo: string = 'api/account_info';
   static readonly globalInfo: string = 'api/global_info';
   static readonly poolInfo: string = 'api/pool_info';
   static readonly farmerInfo: string = 'api/farmer_info';
@@ -19,8 +23,9 @@ export class GGPoolApiEndpoint {
 }
 
 @Injectable()
-export class GGPoolApiService implements GGPoolApiFetch {
+export class GGPoolApiService implements GGPoolApi {
 
+  accountInfo: Observable<AccountInfo>;
   globalInfo: Observable<GlobalInfo>;
   poolInfo: Observable<PoolInfo>;
   farmerInfo: { [key: string]: Observable<FarmerInfo> } = {};
@@ -28,72 +33,98 @@ export class GGPoolApiService implements GGPoolApiFetch {
   apiServerAddress: string = '';
 
   /*
-  * This meets our following requirements:
-  * 1. Http request is made once for multiple subscribers.
-  * 2. Observable only emits when Http request succeeds.
-  * 3. Request is made periodically based on timer and once initially.
-  * 4. Interval can be dynamically changed.
-  */
+   * This meets our following requirements:
+   * 1. Http request is made once for multiple subscribers.
+   * 2. Observable only emits when Http request succeeds.
+   * 3. Request is made periodically based on timer and once initially.
+   * 4. Interval can be dynamically changed.
+   */
   private readonly autoRefresh = HeaderComponent.getRefreshInterval().pipe(
     switchMap(val => interval(val).pipe(startWith(0))));
   private readonly refreshToken = new BehaviorSubject(undefined);
 
   constructor(private http: HttpClient) {
     if (isDevMode()) {
-        this.apiServerAddress = 'https://ggpool.org/';
-        // this.apiServerAddress = 'http://127.0.0.1:8080/';
+        // this.apiServerAddress = 'https://ggpool.org/';
+        this.apiServerAddress = 'http://127.0.0.1:8080/';
     }
   }
 
   /*
-   * Primary endpoints
+   * Primary authentication endpoints
    */
 
-   getGlobalInfo(): Observable<GlobalInfo> {
-     if (!this.globalInfo) {
-       this.globalInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
-         switchMap(() => this.http.get<GlobalInfo>(this.apiServerAddress + GGPoolApiEndpoint.globalInfo)),
-         shareReplay(1),
-       );
-     }
-     return this.globalInfo;
-   }
+  register(): Observable<Object> {
+    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.logout, null);
+  }
 
-   getPoolInfo(): Observable<PoolInfo> {
-     if (!this.poolInfo) {
-       this.poolInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
-         switchMap(() => this.http.get<PoolInfo>(this.apiServerAddress + GGPoolApiEndpoint.poolInfo)),
-         shareReplay(1),
-       );
-     }
-     return this.poolInfo;
-   }
+  login(): Observable<Object> {
+    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.logout, null);
+  }
 
-   getFarmerInfo(queryParams): Observable<FarmerInfo> {
-     const launcherId = queryParams['launcher_id'];
-     if (!(launcherId in this.farmerInfo)) {
-       this.farmerInfo[launcherId] = combineLatest(this.autoRefresh, this.refreshToken).pipe(
-         switchMap(() => this.http.get<FarmerInfo>(
-             this.apiServerAddress + GGPoolApiEndpoint.farmerInfo,
-             { params: { launcher_id: queryParams['launcher_id'] } })),
-         shareReplay(1),
-       );
-     }
-     return this.farmerInfo[launcherId];
-   }
-
-   getLeaderboard(): Observable<Leaderboard> {
-     if (!this.leaderboard) {
-       this.leaderboard = combineLatest(this.autoRefresh, this.refreshToken).pipe(
-         switchMap(() => this.http.get<Leaderboard>(this.apiServerAddress + GGPoolApiEndpoint.leaderboard)),
-         shareReplay(1),
-       );
-     }
-     return this.leaderboard;
-   }
+  logout(): Observable<Object> {
+    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.logout, null);
+  }
 
   /*
-   * Auxillary functions to extract specific data from primary endpoints.
+   * Primary data endpoints
+   */
+
+  getAccountInfo(): Observable<AccountInfo> {
+    if (!this.accountInfo) {
+      this.accountInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
+        switchMap(() => this.http.get<AccountInfo>(this.apiServerAddress + GGPoolApiEndpoint.accountInfo)),
+        shareReplay(1),
+      );
+    }
+    return this.accountInfo;
+  }
+
+  getGlobalInfo(): Observable<GlobalInfo> {
+    if (!this.globalInfo) {
+      this.globalInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
+        switchMap(() => this.http.get<GlobalInfo>(this.apiServerAddress + GGPoolApiEndpoint.globalInfo)),
+        shareReplay(1),
+      );
+    }
+    return this.globalInfo;
+  }
+
+  getPoolInfo(): Observable<PoolInfo> {
+    if (!this.poolInfo) {
+      this.poolInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
+        switchMap(() => this.http.get<PoolInfo>(this.apiServerAddress + GGPoolApiEndpoint.poolInfo)),
+        shareReplay(1),
+      );
+    }
+    return this.poolInfo;
+  }
+
+  getFarmerInfo(queryParams): Observable<FarmerInfo> {
+    const launcherId = queryParams['launcher_id'];
+    if (!(launcherId in this.farmerInfo)) {
+      this.farmerInfo[launcherId] = combineLatest(this.autoRefresh, this.refreshToken).pipe(
+        switchMap(() => this.http.get<FarmerInfo>(
+            this.apiServerAddress + GGPoolApiEndpoint.farmerInfo,
+            { params: { launcher_id: queryParams['launcher_id'] } })),
+        shareReplay(1),
+      );
+    }
+    return this.farmerInfo[launcherId];
+  }
+
+  getLeaderboard(): Observable<Leaderboard> {
+    if (!this.leaderboard) {
+      this.leaderboard = combineLatest(this.autoRefresh, this.refreshToken).pipe(
+        switchMap(() => this.http.get<Leaderboard>(this.apiServerAddress + GGPoolApiEndpoint.leaderboard)),
+        shareReplay(1),
+      );
+    }
+    return this.leaderboard;
+  }
+
+  /*
+   * Auxillary functions to extract specific data from primary data endpoints.
    */
 
   getRecentlyFarmedTable(): Observable<FarmedBlock[]> {

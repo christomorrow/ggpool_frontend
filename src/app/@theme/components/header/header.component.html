@@ -43,16 +43,22 @@
       <nb-icon icon="menu-2-outline" [nbContextMenu]="items"></nb-icon>
     </nb-action>
 
-    <!--
-    TODO: Enable this for user authentication.
     <nb-action class="user-action" *nbIsGranted="['view', 'user']" >
-      <nb-user [nbContextMenu]="userMenu"
-               [onlyPicture]="userPictureOnly"
-               [name]="user?.name"
-               [picture]="user?.picture">
-      </nb-user>
+      <div [ngSwitch]="accountService.registered">
+        <nb-user
+          *ngSwitchCase="true"
+          [name]="accountService.accountInfo.name"
+          [nbContextMenu]="registeredUserMenu"
+          [onlyPicture]="userPictureOnly">
+        </nb-user>
+        <nb-user
+          *ngSwitchCase="false"
+          name="Unregistered User"
+          [nbContextMenu]="unregisteredUserMenu"
+          [onlyPicture]="userPictureOnly">
+        </nb-user>
+      </div>
     </nb-action>
-    -->
   </nb-actions>
   <ngx-notice-box></ngx-notice-box>
 </div>

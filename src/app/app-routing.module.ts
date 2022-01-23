@@ -37,6 +37,12 @@ export const routes: Routes = [
     component: FarmerInfoPublicComponent,
   },
   {
+    // TODO: The FarmerInfoPublicComponent is a placeholder. We should create
+    // a corresponding FarmerInfoPrivateComponent and use that.
+    path: 'farmer/private/:launcher_id',
+    component: FarmerInfoPublicComponent,
+  },
+  {
     path: 'statements',
     children: [
       {

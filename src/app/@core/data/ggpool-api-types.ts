@@ -1,6 +1,18 @@
 import { Observable } from 'rxjs';
 
 /*
+ * Endpoint: /api/account_info
+ */
+
+export interface AccountInfo {
+  launcher_id: string;
+  name: string;
+  email: string;
+  created_on: Date;
+  settings: any;  // TODO: Maybe we can be more specific with this type
+}
+
+/*
  * Endpoint: /api/global_info
  */
 
@@ -165,7 +177,11 @@ export interface Harvester {
   api_service_observer: any;
 }
 
-export abstract class GGPoolApiFetch {
+export abstract class GGPoolApi {
+  abstract register(): Observable<Object>;
+  abstract login(): Observable<Object>;
+  abstract logout(): Observable<Object>;
+  abstract getAccountInfo(): Observable<AccountInfo>;
   abstract getGlobalInfo(): Observable<GlobalInfo>;
   abstract getPoolInfo(): Observable<PoolInfo>;
   abstract getFarmerInfo(queryParams): Observable<FarmerInfo>;
