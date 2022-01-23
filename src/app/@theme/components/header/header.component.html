@@ -43,7 +43,8 @@
       <nb-icon icon="menu-2-outline" [nbContextMenu]="items"></nb-icon>
     </nb-action>
 
-    <nb-action class="user-action" *nbIsGranted="['view', 'user']" >
+    <!-- Refer to `core.module.ts:NbSimpleRoleProvider` for the 'user' part in the following line -->
+    <nb-action class="user-action" *nbIsGranted="['edit', 'user']" >
       <div [ngSwitch]="accountService.registered">
         <nb-user
           *ngSwitchCase="true"

@@ -1,14 +1,16 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { CommonModule as AngCommon } from '@angular/common';
 
-import { FarmerTableCellComponent } from './table/farmer-table-cell.component';
+import { LinkedTableCellComponent } from './table/linked-table-cell.component';
 
 @NgModule({
   imports: [
     RouterModule,
+    AngCommon,
   ],
   declarations: [
-    FarmerTableCellComponent,
+    LinkedTableCellComponent,
   ],
 })
 export class CommonModule { }

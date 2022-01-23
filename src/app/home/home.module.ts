@@ -8,7 +8,7 @@ import { ThemeModule } from '../@theme/theme.module';
 import { IntroModule } from './intro/intro.module';
 import { StatisticsModule } from '../statistics/statistics.module';
 import { CommonModule } from '../common/common.module';
-import { DashboardComponent } from './dashboard.component';
+import { HomeComponent } from './home.component';
 
 @NgModule({
   imports: [
@@ -22,7 +22,7 @@ import { DashboardComponent } from './dashboard.component';
     CommonModule,
   ],
   declarations: [
-    DashboardComponent,
+    HomeComponent,
   ],
 })
-export class DashboardModule { }
+export class HomeModule { }

@@ -2,7 +2,7 @@ import { Component, OnInit, OnChanges } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NbThemeService } from '@nebular/theme';
 import { LocalDataSource } from 'ng2-smart-table';
-import { takeWhile } from 'rxjs/operators';
+import { delay } from 'rxjs/operators';
 
 import { Utils } from '../../../../@core/utils/utils';
 import { BaseComponent } from '../../../../@core/base/base.component';
@@ -47,6 +47,11 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, OnC
 
   ngOnInit(): void {
     this.themeService.getJsTheme()
+      // Add tiny delay to fix chart loading flakiness.
+      // TODO: Investigate a proper fix.
+      .pipe(
+        delay(100),
+      )
       .subscribe(theme => {
         const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
         const queryParams = { launcher_id: launcherId.replace(/^(0x)/, '') };

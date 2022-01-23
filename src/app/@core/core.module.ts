@@ -1,8 +1,8 @@
-import { ModuleWithProviders, NgModule, Optional, SkipSelf } from '@angular/core';
+import { Injectable, ModuleWithProviders, NgModule, Optional, SkipSelf } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Observable } from 'rxjs';
 import { NbAuthModule, NbDummyAuthStrategy } from '@nebular/auth';
 import { NbSecurityModule, NbRoleProvider } from '@nebular/security';
-import { of as observableOf } from 'rxjs';
 
 import { throwIfAlreadyLoaded } from './module-import-guard';
 import { AnalyticsService, LayoutService, SeoService } from './utils';
@@ -14,7 +14,10 @@ import { provideGGChartData } from './data/gg-chart';
 import { PoolNetspaceChartService } from './mock/pool-netspace-chart.service';
 
 import { GGPoolApiModule } from './service/ggpool-api.module';
+
 import { MockDataModule } from './mock/mock-data.module';
+import { GGPoolApiService } from './service/ggpool-api.service';
+import { GGPoolAccountService } from './service/ggpool-account.service';
 
 const socialLinks = [
   {
@@ -39,10 +42,15 @@ const DATA_SERVICES = [
   provideGGChartData(PoolNetspaceChartService),
 ];
 
+@Injectable()
 export class NbSimpleRoleProvider extends NbRoleProvider {
-  getRole() {
-    // here you could provide any role based on any auth flow
-    return observableOf('guest');
+  constructor(private apiService: GGPoolApiService,
+              private accountService: GGPoolAccountService) {
+    super();
+  }
+
+  getRole(): Observable<string> {
+    return this.accountService.role;
   }
 }
 

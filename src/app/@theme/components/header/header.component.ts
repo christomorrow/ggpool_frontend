@@ -82,10 +82,10 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
               private menuService: NbMenuService,
               private themeService: NbThemeService,
               private breakpointService: NbMediaBreakpointsService,
-              private accountService: GGPoolAccountService,
               private apiService: GGPoolApiService,
               private router: Router,
-              private searchService: NbSearchService) {
+              private searchService: NbSearchService,
+              public accountService: GGPoolAccountService) {
     super();
   }
 
@@ -117,7 +117,6 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
     this.accountMenuClickSub = this.menuService.onItemClick().subscribe((event) => {
       if (event.item.title === 'Log out') {
         this.accountService.logout();
-        this.router.navigateByUrl('/');
       }
     });
 

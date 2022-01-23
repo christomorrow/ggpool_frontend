@@ -5,7 +5,7 @@ import { Utils } from '../@core/utils/utils';
 import { BaseComponent } from '../@core/base/base.component';
 import { GGPoolApiService } from '../@core/service/ggpool-api.service';
 import { Leader } from '../@core/data/ggpool-api-types';
-import { FarmerTableCellComponent } from '../common/table/farmer-table-cell.component';
+import { LinkedTableCellComponent } from '../common/table/linked-table-cell.component';
 
 @Component({
   selector: 'ngx-leaderboard',  // This can be anything or removed
@@ -51,7 +51,10 @@ export class LeaderboardComponent extends BaseComponent implements OnInit {
         type: 'custom',
         filter: false,
         sort: false,
-        renderComponent: FarmerTableCellComponent,
+        renderComponent: LinkedTableCellComponent,
+        onComponentInitFunction(instance) {
+          instance.route = '/farmer';
+        },
       },
       size: {
         title: 'Plot Size',
@@ -59,7 +62,7 @@ export class LeaderboardComponent extends BaseComponent implements OnInit {
         filter: false,
         sort: false,
         valuePrepareFunction: (value) => {
-          return Utils.formatTebibyte(value, 0).join (' ');
+          return Utils.formatTebibyte(value, 1).join (' ');
         },
       },
       points: {
@@ -73,6 +76,9 @@ export class LeaderboardComponent extends BaseComponent implements OnInit {
         type: 'text',
         filter: false,
         sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          return new Date(value).toLocaleDateString();
+        },
       },
     },
   };

@@ -22,7 +22,7 @@ import {
 } from '@nebular/theme';
 
 import { ChartsModule } from './charts/charts.module';
-import { DashboardModule } from './dashboard/dashboard.module';
+import { HomeModule } from './home/home.module';
 import { LeaderboardModule } from './leaderboard/leaderboard.module';
 import { StatementsModule } from './statements/statements.module';
 import { StatisticsModule } from './statistics/statistics.module';
@@ -47,7 +47,7 @@ import { FarmerInfoModule } from './farmer-info/farmer-info.module';
     CoreModule.forRoot(),
     ThemeModule.forRoot(),
     ChartsModule,
-    DashboardModule,
+    HomeModule,
     LeaderboardModule,
     StatementsModule,
     StatisticsModule,

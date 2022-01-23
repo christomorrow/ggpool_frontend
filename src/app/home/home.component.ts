@@ -5,15 +5,14 @@ import { Utils } from '../@core/utils/utils';
 import { GGPoolApiService } from '../@core/service/ggpool-api.service';
 import { BaseComponent } from '../@core/base/base.component';
 import { FarmedBlock, GlobalInfo, PoolInfo, Notice } from '../@core/data/ggpool-api-types';
-import { FarmerTableCellComponent } from '../common/table/farmer-table-cell.component';
-import { BlockTableCellComponent } from '../common/table/block-table-cell.component';
+import { LinkedTableCellComponent } from '../common/table/linked-table-cell.component';
 
 @Component({
-  selector: 'ngx-dashboard', // This can be anything or removed
-  styleUrls: ['./dashboard.component.scss'],
-  templateUrl: './dashboard.component.html',
+  selector: 'ngx-home', // This can be anything or removed
+  styleUrls: ['./home.component.scss'],
+  templateUrl: './home.component.html',
 })
-export class DashboardComponent extends BaseComponent implements OnInit {
+export class HomeComponent extends BaseComponent implements OnInit {
 
   cardSummary: any = {
     estTimeToWin: {},
@@ -60,8 +59,10 @@ export class DashboardComponent extends BaseComponent implements OnInit {
         this.cardSummary.estTimeToWin.value = timeToWins[0];
         this.cardSummary.estTimeToWin.unit = timeToWins[1];
 
-        this.cardSummary.blocksFarmed = info.block_farmed_day;
-        this.cardSummary.xchFarmed = info.block_farmed_day * 2;  // Each block = 2 coins.
+        const dateNow = new Date();
+        this.cardSummary.blocksFarmed = info.farmed_blocks.filter(
+            (block) => Utils.numDaysBetween(dateNow, new Date(block.date)) <= 7).length;
+        this.cardSummary.xchFarmed = this.cardSummary.blocksFarmed * 2;  // Each block = 2 coins.
       });
   }
 
@@ -75,36 +76,59 @@ export class DashboardComponent extends BaseComponent implements OnInit {
     // 'filter' and 'sort' are column attributes defined in `ng2-smart-table`.
     columns: {
       block: {
-        title: 'Block #',
+        title: 'Block',
         type: 'custom',
         filter: false,
         sort: false,
-        renderComponent: BlockTableCellComponent,
+        renderComponent: LinkedTableCellComponent,
+        onComponentInitFunction(instance) {
+          instance.link = 'https://www.chiaexplorer.com/blockchain/block/height/';
+        },
       },
       coin_hash: {
         title: 'Coin Hash',
-        type: 'text',
+        type: 'custom',
         filter: false,
         sort: false,
+        renderComponent: LinkedTableCellComponent,
+        onComponentInitFunction(instance) {
+          instance.link = 'https://www.chiaexplorer.com/blockchain/address/';
+        },
       },
       farmer_id: {
         title: 'Farmer',
         type: 'custom',
         filter: false,
         sort: false,
-        renderComponent: FarmerTableCellComponent,
+        renderComponent: LinkedTableCellComponent,
+        onComponentInitFunction(instance) {
+          instance.route = '/farmer';
+        },
       },
-      luck: {
-        title: 'Luck',
-        type: 'text',
-        filter: false,
-        sort: false,
-      },
-      elapsed: {
+      date: {
         title: 'Date',
         type: 'text',
         filter: false,
         sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          const currentDate: Date = new Date();
+          const lastSeenDate: Date = new Date(value);
+          const msDiff: number = currentDate.getTime() - lastSeenDate.getTime();
+          const secDiff: number = Math.floor(msDiff / 1000);
+          const minDiff: number = secDiff / 60;
+          const hourDiff: number = minDiff / 60;
+          const dayDiff: number = hourDiff / 24;
+          if (dayDiff >= 1) {
+            return `${Math.floor(dayDiff)} day ago`;
+          } else if (hourDiff >= 1) {
+            return `${Math.floor(hourDiff)} hours ago`;
+          } else if (minDiff >= 1) {
+            return `${Math.floor(minDiff)} minutes ago`;
+          } else if (secDiff >= 1) {
+            return `${Math.floor(secDiff)} seconds ago`;
+          }
+          return `1 seconds ago`;
+        },
       },
       amount: {
         title: 'Reward',

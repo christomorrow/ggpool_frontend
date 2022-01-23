@@ -5,7 +5,7 @@ import { LocalDataSource } from 'ng2-smart-table';
 import { BaseComponent } from '../../../../@core/base/base.component';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 import { Payout } from '../../../../@core/data/ggpool-api-types';
-import { BlockTableCellComponent } from '../../../../common/table/block-table-cell.component';
+import { LinkedTableCellComponent } from '../../../../common/table/linked-table-cell.component';
 
 @Component({
   selector: 'ngx-farmer-info-public-payouts',
@@ -47,6 +47,38 @@ export class TabPayoutsComponent extends BaseComponent implements OnInit {
         type: 'text',
         filter: false,
         sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          return new Date(value).toLocaleString();
+        },
+      },
+      block: {
+        title: 'Block',
+        type: 'custom',
+        filter: false,
+        sort: false,
+        renderComponent: LinkedTableCellComponent,
+        onComponentInitFunction(instance) {
+          instance.link = 'https://www.chiaexplorer.com/blockchain/block/height/';
+        },
+      },
+      amount: {
+        title: 'Amount',
+        type: 'text',
+        filter: false,
+        sort: false,
+        valuePrepareFunction: (value, row, cell) => {
+          return value.toFixed(6);
+        },
+      },
+      coin_id: {
+        title: 'Coin ID',
+        type: 'custom',
+        filter: false,
+        sort: false,
+        renderComponent: LinkedTableCellComponent,
+        onComponentInitFunction(instance) {
+          instance.link = 'https://www.chiaexplorer.com/blockchain/address/';
+        },
       },
       status: {
         title: 'Status',
@@ -54,30 +86,11 @@ export class TabPayoutsComponent extends BaseComponent implements OnInit {
         filter: false,
         sort: false,
       },
-      coin_id: {
-        title: 'Coin ID',
-        type: 'text',
-        filter: false,
-        sort: false,
-      },
-      block: {
-        title: 'Block',
-        type: 'custom',
-        filter: false,
-        sort: false,
-        renderComponent: BlockTableCellComponent,
-      },
       // TODO: We need to preprocess this duration field. There might be other tables
       // and other columns that we need to do this before. Refer to other tables that
       // are defining valuePrepareFunctio() for examples.
       duration: {
         title: 'Duration',
-        type: 'text',
-        filter: false,
-        sort: false,
-      },
-      amount: {
-        title: 'Amount',
         type: 'text',
         filter: false,
         sort: false,

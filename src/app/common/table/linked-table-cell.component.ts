@@ -2,8 +2,14 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ViewCell } from 'ng2-smart-table';
 
 @Component({
+  selector: 'ngx-linked-table-cell',
   template: `
-    <a [routerLink]="['/farmer', renderValue]">{{renderValue}}</a>
+  <span *ngIf='link !== undefined'>
+      <a href="{{link}}{{renderValue}}" target="_blank">{{renderValue}}</a>
+  </span>
+  <span *ngIf='route !== undefined'>
+      <a [routerLink]="[route, renderValue]">{{renderValue}}</a>
+  </span>
   `,
   styles: [
     `
@@ -16,11 +22,12 @@ import { ViewCell } from 'ng2-smart-table';
     `,
   ],
 })
-export class FarmerTableCellComponent implements ViewCell, OnInit {
+export class LinkedTableCellComponent implements ViewCell, OnInit {
   renderValue: string;
+  link: string;
+  route: string;
   @Input() value: string | number;
   @Input() rowData: any;
-
   ngOnInit() {
     this.renderValue = this.value.toString();
   }

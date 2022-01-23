@@ -4,7 +4,22 @@
 
 @include nb-install-component() {
   .menu-sidebar ::ng-deep .scrollable {
-    padding-top: nb-theme(layout-padding-top);
+    padding-top: 0;
+  }
+
+  ::ng-deep {
+    nb-layout-header {
+      nav {
+        &.fixed {
+          padding: 0 0 0 10px;
+          height: 60px;
+        }
+      }
+    }
+  }
+
+  ::ng-deep nb-layout-header.fixed ~ .layout-container {
+      padding-top: 50px;
   }
 
   ::ng-deep {

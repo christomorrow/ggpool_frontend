@@ -54,12 +54,31 @@
     white-space: nowrap;
   }
 
-  ::ng-deep ng2-smart-table table td:nth-child(2) {
-    width: 60%;
+  ::ng-deep ng2-smart-table table td:nth-child(2), ::ng-deep ng2-smart-table table td:nth-child(3) {
+    width: 30%;
   }
 
   nb-card-header h3 {
     font-size: 1.5em;
+  }
+
+  ::ng-deep ng2-smart-table td {
+    padding-left: 10px;
+    padding-right: 5px;
+  }
+
+  ::ng-deep ng2-smart-table {
+    table {
+      tbody,
+        thead {
+          tr {
+            th {
+              padding-left: 10px;
+              padding-right: 0;
+            }
+          }
+      }
+    }
   }
 
   @include media-breakpoint-down(sm) {

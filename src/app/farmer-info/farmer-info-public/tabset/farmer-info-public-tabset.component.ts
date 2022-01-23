@@ -41,8 +41,8 @@ export class FarmerInfoPublicTabsetComponent extends BaseComponent implements On
             this.cardSummary.estPlotSize.value = estPlotSizes[0];
             this.cardSummary.estPlotSize.unit = estPlotSizes[1];
 
-            this.cardSummary.unpaidXch = info.xch;
-            this.cardSummary.totalPaidXch = info.total_paid_xch;
+            this.cardSummary.unpaidXch = info.xch > 0 ? info.xch.toFixed(4) : 0;
+            this.cardSummary.totalPaidXch = info.total_paid_xch.toFixed(4);
             this.cardSummary.pplnsPoints = info.points;
             this.cardSummary.blocksFound = info.num_found_block;
             this.cardSummary.roundShare = info.share_percent + '%';  // Each block = 2 coins.
