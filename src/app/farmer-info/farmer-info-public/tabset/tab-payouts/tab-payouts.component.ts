@@ -27,6 +27,9 @@ export class TabPayoutsComponent extends BaseComponent implements OnInit {
     const queryParams = { launcher_id: launcherId };
     this.payoutTableSub = this.apiService.getPayoutsTable(queryParams)
       .subscribe((data: Payout[]) => {
+        data.sort(function(a, b) {
+          return new Date(b.date).getTime() - new Date(a.date).getTime();
+        });
         this.source.load(data);
       });
   }
@@ -63,10 +66,13 @@ export class TabPayoutsComponent extends BaseComponent implements OnInit {
       },
       amount: {
         title: 'Amount',
-        type: 'text',
+        type: 'html',
         filter: false,
         sort: false,
         valuePrepareFunction: (value, row, cell) => {
+          if (row.label) {
+            return row.label + '<br/>' + value.toFixed(6);
+          }
           return value.toFixed(6);
         },
       },

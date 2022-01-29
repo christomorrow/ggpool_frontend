@@ -111,4 +111,38 @@ export class Utils {
     const diff = Math.abs(d1.getTime() - d2.getTime());
     return diff / (1000 * 60 * 60 * 24);
   }
+
+  public static getFutureDateDeltaFromDay(day) {
+    const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+    const dayIndex = DAYS.indexOf(day) + 1;
+    if (dayIndex === 0) {
+      return null;
+    }
+    const dateNow = new Date();
+    const futureDate = new Date();
+    let futureIndex = (dayIndex + (7 - dateNow.getUTCDay())) % 7;
+    if (futureIndex === 0) {
+      futureIndex = 7;
+    }
+    futureDate.setUTCDate(dateNow.getUTCDate() + futureIndex);
+    futureDate.setUTCHours(0, 0, 0, 0);
+    return futureDate.getTime() - dateNow.getTime();
+  }
+
+  public static formatTotalSeconds(deltaDate) {
+    const _second = 1000;
+    const _minute = _second * 60;
+    const _hour = _minute * 60;
+    const _day = _hour * 24;
+    const days = Math.floor(deltaDate / _day);
+    const hours = Math.floor((deltaDate % _day) / _hour);
+    const minutes = Math.floor((deltaDate % _hour) / _minute);
+    const seconds = Math.floor((deltaDate % _minute) / _second);
+    let results = '';
+    results += days > 0 ? `${days}d ` : '';
+    results += hours > 0 ? `${hours}h ` : '';
+    results += minutes > 0 ? `${minutes}m ` : '';
+    results += seconds > 0 ? `${seconds}s` : '';
+    return results;
+  }
 }

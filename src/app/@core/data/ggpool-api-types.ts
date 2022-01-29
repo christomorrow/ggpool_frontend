@@ -21,6 +21,7 @@ export interface GlobalInfo {
   coin_prices: CoinPrice[];
   btc_price: number;
   notices: Notice[];
+  weekly_pot: WeeklyPot;
 }
 
 export interface Notice {
@@ -34,6 +35,15 @@ export interface Notice {
 export interface CoinPrice {
   date: Date;
   price: number;
+}
+
+export interface WeeklyPot {
+  payout_day: string;
+  pot_amount: number;
+  payout_amount: number;
+  min_payout_tib: number;
+  num_farmers: number;
+  display: boolean;
 }
 
 /*
@@ -154,6 +164,7 @@ export interface Payout {
   block: number;
   duration: number;
   amount: number;
+  label: string;
 }
 
 export interface Harvester {

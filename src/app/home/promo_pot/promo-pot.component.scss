@@ -1,0 +1,187 @@
+@import '../../@theme/styles/themes';
+@import '~bootstrap/scss/mixins/breakpoints';
+@import '~@nebular/theme/styles/global/breakpoints';
+
+@include nb-install-component() {
+  .container {
+    display: inline-block;
+    flex: 1;
+    width: max-content;
+    height: 225px;
+  }
+
+  .pot {
+    position: absolute;
+    transform-origin: bottom; /*don't forget this*/
+    animation-name: bounce;
+    animation-fill-mode: both;
+    animation-duration: 1s;
+  }
+
+  .coinOne, .coinTwo, .coinThree {
+    position: absolute;
+    transform-origin: bottom; /*don't forget this*/
+    animation-name: bounce;
+    animation-fill-mode: both;
+    animation-duration: 1s;
+    animation-delay: 0.25s;
+  }
+
+  @keyframes bounce {
+    0% {
+      opacity: 0;
+      transform: translateY(-2000px);
+    }
+    60% {
+      opacity: 1;
+      transform:scaleY(0.6) translateY(30px);
+    }
+  }
+
+  a nb-icon {
+    vertical-align: middle;
+    padding: 1px;
+    color: #2565ae;
+  }
+
+  .detail {
+    display: block;
+    position: absolute;
+    bottom: -37px;
+    width: 100%;
+  }
+
+  .time-to-payout {
+    font-size: 18px;
+    margin: 2px 0 3px;
+  }
+
+  .detail p {
+    font-size: 12px;
+  }
+
+  .payout-amount {
+    display: block;
+    position: absolute;
+    top: 45px;
+    font-size: 20px;
+    width: 100%;
+    font-weight: bold;
+    color: rgba(216, 115, 42, 1);
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .potOfgold {
+    display: block;
+    border-radius:50%;
+    width: 350px;
+    height: 300px;
+    z-index: 1;
+    position: relative;
+    top: -135px;
+    text-align: center;
+  }
+
+  .potOfgold::after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 10px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    top: 265px;
+    left: 135px;
+  }
+
+  .pot {
+    position: relative;
+    top: 160px;
+    left: 120px;
+    width: 110px;
+    height: 110px;
+    background-color: #d8732a;
+    background: linear-gradient(4deg, rgba(2, 0, 36, 1) 0%, rgba(216, 115, 42, 1) 100%, rgba(216, 115, 42, 1) 100%);
+    border-radius: 50%;
+    z-index: 3;
+  }
+
+  .pot::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 15px;
+    background: linear-gradient(4deg, rgba(2, 0, 36, 1) 0%, rgba(216, 115, 42, 1) 100%, rgba(216, 115, 42, 1) 100%);
+    border-radius: 10px;
+    top: 0;
+    left: 5px;
+  }
+
+  .pot::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 20px;
+    border-radius: 10px;
+    top: 90px;
+    left: 20px;
+    box-shadow: 60px 0 rgb(0, 0, 0);
+    background: linear-gradient(0deg, rgba(0, 0, 0, 1) 25%, rgba(33, 17, 37, 1) 100%,
+    rgba(216, 115, 42, 1) 100%, rgba(0, 0, 0, 1) 100%, rgba(0, 0, 0, 1) 100%,
+    rgba(0, 0, 0, 1) 100%, rgba(216, 115, 42, 1) 100%, rgba(216, 115, 42, 1) 100%);
+  }
+
+  .coins {
+    position: absolute;
+    z-index: 2;
+  }
+
+  .coinOne, .coinTwo, .coinThree {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 5px solid #ffc300;
+    border-radius: 50%;
+    background-color: #ffd60a;
+  }
+
+  .coinOne {
+    left: 140px;
+    top: 66px;
+  }
+
+  .coinTwo {
+    left: 160px;
+    top: 40px;
+  }
+
+  .coinThree {
+    left: 170px;
+    top: 40px;
+  }
+
+  .coinOne::before,  .coinTwo::before, .coinTwo::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 5px solid #ffc300;
+    border-radius: 50%;
+    background-color: #ffd60a;
+  }
+
+  .coinOne::before {
+    top: -30px;
+    left: 0;
+  }
+
+
+  .coinTwo::before {
+    top: 15px;
+    left: -20px;
+  }
+
+  .coinTwo::after {
+    left: 20px;
+    top: 0;
+  }
+}

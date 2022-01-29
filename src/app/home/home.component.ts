@@ -4,7 +4,7 @@ import { LocalDataSource } from 'ng2-smart-table';
 import { Utils } from '../@core/utils/utils';
 import { GGPoolApiService } from '../@core/service/ggpool-api.service';
 import { BaseComponent } from '../@core/base/base.component';
-import { FarmedBlock, GlobalInfo, PoolInfo, Notice } from '../@core/data/ggpool-api-types';
+import { FarmedBlock, GlobalInfo, PoolInfo } from '../@core/data/ggpool-api-types';
 import { LinkedTableCellComponent } from '../common/table/linked-table-cell.component';
 
 @Component({
@@ -62,7 +62,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
         const dateNow = new Date();
         this.cardSummary.blocksFarmed = info.farmed_blocks.filter(
             (block) => Utils.numDaysBetween(dateNow, new Date(block.date)) <= 7).length;
-        this.cardSummary.xchFarmed = this.cardSummary.blocksFarmed * 2;  // Each block = 2 coins.
+        this.cardSummary.xchFarmed = this.cardSummary.blocksFarmed * 1.75;  // Each block = 2 coins.
       });
   }
 

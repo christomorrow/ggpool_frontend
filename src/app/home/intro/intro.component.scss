@@ -12,12 +12,8 @@
   /* --------------------------------
   Primary style
   -------------------------------- */
-  *, *::after, *::before {
-    box-sizing: border-box;
-  }
 
-  a {
-    color: #2e416a;
+  .cd-intro a {
     text-decoration: none;
   }
 
@@ -25,12 +21,11 @@
   General Style
   -------------------------------- */
   .cd-intro {
-    position: relative;
-    width: 50%;
     /* vertically align its content */
-    display: table;
+    display: inline-block;
     overflow: hidden;
     margin-bottom: 25px;
+    flex: 1;
   }
 
   .cd-intro-content {
@@ -44,22 +39,12 @@
   }
   .cd-intro-content p {
     font-size: 1.4rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.4;
     margin: 0;
     color: #6d7a97;
   }
-  .cd-intro-content .action-wrapper {
-    display: inline-block;
-  }
-  .cd-intro-content .action-wrapper::after {
-    clear: both;
-    content: '';
-    display: table;
-  }
-  .cd-intro-content .action-wrapper > * {
-    margin-bottom: 5px;
-  }
+
   @media only screen and (min-width: 768px) {
     .cd-intro-content h1 {
       font-size: 4rem;
@@ -72,22 +57,27 @@
       margin: 1em 0 0.1em;
     }
   }
+
   .cd-btn {
     display: inline-block;
     padding: 1.2em 1.4em;
     font-size: 1.3rem;
     color: #ffffff;
     text-transform: uppercase;
-    font-weight: bold;
     letter-spacing: 1px;
     background-color: #202e4a;
     border-radius: 0.25em;
     margin-top: 1em;
+    position: relative;
+    z-index: 999;
   }
   .cd-btn.main-action {
     background-color: #fb5e58;
     margin-right: 1em;
   }
+
+  /* --------------------------------
+  Bouncy Disabled.
 
   .cd-intro-content h1,
   .cd-intro-content h1 span,
@@ -111,11 +101,6 @@
     opacity: 1;
   }
 
-  /* --------------------------------
-
-  Bouncy
-
-  -------------------------------- */
   .bouncy.cd-intro-content h1 {
     -webkit-animation-name: cd-bounce-right;
     -moz-animation-name: cd-bounce-right;
@@ -152,6 +137,7 @@
     -moz-animation-delay: 0.4s;
     animation-delay: 0.4s;
   }
+
 
   @-webkit-keyframes cd-bounce-right {
     0% {
@@ -321,13 +307,12 @@
       transform: perspective(800px) rotateX(0);
     }
   }
+  -------------------------------- */
 
   @include media-breakpoint-down(sm) {
     .cd-intro-content h1 {
-      margin: 0;
-    }
-    .cd-btn.main-action {
-      margin-right: 0;
+      font-weight: 300;
+      margin-bottom: 0;
     }
     .cd-btn {
       margin-top: 0.5em;

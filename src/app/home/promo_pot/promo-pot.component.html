@@ -1,0 +1,21 @@
+<div class="container">
+  <span class="potOfgold">
+    <div class="pot">
+      <span class="payout-amount">{{ weeklyPot.potAmount }} XCH</span>
+    </div>
+    <div class="coins">
+      <div class="coinOne"></div>
+      <div class="coinTwo"></div>
+      <div class="coinThree"></div>
+    </div>
+    <span class="detail">
+      <span class="time-to-payout">{{ weeklyPot.timeToPayout }}</span>
+      <p>
+        Weekly Giveaway (Beta)
+        <a href="#0" (click)="showPopup()">
+          <nb-icon icon="alert-circle-outline"></nb-icon>
+        </a>
+      </p>
+    </span>
+  </span>
+</div>

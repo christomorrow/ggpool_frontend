@@ -1,0 +1,29 @@
+<nb-card>
+  <nb-card-header>Weekly XCH Giveaway</nb-card-header>
+  <nb-card-body>
+      <h6>To be eligible</h6>
+      <ul>
+        <li>
+          Require a minimum of {{ minimumSpace }} of current estimated netspace*.
+        </li>
+        <li>Unique farmers</li>
+      </ul>
+      <p>XCH pot will be divided evenly among qualified farmers. Check your farmer page to see
+        if you're qualified.
+      </p>
+      <p>Payout weekly on: <b>{{ payoutDay }} 12:01 AM UTC</b>.</p>
+      <p>Pot this week is: <span class="highlight-text">{{ payoutAmount }}</span> XCH</p>
+
+      <h6>Note:</h6>
+      <p>
+        The estimated netspace is a calculation based on partials you send to the pool within a specific time limit, in this case 5 hour rolling average.  For more details check out the
+        <a href="https://github.com/Chia-Network/chia-blockchain/wiki/Pooling-FAQ#how-does-one-calculate-a-farmers-netspace">Chia-Network Pool FAQ.</a>
+      </p>
+      <p>
+        GG Pool reserves the right to change these terms and conditions at any time without prior notice.
+      </p>
+  </nb-card-body>
+  <nb-card-footer>
+    <button (click)="dismiss()" nbbutton="" matripple="" class="mat-ripple appearance-filled size-medium shape-rectangle status-basic nb-transition">Close</button>
+  </nb-card-footer>
+</nb-card>
