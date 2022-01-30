@@ -35,7 +35,7 @@ export class PromoPotComponent extends BaseComponent implements OnInit {
           this.weeklyPot.potAmount = info.weekly_pot.pot_amount;
           this.timeToPayout = Utils.getFutureDateDeltaFromDay(info.weekly_pot.payout_day);
           this.globalInfo = info;
-          this.displayPot = info.weekly_pot.display;
+          this.displayPot = info.weekly_pot.pot_amount > 0;
         }
       });
 

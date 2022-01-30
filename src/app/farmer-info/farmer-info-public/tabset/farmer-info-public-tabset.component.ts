@@ -20,6 +20,7 @@ export class FarmerInfoPublicTabsetComponent extends BaseComponent implements On
   };
   farmerInfoSub;
   globalInfoSub;
+  estPlotSizeTiB = 0;
 
   constructor(private themeService: NbThemeService,
               private apiService: GGPoolApiService,
@@ -37,6 +38,7 @@ export class FarmerInfoPublicTabsetComponent extends BaseComponent implements On
           .subscribe((info: FarmerInfo) => {
             this.cardSummary.launcherId = info.launcher_id;
 
+            this.estPlotSizeTiB = info.plot_size;
             const estPlotSizes = Utils.formatTebibyte(info.plot_size, 3);
             this.cardSummary.estPlotSize.value = estPlotSizes[0];
             this.cardSummary.estPlotSize.unit = estPlotSizes[1];

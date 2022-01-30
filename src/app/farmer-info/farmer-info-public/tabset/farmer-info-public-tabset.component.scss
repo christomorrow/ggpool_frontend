@@ -9,8 +9,28 @@
     overflow-y: auto;
   }
 
+  .farmer-top-bar {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .farmer-top-bar > * {
+    margin-right: 25px;
+  }
+
   .launcher-id-bar {
+    display: inline-block;
+    padding: 12px 5px 12px 0;
     margin-bottom: 15px;
+    width: 110px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .launcher-id-bar nb-card-header {
+    padding-left: 12px;
   }
 
   .card-row {
@@ -53,6 +73,17 @@
 
   nb-tabset {
     padding-top: 0.5rem;
+  }
+
+  .launcher-id-bar nb-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #818e9b;
+  }
+
+  .click-copy-clipboard {
+    cursor:pointer;
   }
 
   @include media-breakpoint-down(sm) {

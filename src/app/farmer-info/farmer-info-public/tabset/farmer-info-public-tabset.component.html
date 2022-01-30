@@ -1,6 +1,15 @@
-<nb-card class="launcher-id-bar">
-  <nb-card-header>{{ cardSummary.launcherId }}</nb-card-header>
-</nb-card>
+<div class="farmer-top-bar">
+  <nb-card class="launcher-id-bar">
+    <nb-card-header [cdkCopyToClipboard]="cardSummary.launcherId" class="click-copy-clipboard">
+        {{ cardSummary.launcherId }}
+        <nb-icon icon="copy-outline"
+        [options]="{ animation: { type: 'zoom' } }" nbTooltip="Copy launcher ID"></nb-icon>
+    </nb-card-header>
+  </nb-card>
+
+  <ngx-promo-micro-pot [estPlotSizeTiB]="estPlotSizeTiB"></ngx-promo-micro-pot>
+</div>
+
 <div class="card-row">
   <div class="card-col">
     <nb-card nbTooltip="This is an estimate of your total farm size across all harvesters. This number varies and fluctuate within your actual farm size.  Reward is NOT made based off this number." nbTooltipStatus="primary">

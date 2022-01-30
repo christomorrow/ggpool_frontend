@@ -1,0 +1,104 @@
+@import '../../../../@theme/styles/themes';
+@import '~bootstrap/scss/mixins/breakpoints';
+@import '~@nebular/theme/styles/global/breakpoints';
+
+@include nb-install-component() {
+  .potOfgold {
+    display: inline-block;
+    width:auto;
+    text-align: center;
+    opacity: 0.33;
+  }
+
+  .pot {
+    display: inline-block;
+    position: relative;
+    transform-origin: bottom; /*don't forget this*/
+    animation-fill-mode: both;
+    width: 50px;
+    height: 50px;
+    background-color: #d8732a;
+    background: linear-gradient(4deg, rgba(2, 0, 36, 1) 0%, rgba(216, 115, 42, 1) 100%, rgba(216, 115, 42, 1) 100%);
+    border-radius: 50%;
+    z-index: 3;
+    padding: 0;
+    margin: 0;
+  }
+
+  .qualified {
+    opacity: 1;
+  }
+
+  .coinOne, .coinTwo, .coinThree {
+    position: absolute;
+    transform-origin: bottom; /*don't forget this*/
+    animation-fill-mode: both;
+    padding: 0;
+    margin: 0;
+  }
+
+  .payout-amount {
+    display: block;
+    position: absolute;
+    top: 15px;
+    font-size: 12px;
+    width: 100%;
+    font-weight: bold;
+    color: rgba(216, 115, 42, 1);
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .coins {
+    position: absolute;
+    z-index: 2;
+  }
+
+  .pot::before {
+    content: '';
+    position: absolute;
+    width: 46px;
+    height: 7px;
+    background: linear-gradient(4deg, rgba(2, 0, 36, 1) 0%, rgba(216, 115, 42, 1) 100%, rgba(216, 115, 42, 1) 100%);
+    border-radius: 10px;
+    top: 0;
+    left: 2px;
+  }
+
+  .pot::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 8px;
+    border-radius: 4px;
+    top: 45px;
+    left: 10px;
+    box-shadow: 25px 0 rgb(0, 0, 0);
+    background: linear-gradient(0deg, rgba(0, 0, 0, 1) 25%, rgba(33, 17, 37, 1) 100%,
+    rgba(216, 115, 42, 1) 100%, rgba(0, 0, 0, 1) 100%, rgba(0, 0, 0, 1) 100%,
+    rgba(0, 0, 0, 1) 100%, rgba(216, 115, 42, 1) 100%, rgba(216, 115, 42, 1) 100%);
+  }
+
+  .coinOne, .coinTwo, .coinThree {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border: 3px solid #ffc300;
+    border-radius: 50%;
+    background-color: #ffd60a;
+  }
+
+  .coinOne {
+    left: 30px;
+    top: -57px;
+  }
+
+  .coinTwo {
+    left: 24px;
+    top: -59px;
+  }
+
+  .coinThree {
+    left: 17px;
+    top: -57px;
+  }
+}

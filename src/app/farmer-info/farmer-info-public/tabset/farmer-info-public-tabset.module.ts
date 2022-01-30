@@ -1,8 +1,9 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NbTabsetModule, NbCardModule, NbTreeGridModule, NbTooltipModule } from '@nebular/theme';
+import { NbTabsetModule, NbCardModule, NbTreeGridModule, NbTooltipModule, NbIconModule } from '@nebular/theme';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { Ng2SmartTableModule } from 'ng2-smart-table';
+import {ClipboardModule} from '@angular/cdk/clipboard';
 
 import { StatisticsModule } from '../../../statistics/statistics.module';
 
@@ -18,6 +19,7 @@ import { TabPayoutsComponent } from './tab-payouts/tab-payouts.component';
 import { TabFeesComponent } from './tab-fees/tab-fees.component';
 import { FeePiChartComponent } from './tab-fees/fee-pi-chart/fee-pi-chart.component';
 import { TextLiveCellComponent } from './tab-harvesters/text-live-cell/text-live-cell.component';
+import { PromoMicroPotComponent } from './promo-micro-pot/promo-micro-pot.component';
 
 
 @NgModule({
@@ -30,6 +32,8 @@ import { TextLiveCellComponent } from './tab-harvesters/text-live-cell/text-live
     Ng2SmartTableModule,
     StatisticsModule,
     NbTooltipModule,
+    NbIconModule,
+    ClipboardModule,
   ],
   declarations: [
     FarmerInfoPublicTabsetComponent,
@@ -43,6 +47,7 @@ import { TextLiveCellComponent } from './tab-harvesters/text-live-cell/text-live
     TabFeesComponent,
     FeePiChartComponent,
     TextLiveCellComponent,
+    PromoMicroPotComponent,
   ],
   exports: [
     FarmerInfoPublicTabsetComponent,
@@ -56,6 +61,7 @@ import { TextLiveCellComponent } from './tab-harvesters/text-live-cell/text-live
     TabPayoutsComponent,
     TabFeesComponent,
     FeePiChartComponent,
+    PromoMicroPotComponent,
   ],
 })
 export class FarmerInfoPublicTabsetModule {}
