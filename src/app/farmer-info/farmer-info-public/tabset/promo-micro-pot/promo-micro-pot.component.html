@@ -1,7 +1,7 @@
 
 <span [ngClass]="{'potOfgold': true, 'qualified': estPlotSizeTiB >= 8}"
       *ngIf="displayPot === true"
-      [nbTooltip]="(estPlotSizeTiB < 8) ? 'You\'ve not yet met the minimum space for this pot giveaway.' : 'You\'re estimated free XCH for this pot.  Note, this varies based on the number of farmers in the pool.'">
+      [nbTooltip]="(estPlotSizeTiB < 8) ? 'You\'ve not yet met the minimum space for this pot giveaway.' : 'Your estimated free XCH for this pot.  Note, this varies based on the number of farmers in the pool.'">
 
   <div class="pot">
     <span class="payout-amount">{{ weeklyPot.farmerAmount }}</span>

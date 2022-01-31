@@ -83,7 +83,7 @@
   }
 
   .click-copy-clipboard {
-    cursor:pointer;
+    cursor: pointer;
   }
 
   @include media-breakpoint-down(sm) {
@@ -96,6 +96,7 @@
     .launcher-id-bar nb-card-header {
       padding: 4px 6px;
       font-size: 0.8rem;
+      border-bottom: none;
     }
     ::ng-deep nb-tabset {
       .tab-link {

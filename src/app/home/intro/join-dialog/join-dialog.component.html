@@ -24,9 +24,15 @@
       In your Chia App, go to the “Pool” tab.
 
       <p>Enter any of the following addresses to join:</p>
-      <p>(North America) <span class="pool-url">https://us1.ggpool.org</span></p>
-      <p>(Europe) <span class="pool-url">https://euro1.ggpool.org</span></p>
-      <p>(Asia) <span class="pool-url">https://asia1.ggpool.org</span></p>
+      <p>(North America) <span class="pool-url">https://us1.ggpool.org</span>
+        <nb-icon class="click-copy-clipboard" icon="copy-outline" [options]="{ animation: { type: 'zoom' } }" nbTooltip="Copy" [cdkCopyToClipboard]="'https://us1.ggpool.org'"></nb-icon>
+      </p>
+      <p>(Europe) <span class="pool-url">https://euro1.ggpool.org</span>
+        <nb-icon class="click-copy-clipboard" icon="copy-outline" [options]="{ animation: { type: 'zoom' } }" nbTooltip="Copy" [cdkCopyToClipboard]="'https://euro1.ggpool.org'"></nb-icon>
+      </p>
+      <p>(Asia) <span class="pool-url">https://asia1.ggpool.org</span>
+        <nb-icon class="click-copy-clipboard" icon="copy-outline" [options]="{ animation: { type: 'zoom' } }" nbTooltip="Copy" [cdkCopyToClipboard]="'https://asia1.ggpool.org'"></nb-icon>
+      </p>
   </nb-card-body>
   <nb-card-footer>
     <button (click)="dismiss()" nbbutton="" matripple="" class="mat-ripple appearance-filled size-medium shape-rectangle status-basic nb-transition">Close</button>

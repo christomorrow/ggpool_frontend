@@ -32,10 +32,6 @@ export class GGPoolAccountService extends BaseComponent {
       });
   }
 
-  reload(): void {
-    this.apiService.getAccountInfo();
-  }
-
   isRegistered(): boolean {
     return this.accountInfo != null && this.accountInfo.email !== '';
   }
