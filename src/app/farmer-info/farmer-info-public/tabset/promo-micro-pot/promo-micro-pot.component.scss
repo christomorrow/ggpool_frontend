@@ -49,8 +49,7 @@
   }
 
   .coins {
-    position: absolute;
-    z-index: 2;
+    position: relative;
   }
 
   .pot::before {
@@ -79,7 +78,6 @@
   }
 
   .coinOne, .coinTwo, .coinThree {
-    position: absolute;
     width: 3px;
     height: 3px;
     border: 3px solid #ffc300;
@@ -89,16 +87,16 @@
 
   .coinOne {
     left: 30px;
-    top: -57px;
+    top: -55px;
   }
 
   .coinTwo {
     left: 24px;
-    top: -59px;
+    top: -57px;
   }
 
   .coinThree {
     left: 17px;
-    top: -57px;
+    top: -55px;
   }
 }
