@@ -55,7 +55,7 @@ export class BlocksFoundChartComponent extends BaseComponent implements OnInit, 
             map((totalFarmedBlocks: TotalFarmedBlock[]) =>  {
 
               return totalFarmedBlocks.reduce((accumulator, data) => {
-                const yearMonthDay = new Date(data.date).toISOString().split('T')[0];
+                const yearMonthDay = new Date(data.date).toLocaleDateString();
                 const blocks = data.block;
 
                 if (accumulator.length === 0) {

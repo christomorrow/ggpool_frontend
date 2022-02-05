@@ -50,7 +50,7 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
 
             const dates = poolNetspaces.reduce((accumulator, netspace: Netspace) => {
 
-              const yearMonthDay = new Date(netspace.date).toISOString().split('T')[0];
+              const yearMonthDay = new Date(netspace.date).toLocaleDateString();
 
               accumulator.push(yearMonthDay);
               return accumulator;
