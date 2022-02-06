@@ -45,8 +45,8 @@ export class GGPoolApiService implements GGPoolApi {
 
   constructor(private http: HttpClient) {
     if (isDevMode()) {
-        this.apiServerAddress = 'https://ggpool.org/';
-        // this.apiServerAddress = 'http://127.0.0.1:8080/';
+        // this.apiServerAddress = 'https://ggpool.org/';
+        this.apiServerAddress = 'http://127.0.0.1:8080/';
     }
   }
 
@@ -54,31 +54,28 @@ export class GGPoolApiService implements GGPoolApi {
    * Primary authentication endpoints
    */
 
-  register(): Observable<Object> {
-    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.logout, null);
+  register(form: FormData): Observable<Object> {
+    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.register, form);
   }
 
-  login(): Observable<Object> {
-    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.logout, null);
+  login(form: FormData): Observable<Object> {
+    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.login, form);
   }
 
   logout(): Observable<Object> {
     return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.logout, null);
   }
 
-  /*
-   * Primary data endpoints
-   */
-
   getAccountInfo(): Observable<AccountInfo> {
     if (!this.accountInfo) {
-      this.accountInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
-        switchMap(() => this.http.get<AccountInfo>(this.apiServerAddress + GGPoolApiEndpoint.accountInfo)),
-        shareReplay(1),
-      );
+      this.accountInfo = this.http.get<AccountInfo>(this.apiServerAddress + GGPoolApiEndpoint.accountInfo);
     }
     return this.accountInfo;
   }
+
+  /*
+   * Primary data endpoints
+   */
 
   getGlobalInfo(): Observable<GlobalInfo> {
     if (!this.globalInfo) {

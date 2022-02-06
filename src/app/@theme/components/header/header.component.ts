@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {
   NbMediaBreakpointsService, NbMenuService, NbSidebarService, NbThemeService,
-  NbSearchService,
+  NbSearchService, NbDialogService, NbDialogRef,
 } from '@nebular/theme';
 
 import { UserData } from '../../../@core/data/users';
@@ -15,6 +15,8 @@ import { GGPoolAccountService } from '../../../@core/service/ggpool-account.serv
 import { GGPoolApiService } from '../../../@core/service/ggpool-api.service';
 import { GlobalInfo, AccountInfo, Notice } from '../../../@core/data/ggpool-api-types';
 import { BaseComponent } from '../../../@core/base/base.component';
+import { AccountRegisterComponent } from '../../../account/register/account-register.component';
+import { AccountLoginComponent } from '../../../account/login/account-login.component';
 
 @Component({
   selector: 'ngx-header',
@@ -85,6 +87,7 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
               private apiService: GGPoolApiService,
               private router: Router,
               private searchService: NbSearchService,
+              private dialogService: NbDialogService,
               public accountService: GGPoolAccountService) {
     super();
   }
@@ -117,6 +120,8 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
     this.accountMenuClickSub = this.menuService.onItemClick().subscribe((event) => {
       if (event.item.title === 'Log out') {
         this.accountService.logout();
+      } else if (event.item.title === 'Register') {
+        this.dialogService.open(AccountRegisterComponent);
       }
     });
 
@@ -152,6 +157,10 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
         this.coinPrices.xchPrice = info.coin_prices[info.coin_prices.length - 1].price;
       }
     });
+  }
+
+  displayLoginDialog() {
+    this.dialogService.open(AccountLoginComponent);
   }
 
   ngOnDestroy() {

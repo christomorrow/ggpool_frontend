@@ -6,9 +6,7 @@ import { Observable } from 'rxjs';
 
 export interface AccountInfo {
   launcher_id: string;
-  name: string;
-  email: string;
-  created_on: Date;
+  username: string;
   settings: any;  // TODO: Maybe we can be more specific with this type
 }
 
@@ -187,8 +185,8 @@ export interface Harvester {
 }
 
 export abstract class GGPoolApi {
-  abstract register(): Observable<Object>;
-  abstract login(): Observable<Object>;
+  abstract register(form: FormData): Observable<Object>;
+  abstract login(form: FormData): Observable<Object>;
   abstract logout(): Observable<Object>;
   abstract getAccountInfo(): Observable<AccountInfo>;
   abstract getGlobalInfo(): Observable<GlobalInfo>;

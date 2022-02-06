@@ -3,6 +3,8 @@
  * Copyright Akveo. All Rights Reserved.
  * Licensed under the MIT License. See License.txt in the project root for license information.
  */
+
+import { CommonModule } from '@angular/common';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgModule } from '@angular/core';
@@ -22,6 +24,7 @@ import {
 } from '@nebular/theme';
 
 import { ChartsModule } from './charts/charts.module';
+import { AccountModule } from './account/account.module';
 import { HomeModule } from './home/home.module';
 import { LeaderboardModule } from './leaderboard/leaderboard.module';
 import { StatementsModule } from './statements/statements.module';
@@ -31,6 +34,7 @@ import { FarmerInfoModule } from './farmer-info/farmer-info.module';
 @NgModule({
   declarations: [AppComponent],
   imports: [
+    CommonModule,
     BrowserModule,
     BrowserAnimationsModule,
     HttpClientModule,
@@ -47,6 +51,7 @@ import { FarmerInfoModule } from './farmer-info/farmer-info.module';
     CoreModule.forRoot(),
     ThemeModule.forRoot(),
     ChartsModule,
+    AccountModule,
     HomeModule,
     LeaderboardModule,
     StatementsModule,
