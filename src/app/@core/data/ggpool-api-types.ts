@@ -7,6 +7,7 @@ import { Observable } from 'rxjs';
 export interface AccountInfo {
   launcher_id: string;
   username: string;
+  discord_id: string;
   settings: any;  // TODO: Maybe we can be more specific with this type
 }
 

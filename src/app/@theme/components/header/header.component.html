@@ -44,8 +44,8 @@
     </nb-action>
 
     <nb-action class="user-action" *nbIsGranted="['login', 'guest']" >
-      <!-- I'm adding href below so that we get a hoverable cursor. There might be a better way to do it. -->
-      <a class="page" href="#" (click)="displayLoginDialog()">Login</a>
+      <!-- The (click)="...; false" is a hack to prevent navigation to root route -->
+      <a class="page" href="#" (click)="openLoginDialog(); false">Login</a>
     </nb-action>
 
     <!-- Refer to `core.module.ts:NbSimpleRoleProvider` for the 'user' part in the following line -->

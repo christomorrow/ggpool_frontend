@@ -159,7 +159,7 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
     });
   }
 
-  displayLoginDialog() {
+  openLoginDialog() {
     this.dialogService.open(AccountLoginComponent);
   }
 
