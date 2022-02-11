@@ -97,7 +97,8 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
     farmerInfo.block_rewards.forEach((reward: BlockReward) => {
       reward['fee_percent'] = feePercent;
     });
-    this.source.load(farmerInfo.block_rewards);
+    const block_rewards = [...farmerInfo.block_rewards].reverse();
+    this.source.load(block_rewards);
   }
 
   setOptions(eTheme) {
