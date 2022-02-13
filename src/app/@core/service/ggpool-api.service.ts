@@ -13,6 +13,7 @@ import { Utils } from '../utils/utils';
 
 export class GGPoolApiEndpoint {
   static readonly register: string = 'api/register';
+  static readonly resetPassword: string = 'api/reset_password';
   static readonly login: string = 'api/login';
   static readonly logout: string = 'api/logout';
   static readonly accountInfo: string = 'api/account_info';
@@ -51,19 +52,27 @@ export class GGPoolApiService implements GGPoolApi {
   }
 
   /*
-   * Primary authentication endpoints
+   * Primary authentication and private account_info endpoints
    */
 
-  register(form: FormData): Observable<Object> {
+  postRegister(form: FormData): Observable<Object> {
     return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.register, form);
   }
 
-  login(form: FormData): Observable<Object> {
+  postResetPassword(form: FormData): Observable<Object> {
+    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.resetPassword, form);
+  }
+
+  postLogin(form: FormData): Observable<Object> {
     return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.login, form);
   }
 
-  logout(): Observable<Object> {
+  postLogout(): Observable<Object> {
     return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.logout, null);
+  }
+
+  putAccountInfo(form: FormData): Observable<AccountInfo> {
+    return this.http.put<AccountInfo>(this.apiServerAddress + GGPoolApiEndpoint.accountInfo, form);
   }
 
   getAccountInfo(): Observable<AccountInfo> {

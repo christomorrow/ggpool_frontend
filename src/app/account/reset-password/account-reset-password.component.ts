@@ -14,11 +14,9 @@ import { AccountInfo } from '../../@core/data/ggpool-api-types';
 })
 export class AccountResetPasswordComponent extends BaseComponent {
 
-  registrationForm: any = {
-    username: '',
+  resetPasswordForm: any = {
     password: '',
     confirmPassword: '',
-    termsAccepted: false,
   };
   submitSuccess: boolean = false;
   errorMessage: string = '';
@@ -30,14 +28,14 @@ export class AccountResetPasswordComponent extends BaseComponent {
     super();
   }
 
-  register(): void {
+  resetPassword(): void {
     const form: FormData = new FormData();
 
-    form.append('username', this.registrationForm.username);
-    form.append('password', this.registrationForm.password);
-    form.append('confirmPassword', this.registrationForm.confirmPassword);
+    form.append('username', this.resetPasswordForm.username);
+    form.append('password', this.resetPasswordForm.password);
+    form.append('confirmPassword', this.resetPasswordForm.confirmPassword);
 
-    this.apiService.register(form)
+    this.resetPasswordForm = this.apiService.postResetPassword(form)
       .subscribe(successResp => {
         this.submitSuccess = true;
         this.accountService.reloadAccountInfo();
@@ -46,7 +44,7 @@ export class AccountResetPasswordComponent extends BaseComponent {
         if (errorResp.error !== '') {
           this.errorMessage = errorResp.error;
         } else {
-          this.errorMessage = 'Failed to register!';
+          this.errorMessage = 'Failed to reset password!';
         }
       });
   }

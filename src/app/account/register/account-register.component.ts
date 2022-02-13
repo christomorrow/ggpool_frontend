@@ -14,13 +14,13 @@ import { AccountInfo } from '../../@core/data/ggpool-api-types';
 })
 export class AccountRegisterComponent extends BaseComponent {
 
+  registrationSub;
   registrationForm: any = {
     username: '',
     password: '',
     confirmPassword: '',
     termsAccepted: false,
   };
-  // 0=unsubmitted, 1=success, -1=fail
   submitSuccess: boolean = false;
   errorMessage: string = '';
 
@@ -38,7 +38,7 @@ export class AccountRegisterComponent extends BaseComponent {
     form.append('password', this.registrationForm.password);
     form.append('confirmPassword', this.registrationForm.confirmPassword);
 
-    this.apiService.register(form)
+    this.registrationSub = this.apiService.postRegister(form)
       .subscribe(successResp => {
         this.submitSuccess = true;
         this.accountService.reloadAccountInfo();

@@ -16,29 +16,25 @@ import { AccountResetPasswordComponent } from '../reset-password/account-reset-p
 })
 export class AccountSettingsComponent extends BaseComponent {
 
-  loginForm: any = {
-    username: '',
-    password: '',
-    rememberMe: false,
+  settingsSub;
+  settingsForm: any = {
+    discordId: '',
   };
-  // 0=unsubmitted, 1=success, -1=fail
   submitSuccess: boolean = false;
   errorMessage: string = '';
 
   constructor(private apiService: GGPoolApiService,
-              private accountService: GGPoolAccountService,
-              private dialogService: NbDialogService) {
+              private dialogService: NbDialogService,
+              public accountService: GGPoolAccountService) {
     super();
   }
 
-  login(): void {
+  saveSettings(): void {
     const form: FormData = new FormData();
 
-    form.append('username', this.loginForm.username);
-    form.append('password', this.loginForm.password);
-    form.append('rememberMe', this.loginForm.rememberMe);
+    form.append('discordId', this.settingsForm.discordId);
 
-    this.apiService.login(form)
+    this.settingsSub = this.apiService.putAccountInfo(form)
       .subscribe(successResp => {
         this.submitSuccess = true;
         this.accountService.reloadAccountInfo();
@@ -46,7 +42,7 @@ export class AccountSettingsComponent extends BaseComponent {
         if (errorResp.error !== '') {
           this.errorMessage = errorResp.error;
         } else {
-          this.errorMessage = 'Failed to login!';
+          this.errorMessage = 'Failed to save settings!';
         }
       });
   }

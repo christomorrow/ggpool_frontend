@@ -186,9 +186,11 @@ export interface Harvester {
 }
 
 export abstract class GGPoolApi {
-  abstract register(form: FormData): Observable<Object>;
-  abstract login(form: FormData): Observable<Object>;
-  abstract logout(): Observable<Object>;
+  abstract postRegister(form: FormData): Observable<Object>;
+  abstract postResetPassword(form: FormData): Observable<Object>;
+  abstract postLogin(form: FormData): Observable<Object>;
+  abstract postLogout(): Observable<Object>;
+  abstract putAccountInfo(form: FormData): Observable<Object>;
   abstract getAccountInfo(): Observable<AccountInfo>;
   abstract getGlobalInfo(): Observable<GlobalInfo>;
   abstract getPoolInfo(): Observable<PoolInfo>;

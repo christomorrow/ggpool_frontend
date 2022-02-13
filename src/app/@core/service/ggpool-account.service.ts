@@ -49,6 +49,6 @@ export class GGPoolAccountService extends BaseComponent {
   logout(): void {
     this.role.next('guest');
     this.accountInfo = null;
-    this.apiService.logout().pipe(take(1)).subscribe();
+    this.apiService.postLogout().pipe(take(1)).subscribe();
   }
 }

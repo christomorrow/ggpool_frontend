@@ -1,67 +1,50 @@
-<h5 class="settings-form">Settings</h5>
+<nb-card>
+  <nb-card-header class="text-center">Settings</nb-card-header>
 
-<nb-alert *ngIf="errorMessage" outline="danger" role="alert">
-  <p class="alert-title"><b>{{ errorMessage }}</b></p>
-</nb-alert>
+  <nb-card-body size="giant">
+    <nb-alert *ngIf="errorMessage" outline="danger" role="alert">
+      <p class="alert-title"><b>{{ errorMessage }}</b></p>
+    </nb-alert>
 
-<!-- The (click)="...; false" is a hack to prevent navigation to root route -->
-<a class="page" href="#" (click)="openResetPasswordDialog(); false">Reset Password</a>
+    <!-- The (click)="...; false" is a hack to prevent navigation to root route -->
+    <a class="page" href="#" (click)="openResetPasswordDialog(); false">Reset Password</a>
 
-<form (ngSubmit)="login()" #form="ngForm" aria-labelledby="register-form">
+    <form (ngSubmit)="saveSettings()" #form="ngForm" aria-labelledby="register-form">
 
-  <div class="form-control-group">
-    <label class="label" for="input-username">Username:</label>
-    <input nbInput
-           [(ngModel)]="loginForm.username"
-           #username="ngModel"
-           id="input-username"
-           name="username"
-           placeholder="Username"
-           fullWidth
-           fieldSize="large"
-           [status]="username.dirty ? (username.invalid  ? 'danger' : 'success') : 'basic'"
-           [required]="true"
-           [attr.aria-invalid]="username.invalid && username.touched ? true : null">
-    <ng-container *ngIf="username.invalid && username.touched">
-      <p class="caption status-danger" *ngIf="username.errors?.required">
-        Username is required!
-      </p>
-    </ng-container>
-  </div>
+      <div class="form-control-group">
+        <label class="label" for="disabled-username">Username:</label>
+        <input nbInput
+               fullWidth
+               fieldSize="large"
+               id="disabled-username"
+               [value]="accountService.accountInfo.username"
+               disabled>
+      </div>
 
-  <div class="form-control-group">
-    <label class="label" for="input-password">Password:</label>
-    <input nbInput
-           [(ngModel)]="loginForm.password"
-           #password="ngModel"
-           type="password"
-           id="input-password"
-           name="password"
-           placeholder="Password"
-           fullWidth
-           fieldSize="large"
-           [status]="password.dirty ? (password.invalid  ? 'danger' : 'success') : 'basic'"
-           [required]="true"
-           [attr.aria-invalid]="password.invalid && password.touched ? true : null">
-    <ng-container *ngIf="password.invalid && password.touched">
-      <p class="caption status-danger" *ngIf="password.errors?.required">
-        Password is required!
-      </p>
-    </ng-container>
-  </div>
+      <div class="form-control-group">
+        <label class="label" for="input-discord-id">Discord ID:</label>
+        <input nbInput
+               [(ngModel)]="settingsForm.discordId"
+               #username="ngModel"
+               id="input-discord-id"
+               name="discord-id"
+               placeholder="Discord ID"
+               fullWidth
+               fieldSize="large"
+               [required]="false"
+               [value]="accountService.accountInfo.discord_id">
+      </div>
 
-  <div class="form-control-group accept-group">
-    <nb-checkbox name="terms" [(ngModel)]="loginForm.rememberMe" [required]="false">
-      <strong>Remember me</strong>
-    </nb-checkbox>
-  </div>
-
-  <button nbButton
+        <button nbButton
           fullWidth
           status="primary"
           size="large"
           [disabled]="submitSuccess || !form.valid"
           [class.btn-pulse]="submitSuccess">
-    Save
-  </button>
-</form>
+          Save
+        </button>
+
+    </form>
+  </nb-card-body>
+
+</nb-card>

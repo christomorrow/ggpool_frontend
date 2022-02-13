@@ -63,16 +63,6 @@ export const routes: Routes = [
       },
     ],
   },
-  {
-    path: 'account',
-    component: NbAuthComponent,
-    children: [
-      {
-        path: 'settings',
-        component: AccountSettingsComponent,
-      },
-    ],
-  },
   { path: '**', redirectTo: '' },
 ];
 

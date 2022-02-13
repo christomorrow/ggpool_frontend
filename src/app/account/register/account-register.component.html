@@ -1,88 +1,93 @@
-<h5 class="register-form">Register</h5>
+<nb-card>
+  <nb-card-header class="text-center">Register</nb-card-header>
 
-<nb-alert *ngIf="errorMessage" outline="danger" role="alert">
-  <p class="alert-title"><b>{{ errorMessage }}</b></p>
-</nb-alert>
+  <nb-card-body>
+    <nb-alert *ngIf="errorMessage" outline="danger" role="alert">
+      <p class="alert-title"><b>{{ errorMessage }}</b></p>
+    </nb-alert>
 
-<form (ngSubmit)="register()" #form="ngForm" aria-labelledby="register-form">
+    <form (ngSubmit)="register()" #form="ngForm" aria-labelledby="register-form">
 
-  <div class="form-control-group">
-    <label class="label" for="input-username">Username:</label>
-    <input nbInput
-           [(ngModel)]="registrationForm.username"
-           #username="ngModel"
-           id="input-username"
-           name="username"
-           placeholder="Username"
-           fullWidth
-           fieldSize="large"
-           [status]="username.dirty ? (username.invalid  ? 'danger' : 'success') : 'basic'"
-           [required]="true"
-           [attr.aria-invalid]="username.invalid && username.touched ? true : null">
-    <ng-container *ngIf="username.invalid && username.touched">
-      <p class="caption status-danger" *ngIf="username.errors?.required">
-        Username is required!
-      </p>
-    </ng-container>
-  </div>
+      <div class="form-control-group">
+        <label class="label" for="input-username">Username:</label>
+        <input nbInput
+               [(ngModel)]="registrationForm.username"
+               #username="ngModel"
+               id="input-username"
+               name="username"
+               placeholder="Username"
+               fullWidth
+               fieldSize="large"
+               [status]="username.dirty ? (username.invalid  ? 'danger' : 'success') : 'basic'"
+               [required]="true"
+               [attr.aria-invalid]="username.invalid && username.touched ? true : null">
+        <ng-container *ngIf="username.invalid && username.touched">
+          <p class="caption status-danger" *ngIf="username.errors?.required">
+            Username is required!
+          </p>
+        </ng-container>
+      </div>
 
-  <div class="form-control-group">
-    <label class="label" for="input-password">Password:</label>
-    <input nbInput
-           [(ngModel)]="registrationForm.password"
-           #password="ngModel"
-           type="password"
-           id="input-password"
-           name="password"
-           placeholder="Password"
-           fullWidth
-           fieldSize="large"
-           [status]="password.dirty ? (password.invalid  ? 'danger' : 'success') : 'basic'"
-           [required]="true"
-           [attr.aria-invalid]="password.invalid && password.touched ? true : null">
-    <ng-container *ngIf="password.invalid && password.touched">
-      <p class="caption status-danger" *ngIf="password.errors?.required">
-        Password is required!
-      </p>
-    </ng-container>
-  </div>
+      <div class="form-control-group">
+        <label class="label" for="input-password">Password:</label>
+        <input nbInput
+               [(ngModel)]="registrationForm.password"
+               #password="ngModel"
+               type="password"
+               id="input-password"
+               name="password"
+               placeholder="Password"
+               fullWidth
+               fieldSize="large"
+               [status]="password.dirty ? (password.invalid  ? 'danger' : 'success') : 'basic'"
+               [required]="true"
+               [attr.aria-invalid]="password.invalid && password.touched ? true : null">
+        <ng-container *ngIf="password.invalid && password.touched">
+          <p class="caption status-danger" *ngIf="password.errors?.required">
+            Password is required!
+          </p>
+        </ng-container>
+      </div>
 
-  <div class="form-control-group">
-    <label class="label" for="input-re-password">Repeat password:</label>
-    <input nbInput
-           [(ngModel)]="registrationForm.confirmPassword"
-           #rePass="ngModel"
-           type="password"
-           id="input-re-password"
-           name="rePass"
-           placeholder="Confirm Password"
-           fullWidth
-           fieldSize="large"
-           [status]="rePass.dirty ? (rePass.invalid || password.value != rePass.value  ? 'danger' : 'success') : 'basic'"
-           [required]="true"
-           [attr.aria-invalid]="rePass.invalid && rePass.touched ? true : null">
-    <ng-container *ngIf="rePass.invalid && rePass.touched">
-      <p class="caption status-danger" *ngIf="rePass.errors?.required">
-        Password confirmation is required!
-      </p>
-      <p class="caption status-danger" *ngIf="password.value != rePass.value && !rePass.errors?.required">
-        Password does not match the confirm password.
-      </p>
-    </ng-container>
-  </div>
+      <div class="form-control-group">
+        <label class="label" for="input-re-password">Repeat password:</label>
+        <input nbInput
+               [(ngModel)]="registrationForm.confirmPassword"
+               #rePass="ngModel"
+               type="password"
+               id="input-re-password"
+               name="rePass"
+               placeholder="Confirm Password"
+               fullWidth
+               fieldSize="large"
+               [status]="rePass.dirty ? (rePass.invalid || password.value != rePass.value  ? 'danger' : 'success') : 'basic'"
+               [required]="true"
+               [attr.aria-invalid]="rePass.invalid && rePass.touched ? true : null">
+        <ng-container *ngIf="rePass.invalid && rePass.touched">
+          <p class="caption status-danger" *ngIf="rePass.errors?.required">
+            Password confirmation is required!
+          </p>
+          <p class="caption status-danger" *ngIf="password.value != rePass.value && !rePass.errors?.required">
+            Password does not match the confirm password.
+          </p>
+        </ng-container>
+      </div>
 
-  <div class="form-control-group accept-group">
-    <nb-checkbox name="terms" [(ngModel)]="registrationForm.termsAccepted" [required]="true">
-      Agree to <a href="/statements/terms" target="_blank"><strong>Terms & Conditions</strong></a>
-    </nb-checkbox>
-  </div>
+      <div class="form-control-group accept-group">
+        <nb-checkbox name="terms" [(ngModel)]="registrationForm.termsAccepted" [required]="true">
+          Agree to <a href="/statements/terms" target="_blank"><strong>Terms & Conditions</strong></a>
+        </nb-checkbox>
+      </div>
 
-  <button nbButton
-          fullWidth
-          status="primary"
-          size="large"
-          [disabled]="submitSuccess || !form.valid || !registrationForm.termsAccepted || registrationForm.password != registrationForm.confirmPassword"
-          [class.btn-pulse]="submitSuccess">
-    Register
-  </button>
-</form>
+      <button nbButton
+              fullWidth
+              status="primary"
+              size="large"
+              [disabled]="submitSuccess || !form.valid || !registrationForm.termsAccepted || registrationForm.password != registrationForm.confirmPassword"
+              [class.btn-pulse]="submitSuccess">
+        Register
+      </button>
+    </form>
+  </nb-card-body>
+
+</nb-card>
