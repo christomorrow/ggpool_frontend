@@ -76,10 +76,8 @@ export class GGPoolApiService implements GGPoolApi {
   }
 
   getAccountInfo(): Observable<AccountInfo> {
-    if (!this.accountInfo) {
-      this.accountInfo = this.http.get<AccountInfo>(this.apiServerAddress + GGPoolApiEndpoint.accountInfo);
-    }
-    return this.accountInfo;
+    // TODO: Figure out to cache this result and uncache it when putAccountInfo() is called.
+    return this.http.get<AccountInfo>(this.apiServerAddress + GGPoolApiEndpoint.accountInfo);
   }
 
   /*
