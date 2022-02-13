@@ -26,7 +26,7 @@ export class GGPoolAccountService extends BaseComponent {
   }
 
   isRegistered(): boolean {
-    return this.isAuthenticated() && this.accountInfo.username !== '';
+    return this.isAuthenticated() && this.accountInfo.username !== null && this.accountInfo.username !== '';
   }
 
   reloadAccountInfo(): void {
