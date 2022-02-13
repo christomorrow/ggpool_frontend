@@ -71,9 +71,9 @@ export class TabPayoutsComponent extends BaseComponent implements OnInit {
         sort: false,
         valuePrepareFunction: (value, row, cell) => {
           if (row.label) {
-            return row.label + '<br/>' + value.toFixed(6);
+            return row.label + '<br/>' + value;
           }
-          return value.toFixed(6);
+          return value;
         },
       },
       coin_id: {

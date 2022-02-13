@@ -1,5 +1,11 @@
+<h3>Last 50 Block Shares</h3>
+
+<nb-card-body>
+  <ng2-smart-table [settings]="tableSettings" [source]="source">
+  </ng2-smart-table>
+</nb-card-body>
+
 <nb-card-header>
-  <h3>Last 50 Block Shares</h3>
   <div class="chart-header">
     <ngx-legend-chart [legendItems]="chartLegend"></ngx-legend-chart>
   </div>
@@ -14,9 +20,4 @@
       (chartInit)="onChartInit($event)">
     </div>
   </div>
-</nb-card-body>
-
-<nb-card-body>
-  <ng2-smart-table [settings]="tableSettings" [source]="source">
-  </ng2-smart-table>
 </nb-card-body>

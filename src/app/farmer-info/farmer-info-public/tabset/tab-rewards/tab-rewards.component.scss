@@ -54,13 +54,13 @@
     border-bottom: none;
     padding: 0;
   }
-  nb-card-header h3 {
+  h3 {
     font-size: 1.5em;
     padding-top: 0;
   }
 
   @include media-breakpoint-down(sm) {
-    nb-card-header h3 {
+    h3 {
       font-size: 1.5em;
       padding-top: 0;
     }
