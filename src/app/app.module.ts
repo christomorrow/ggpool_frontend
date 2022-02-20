@@ -22,6 +22,7 @@ import {
   NbToastrModule,
   NbWindowModule,
 } from '@nebular/theme';
+import { NbEvaIconsModule } from '@nebular/eva-icons';
 
 import { ChartsModule } from './charts/charts.module';
 import { AccountModule } from './account/account.module';
@@ -48,6 +49,7 @@ import { FarmerInfoModule } from './farmer-info/farmer-info.module';
     NbChatModule.forRoot({
       messageGoogleMapKey: 'AIzaSyA_wNuCzia92MAmdLRzmqitRGvCF7wCZPY',
     }),
+    NbEvaIconsModule,
     CoreModule.forRoot(),
     ThemeModule.forRoot(),
     ChartsModule,

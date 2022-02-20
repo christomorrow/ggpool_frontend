@@ -12,6 +12,16 @@
     <form (ngSubmit)="saveSettings()" #form="ngForm" aria-labelledby="register-form">
 
       <div class="form-control-group">
+        <label class="label" for="disabled-launcher-id">Launcher ID:</label>
+        <input nbInput
+               fullWidth
+               fieldSize="large"
+               id="disabled-launcher-id"
+               [value]="accountService.accountInfo.launcher_id"
+               disabled>
+      </div>
+
+      <div class="form-control-group">
         <label class="label" for="disabled-username">Username:</label>
         <input nbInput
                fullWidth
@@ -22,27 +32,40 @@
       </div>
 
       <div class="form-control-group">
-        <label class="label" for="input-discord-id">Discord ID:</label>
+        <label class="label" for="launcher-alias">Launcher Alias:</label>
+        <input nbInput
+               fullWidth
+               fieldSize="large"
+               id="launcher-alias"
+               [value]="accountService.accountInfo.settings.launcher_alias">
+      </div>
+
+      <div class="form-control-group">
+        <label class="label" for="input-discord-name">Discord Username:</label>
         <input nbInput
                [(ngModel)]="settingsForm.discordId"
                #username="ngModel"
-               id="input-discord-id"
+               id="input-discord-name"
                name="discord-id"
-               placeholder="Discord ID"
                fullWidth
                fieldSize="large"
                [required]="false"
-               [value]="accountService.accountInfo.discord_id">
+               [value]="accountService.accountInfo.settings.discord_username">
       </div>
 
-        <button nbButton
-          fullWidth
-          status="primary"
-          size="large"
-          [disabled]="submitSuccess || !form.valid"
-          [class.btn-pulse]="submitSuccess">
-          Save
-        </button>
+      <nb-toggle labelPosition="end"
+                 [(checked)]="accountService.accountInfo.settings.discord_verified">
+        Notify me if harvester goes down
+      </nb-toggle>
+
+      <button nbButton
+        fullWidth
+        status="primary"
+        size="large"
+        [disabled]="submitSuccess || !form.valid"
+        [class.btn-pulse]="submitSuccess">
+        Save
+      </button>
 
     </form>
   </nb-card-body>

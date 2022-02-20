@@ -13,6 +13,7 @@ export class GGPoolAccountService extends BaseComponent {
   role: BehaviorSubject<string> = new BehaviorSubject('guest');
   accountInfoSub;
   accountInfo: AccountInfo = null;
+  logoutSub;
   registered: boolean = false;
 
   constructor(private apiService: GGPoolApiService,
@@ -47,8 +48,11 @@ export class GGPoolAccountService extends BaseComponent {
   }
 
   logout(): void {
+    if (this.logoutSub != null) {
+      this.logoutSub.unsubscribe();
+    }
     this.role.next('guest');
     this.accountInfo = null;
-    this.apiService.postLogout().pipe(take(1)).subscribe();
+    this.logoutSub = this.apiService.postLogout().pipe(take(1)).subscribe();
   }
 }

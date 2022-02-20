@@ -18,7 +18,9 @@ export class AccountSettingsComponent extends BaseComponent {
 
   settingsSub;
   settingsForm: any = {
+    launcherAlias: '',
     discordId: '',
+    discordNotify: false,
   };
   submitSuccess: boolean = false;
   errorMessage: string = '';
@@ -30,9 +32,13 @@ export class AccountSettingsComponent extends BaseComponent {
   }
 
   saveSettings(): void {
+    if (this.settingsSub != null) {
+      this.settingsSub.unsubscribe();
+    }
+
     const form: FormData = new FormData();
 
-    form.append('discordId', this.settingsForm.discordId);
+    form.append('settings', JSON.stringify(this.accountService.accountInfo.settings));
 
     this.settingsSub = this.apiService.putAccountInfo(form)
       .subscribe(successResp => {
