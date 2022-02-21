@@ -6,10 +6,14 @@ import { Observable } from 'rxjs';
 
 export interface AccountInfo {
   launcher_id: string;
-  name: string;
-  email: string;
-  created_on: Date;
-  settings: any;  // TODO: Maybe we can be more specific with this type
+  username: string;
+  settings: AccountSettings;
+}
+
+export interface AccountSettings {
+  launcher_alias: string;
+  discord_username: string;
+  discord_verified: boolean;
 }
 
 /*
@@ -187,9 +191,11 @@ export interface Harvester {
 }
 
 export abstract class GGPoolApi {
-  abstract register(): Observable<Object>;
-  abstract login(): Observable<Object>;
-  abstract logout(): Observable<Object>;
+  abstract postRegister(form: FormData): Observable<Object>;
+  abstract postResetPassword(form: FormData): Observable<Object>;
+  abstract postLogin(form: FormData): Observable<Object>;
+  abstract postLogout(): Observable<Object>;
+  abstract putAccountInfo(form: FormData): Observable<Object>;
   abstract getAccountInfo(): Observable<AccountInfo>;
   abstract getGlobalInfo(): Observable<GlobalInfo>;
   abstract getPoolInfo(): Observable<PoolInfo>;

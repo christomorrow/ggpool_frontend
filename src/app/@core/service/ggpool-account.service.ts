@@ -11,14 +11,29 @@ import { AccountInfo } from '../data/ggpool-api-types';
 export class GGPoolAccountService extends BaseComponent {
 
   role: BehaviorSubject<string> = new BehaviorSubject('guest');
-  registered: boolean = false;
-  accountInfo: AccountInfo = null;
   accountInfoSub;
+  accountInfo: AccountInfo = null;
+  logoutSub;
+  registered: boolean = false;
 
   constructor(private apiService: GGPoolApiService,
               private router: Router) {
     super();
+    this.reloadAccountInfo();
+  }
 
+  isAuthenticated(): boolean {
+    return this.accountInfo != null;
+  }
+
+  isRegistered(): boolean {
+    return this.isAuthenticated() && this.accountInfo.username !== null && this.accountInfo.username !== '';
+  }
+
+  reloadAccountInfo(): void {
+    if (this.accountInfoSub != null) {
+      this.accountInfoSub.unsubscribe();
+    }
     this.accountInfoSub = this.apiService.getAccountInfo()
       .subscribe((accountInfo: AccountInfo) => {
         this.accountInfo = accountInfo;
@@ -32,13 +47,12 @@ export class GGPoolAccountService extends BaseComponent {
       });
   }
 
-  isRegistered(): boolean {
-    return this.accountInfo != null && this.accountInfo.email !== '';
-  }
-
   logout(): void {
+    if (this.logoutSub != null) {
+      this.logoutSub.unsubscribe();
+    }
     this.role.next('guest');
     this.accountInfo = null;
-    this.apiService.logout().pipe(take(1)).subscribe();
+    this.logoutSub = this.apiService.postLogout().pipe(take(1)).subscribe();
   }
 }

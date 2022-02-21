@@ -9,6 +9,8 @@ import {
   NbResetPasswordComponent,
 } from '@nebular/auth';
 
+import { AccountSettingsComponent } from './account/settings/account-settings.component';
+import { AccountResetPasswordComponent } from './account/reset-password/account-reset-password.component';
 import { HomeComponent } from './home/home.component';
 import { LeaderboardComponent } from './leaderboard/leaderboard.component';
 import { StatisticsComponent } from './statistics/statistics.component';
@@ -61,44 +63,6 @@ export const routes: Routes = [
       },
     ],
   },
-
-  /* TODO: We are disabling this for production since we don't want to expose
-   * example components provided by ngx-admin. Re-enable this for development
-   * when we start working on authentication again.
-
-  {
-    path: 'auth',
-    component: NbAuthComponent,
-    children: [
-      {
-        path: '',
-        component: NbLoginComponent,
-      },
-      {
-        path: 'login',
-        component: NbLoginComponent,
-      },
-      {
-        path: 'register',
-        component: NbRegisterComponent,
-      },
-      {
-        path: 'logout',
-        component: NbLogoutComponent,
-      },
-      {
-        path: 'request-password',
-        component: NbRequestPasswordComponent,
-      },
-      {
-        path: 'reset-password',
-        component: NbResetPasswordComponent,
-      },
-    ],
-  },
-
-  */
-
   { path: '**', redirectTo: '' },
 ];
 

@@ -13,6 +13,7 @@ import { Utils } from '../utils/utils';
 
 export class GGPoolApiEndpoint {
   static readonly register: string = 'api/register';
+  static readonly resetPassword: string = 'api/reset_password';
   static readonly login: string = 'api/login';
   static readonly logout: string = 'api/logout';
   static readonly accountInfo: string = 'api/account_info';
@@ -45,40 +46,43 @@ export class GGPoolApiService implements GGPoolApi {
 
   constructor(private http: HttpClient) {
     if (isDevMode()) {
-        this.apiServerAddress = 'https://ggpool.org/';
-        // this.apiServerAddress = 'http://127.0.0.1:8080/';
+        // this.apiServerAddress = 'https://ggpool.org/';
+        this.apiServerAddress = 'http://127.0.0.1:8080/';
     }
   }
 
   /*
-   * Primary authentication endpoints
+   * Primary authentication and private account_info endpoints
    */
 
-  register(): Observable<Object> {
+  postRegister(form: FormData): Observable<Object> {
+    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.register, form);
+  }
+
+  postResetPassword(form: FormData): Observable<Object> {
+    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.resetPassword, form);
+  }
+
+  postLogin(form: FormData): Observable<Object> {
+    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.login, form);
+  }
+
+  postLogout(): Observable<Object> {
     return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.logout, null);
   }
 
-  login(): Observable<Object> {
-    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.logout, null);
+  putAccountInfo(form: FormData): Observable<AccountInfo> {
+    return this.http.put<AccountInfo>(this.apiServerAddress + GGPoolApiEndpoint.accountInfo, form);
   }
 
-  logout(): Observable<Object> {
-    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.logout, null);
+  getAccountInfo(): Observable<AccountInfo> {
+    // TODO: Figure out to cache this result and uncache it when putAccountInfo() is called.
+    return this.http.get<AccountInfo>(this.apiServerAddress + GGPoolApiEndpoint.accountInfo);
   }
 
   /*
    * Primary data endpoints
    */
-
-  getAccountInfo(): Observable<AccountInfo> {
-    if (!this.accountInfo) {
-      this.accountInfo = combineLatest(this.autoRefresh, this.refreshToken).pipe(
-        switchMap(() => this.http.get<AccountInfo>(this.apiServerAddress + GGPoolApiEndpoint.accountInfo)),
-        shareReplay(1),
-      );
-    }
-    return this.accountInfo;
-  }
 
   getGlobalInfo(): Observable<GlobalInfo> {
     if (!this.globalInfo) {

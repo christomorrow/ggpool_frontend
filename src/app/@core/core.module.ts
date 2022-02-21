@@ -79,10 +79,11 @@ export const NB_CORE_PROVIDERS = [
   NbSecurityModule.forRoot({
     accessControl: {
       guest: {
+        login: '*',
         view: '*',
       },
       user: {
-        parent: 'guest',
+        view: '*',
         create: '*',
         edit: '*',
         remove: '*',

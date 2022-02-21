@@ -43,12 +43,17 @@
       <nb-icon icon="menu-2-outline" [nbContextMenu]="items"></nb-icon>
     </nb-action>
 
+    <nb-action class="user-action" *nbIsGranted="['login', 'guest']" >
+      <!-- The (click)="...; false" is a hack to prevent navigation to root route -->
+      <a class="page" href="#" (click)="openLoginDialog(); false">Login</a>
+    </nb-action>
+
     <!-- Refer to `core.module.ts:NbSimpleRoleProvider` for the 'user' part in the following line -->
     <nb-action class="user-action" *nbIsGranted="['edit', 'user']" >
       <div [ngSwitch]="accountService.registered">
         <nb-user
           *ngSwitchCase="true"
-          [name]="accountService.accountInfo.name"
+          [name]="accountService.accountInfo.username"
           [nbContextMenu]="registeredUserMenu"
           [onlyPicture]="userPictureOnly">
         </nb-user>
