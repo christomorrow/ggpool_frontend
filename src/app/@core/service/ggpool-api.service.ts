@@ -32,6 +32,7 @@ export class GGPoolApiService implements GGPoolApi {
   farmerInfo: { [key: string]: Observable<FarmerInfo> } = {};
   leaderboard: Observable<Leaderboard>;
   apiServerAddress: string = '';
+  requestOptions = {};
 
   /*
    * This meets our following requirements:
@@ -47,7 +48,9 @@ export class GGPoolApiService implements GGPoolApi {
   constructor(private http: HttpClient) {
     if (isDevMode()) {
         // this.apiServerAddress = 'https://ggpool.org/';
-        this.apiServerAddress = 'http://127.0.0.1:8080/';
+        // For local dev api_server, make sure to use localhost for CORS and cookies to work.
+        this.apiServerAddress = 'http://localhost:8080/';
+        this.requestOptions = { withCredentials: true };
     }
   }
 
@@ -56,28 +59,34 @@ export class GGPoolApiService implements GGPoolApi {
    */
 
   postRegister(form: FormData): Observable<Object> {
-    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.register, form);
+    return this.http.post<Object>(
+        this.apiServerAddress + GGPoolApiEndpoint.register, form, this.requestOptions);
   }
 
   postResetPassword(form: FormData): Observable<Object> {
-    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.resetPassword, form);
+    return this.http.post<Object>(
+        this.apiServerAddress + GGPoolApiEndpoint.resetPassword, form, this.requestOptions);
   }
 
   postLogin(form: FormData): Observable<Object> {
-    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.login, form);
+    return this.http.post<Object>(
+        this.apiServerAddress + GGPoolApiEndpoint.login, form, this.requestOptions);
   }
 
   postLogout(): Observable<Object> {
-    return this.http.post<Object>(this.apiServerAddress + GGPoolApiEndpoint.logout, null);
+    return this.http.post<Object>(
+        this.apiServerAddress + GGPoolApiEndpoint.logout, null, this.requestOptions);
   }
 
   putAccountInfo(form: FormData): Observable<AccountInfo> {
-    return this.http.put<AccountInfo>(this.apiServerAddress + GGPoolApiEndpoint.accountInfo, form);
+    return this.http.put<AccountInfo>(
+        this.apiServerAddress + GGPoolApiEndpoint.accountInfo, form, this.requestOptions);
   }
 
   getAccountInfo(): Observable<AccountInfo> {
     // TODO: Figure out to cache this result and uncache it when putAccountInfo() is called.
-    return this.http.get<AccountInfo>(this.apiServerAddress + GGPoolApiEndpoint.accountInfo);
+    return this.http.get<AccountInfo>(
+        this.apiServerAddress + GGPoolApiEndpoint.accountInfo, this.requestOptions);
   }
 
   /*
