@@ -14,6 +14,7 @@ export interface AccountSettings {
   launcher_alias: string;
   discord_username: string;
   discord_verified: boolean;
+  enable_notify: boolean;
 }
 
 /*

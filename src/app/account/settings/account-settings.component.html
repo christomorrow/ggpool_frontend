@@ -51,10 +51,14 @@
                fullWidth
                fieldSize="large"
                [required]="false">
+        <div [ngSwitch]="accountService.accountInfo.settings.discord_verified">
+          <nb-icon *ngSwitchCase="true" icon="checkmark"></nb-icon>
+          <nb-icon *ngSwitchCase="false" icon="question-mark"></nb-icon>
+        </div>
       </div>
 
       <nb-toggle labelPosition="end"
-                 [(checked)]="accountService.accountInfo.settings.discord_verified">
+                 [(checked)]="accountService.accountInfo.settings.enable_notify">
         Notify me if harvester goes down
       </nb-toggle>
 
