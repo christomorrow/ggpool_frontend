@@ -17,11 +17,6 @@ import { AccountResetPasswordComponent } from '../reset-password/account-reset-p
 export class AccountSettingsComponent extends BaseComponent {
 
   settingsSub;
-  settingsForm: any = {
-    launcherAlias: '',
-    discordId: '',
-    discordNotify: false,
-  };
   submitSuccess: boolean = false;
   errorMessage: string = '';
 
