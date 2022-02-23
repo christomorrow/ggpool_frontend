@@ -16,7 +16,7 @@
         <input nbInput
                fullWidth
                fieldSize="large"
-               id="disabled-launcher-id"
+               name="disabled-launcher-id"
                [value]="accountService.accountInfo.launcher_id"
                disabled>
       </div>
@@ -26,7 +26,7 @@
         <input nbInput
                fullWidth
                fieldSize="large"
-               id="disabled-username"
+               name="disabled-username"
                [value]="accountService.accountInfo.username"
                disabled>
       </div>
@@ -37,7 +37,7 @@
                [(ngModel)]="accountService.accountInfo.settings.launcher_alias"
                fullWidth
                fieldSize="large"
-               id="launcher-alias"
+               name="launcher-alias"
                [value]="accountService.accountInfo.settings.launcher_alias">
       </div>
 
@@ -45,11 +45,9 @@
         <label class="label" for="input-discord-name">Discord Username:</label>
         <input nbInput
                [(ngModel)]="accountService.accountInfo.settings.discord_username"
-               #username="ngModel"
-               id="input-discord-name"
-               name="discord-id"
                fullWidth
                fieldSize="large"
+               name="input-discord-name"
                [required]="false">
         <div [ngSwitch]="accountService.accountInfo.settings.discord_verified">
           <nb-icon *ngSwitchCase="true" icon="checkmark"></nb-icon>
