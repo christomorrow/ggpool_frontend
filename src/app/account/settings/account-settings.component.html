@@ -42,12 +42,12 @@
       </div>
 
       <div class="form-control-group">
-        <label class="label" for="input-discord-name">Discord Username:</label>
+        <label class="label" for="discord-username">Discord Username:</label>
         <input nbInput
                [(ngModel)]="accountService.accountInfo.settings.discord_username"
                fullWidth
                fieldSize="large"
-               name="input-discord-name"
+               name="discord-username"
                [required]="false">
         <div [ngSwitch]="accountService.accountInfo.settings.discord_verified">
           <nb-icon *ngSwitchCase="true" icon="checkmark"></nb-icon>
