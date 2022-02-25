@@ -3,6 +3,10 @@
     [options]="option"
     [merge]="option"
     class="echart"
-    (chartInit)="onChartInit($event)">
+    (chartInit)="onChartInit($event)"
+    [ngClass]="{
+       'full-view': isFullView
+    }"
+    >
   </div>
 </div>

@@ -5,7 +5,7 @@ import { take } from 'rxjs/operators';
 
 import { BaseComponent } from '../base/base.component';
 import { GGPoolApiService } from './ggpool-api.service';
-import { AccountInfo } from '../data/ggpool-api-types';
+import { AccountInfo } from '../data/ggpool-api-account-types';
 
 @Injectable()
 export class GGPoolAccountService extends BaseComponent {
@@ -19,21 +19,7 @@ export class GGPoolAccountService extends BaseComponent {
   constructor(private apiService: GGPoolApiService,
               private router: Router) {
     super();
-    this.reloadAccountInfo();
-  }
 
-  isAuthenticated(): boolean {
-    return this.accountInfo != null;
-  }
-
-  isRegistered(): boolean {
-    return this.isAuthenticated() && this.accountInfo.username !== null && this.accountInfo.username !== '';
-  }
-
-  reloadAccountInfo(): void {
-    if (this.accountInfoSub != null) {
-      this.accountInfoSub.unsubscribe();
-    }
     this.accountInfoSub = this.apiService.getAccountInfo()
       .subscribe((accountInfo: AccountInfo) => {
         this.accountInfo = accountInfo;
@@ -45,6 +31,18 @@ export class GGPoolAccountService extends BaseComponent {
           this.role.next('guest');
         }
       });
+  }
+
+  isAuthenticated(): boolean {
+    return this.accountInfo != null;
+  }
+
+  isRegistered(): boolean {
+    return this.isAuthenticated() && this.accountInfo.username !== null && this.accountInfo.username !== '';
+  }
+
+  reloadAccountInfo() {
+    this.apiService.accountInfoSub.next();
   }
 
   logout(): void {

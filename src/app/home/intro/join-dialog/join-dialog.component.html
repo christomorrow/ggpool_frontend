@@ -1,5 +1,8 @@
 <nb-card>
-  <nb-card-header>Join GG Pool</nb-card-header>
+  <nb-card-header>
+    Join GG Pool
+    <nb-icon icon="close-outline" class="close-icon" (click)="dismiss()"></nb-icon>
+  </nb-card-header>
   <nb-card-body>
       <h6>Step 1: Install the Chia client.</h6>
       Download the Chia client at official website:
@@ -35,6 +38,6 @@
       </p>
   </nb-card-body>
   <nb-card-footer>
-    <button (click)="dismiss()" nbbutton="" matripple="" class="mat-ripple appearance-filled size-medium shape-rectangle status-basic nb-transition">Close</button>
+    <button nbButton (click)="dismiss()" status="basic" outline>Close</button>
   </nb-card-footer>
 </nb-card>

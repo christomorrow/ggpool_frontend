@@ -1,409 +1,81 @@
-import { Component, OnInit, OnChanges } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, OnInit, OnChanges, ViewChild, ViewContainerRef,
+        ComponentFactoryResolver, AfterViewInit } from '@angular/core';
+import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
+
 import { NbThemeService } from '@nebular/theme';
 import { LocalDataSource } from 'ng2-smart-table';
-import { delay } from 'rxjs/operators';
+import { delay, filter } from 'rxjs/operators';
 
 import { Utils } from '../../../../@core/utils/utils';
 import { BaseComponent } from '../../../../@core/base/base.component';
 import { Netspace, BlockReward, FarmerInfo, PlotSize, Harvester } from '../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 
-import { HarvesterPartialSparklineComponent } from './partial-sparkline/harvester-partial-sparkline.component';
-import { HarvesterSpaceSparklineComponent } from './space-sparkline/harvester-space-sparkline.component';
-import { TextLiveCellComponent } from './text-live-cell/text-live-cell.component';
+import { DetailedHarvesterComponent } from './detailed-harvester/detailed-harvester.component';
+import { OverviewHarvesterComponent } from './overview-harvester/overview-harvester.component';
 
 
 @Component({
   selector: 'ngx-farmer-info-public-harvesters',
-  styleUrls: ['./tab-harvesters.component.scss'],
   templateUrl: './tab-harvesters.component.html',
 })
-export class TabHarvestersComponent extends BaseComponent implements OnInit, OnChanges {
+export class TabHarvestersComponent extends BaseComponent implements OnInit, AfterViewInit {
 
-  source: LocalDataSource = new LocalDataSource();
-  echartsInstance: any;
-  option: any;
-  chartLegend: { iconColor: string; title: string }[];
-  harvesters: Harvester[];
-  aggregateSpaceChartSub;
-  harvesterChartSub;
+  @ViewChild('dynamicComponent', { read: ViewContainerRef }) myRef;
+  harvesterId: string;
+  rendered: boolean = false;
+  public currentView: string = '';
 
   constructor(private themeService: NbThemeService,
               private apiService: GGPoolApiService,
-              private activatedRoute: ActivatedRoute) {
+              private router: Router,
+              private activatedRoute: ActivatedRoute,
+              private componentFactoryResolver: ComponentFactoryResolver) {
     super();
-  }
-
-  onChartInit(echarts) {
-    this.echartsInstance = echarts;
-  }
-
-  ngOnChanges(): void {
-    if (this.option) {
-      this.option = { ...this.option };
-    }
-  }
-
-  ngOnInit(): void {
-    this.themeService.getJsTheme()
-      // Add tiny delay to fix chart loading flakiness.
-      // TODO: Investigate a proper fix.
-      .pipe(
-        delay(100),
-      )
-      .subscribe(theme => {
-        const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
-        const queryParams = { launcher_id: launcherId.replace(/^(0x)/, '') };
-        const eTheme: any = theme.variables.poolNetspace;
-
-        this.setOptions(eTheme);
-
-        this.aggregateSpaceChartSub = this.apiService.getAggregateSpaceChart(queryParams)
-         .subscribe((aggregateSpaceByTimeSlot) => {
-            this.loadEstimatedSpaceChart(eTheme, aggregateSpaceByTimeSlot);
-          });
-
-        // Only load table data if harvester row has changed, otherwise indivial cell will refresh
-        // its own data and view.
-        this.harvesterChartSub = this.apiService.getHarvesterTable(queryParams)
-          .subscribe((harvesters: Harvester[]) => {
-            if (this.harvesterChanged(harvesters)) {
-              for (const value of harvesters.values()) {
-                // Injects harvester data observer to individual cell can subscribe to.
-                value.api_service_observer = this.apiService.getHarvesterTable(queryParams);
-              }
-              this.source.load(harvesters);
-              this.harvesters = harvesters;
-            }
-          });
-      });
-  }
-
-  harvesterChanged(harvesters) {
-    if (this.harvesters === undefined) {
-      return true;
-    }
-    const aKeys = this.harvesters.keys();
-    const bKeys = harvesters.keys();
-    return JSON.stringify(aKeys) !== JSON.stringify(bKeys);
-  }
-
-  /*
-   * TODO: Determine if we need to pass in the `theme` to both load functions. I believe we do
-   * eventually need it if we want to cleanly incorpporate Nebular's theming mechanism.
-   */
-
-  loadEstimatedSpaceChart(eTheme, aggregateSpaceByTimeSlot) {
-    // Now grab the aggregate space of each time in the same order as the reordered
-    // time slots.
-    const estSpace: number[] = [];
-    for (const value of aggregateSpaceByTimeSlot.values()) {
-      if ('estSpace' in value) {
-        estSpace.push(Utils.roundPrecision(value['estSpace'], 3));
-      }
-    }
-
-    const estAvgSpace: number[] = Utils.getAverageSeries(estSpace);
-
-    const yAxisEstSpace = this.getChartSeriesEstSpace(eTheme, estSpace);
-    const yAxisEstAvgSpace = this.getChartSeriesEstAvgSpace(eTheme, estAvgSpace);
-
-    /*
-     * TODO: Clean up how we separately hardcode the `iconColor` here and also
-     * grab the same value in the above `getChartSeriesXXX` functions.
-     */
-
-    this.chartLegend = [
-      {
-        title: 'Space (TiB)',
-        iconColor: eTheme.secondLineGradFrom,
-      },
-      {
-        title: 'Average Space (TiB)',
-        iconColor: eTheme.thirdLineGradFrom,
-      },
-    ];
-    const xAxisSeries = [...aggregateSpaceByTimeSlot.keys()].map(function(element) {
-      return element.replace(/^\d+:/g, '');
+    router.events.pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        this.harvesterId = activatedRoute.snapshot.queryParams.harvester;
+        if (this.harvesterId && this.rendered) {
+          this.loadHarvesterDetail();
+        }
     });
-    this.option.xAxis.data = xAxisSeries;
-    this.option.series = [yAxisEstSpace, yAxisEstAvgSpace];
-    this.option = { ...this.option };
   }
 
-  setOptions(eTheme) {
-    this.option = {
-      renderer: 'svg',
-      grid: {
-        left: 60,
-        top: 20,
-        right: 20,
-        bottom: 50,
-      },
-      // TODO: Figure out why using the theme fields below don't work. For now we have
-      // hardcoded the colors.
-      // color: [eTheme.secondLineGradForm, eTheme.thirdLineGradForm],
-      color: ['#3366ff', '#00d68f'],
-      tooltip: {
-        trigger: 'axis',
-        position: function (pos, params, dom, rect, size) {
-          // Tooltip will be fixed on the right if mouse hovering on the left,
-          // and on the left if hovering on the right.
-          const obj = { top: 60 };
-          obj[['left', 'right'][+(pos[0] < size.viewSize[0] / 2)]] = '20%';
-          return obj;
-        },
-        axisPointer: {
-          type: 'cross',
-          lineStyle: {
-            color: eTheme.tooltipLineColor,
-            width: eTheme.tooltipLineWidth,
-          },
-        },
-        textStyle: {
-          color: eTheme.tooltipTextColor,
-          fontSize: eTheme.tooltipFontSize,
-          fontWeight: eTheme.tooltipFontWeight,
-        },
-        backgroundColor: eTheme.tooltipBg,
-        borderColor: eTheme.tooltipBorderColor,
-        borderWidth: 1,
-        extraCssText: eTheme.tooltipExtraCss,
-      },
-      xAxis: {
-        type: 'category',
-        boundaryGap: false,
-        offset: 5,
-        data: [],
-        axisTick: {
-          show: false,
-        },
-        axisLabel: {
-          color: eTheme.axisTextColor,
-          fontSize: eTheme.axisFontSize,
-          interval: (window.innerWidth > 480) ? 17 : 25, // Display x-label once per 3 hours
-        },
-        axisLine: {
-          lineStyle: {
-            color: eTheme.axisLineColor,
-            width: '2',
-          },
-        },
-      },
-      yAxis: {
-        type: 'value',
-        boundaryGap: false,
-        axisLine: {
-          lineStyle: {
-            color: eTheme.axisLineColor,
-            width: '1',
-          },
-        },
-        axisLabel: {
-          color: eTheme.axisTextColor,
-          fontSize: eTheme.axisFontSize,
-        },
-        axisTick: {
-          show: false,
-        },
-        splitLine: {
+  ngAfterViewInit() {
+    this.rendered = true;
+    if (this.harvesterId) {
+      this.loadHarvesterDetail();
+    } else {
+      this.loadHarvesterOverview();
+    }
+  }
 
-          lineStyle: {
-            color: eTheme.yAxisSplitLine,
-            width: '1',
-          },
-        },
+  loadHarvesterOverview() {
+    if (this.currentView === 'overview') {
+      return;
+    }
+    this.myRef.clear();
+    const childComponent = this.componentFactoryResolver.resolveComponentFactory(OverviewHarvesterComponent);
+    const ref = this.myRef.createComponent(childComponent);
+    ref.changeDetectorRef.detectChanges();
+    this.currentView = 'overview';
+  }
+
+  loadHarvesterDetail() {
+    if (this.currentView === 'detail') {
+      return;
+    }
+    this.myRef.clear();
+    const childComponent = this.componentFactoryResolver.resolveComponentFactory(DetailedHarvesterComponent);
+    const componentRef = this.myRef.createComponent(childComponent);
+    componentRef.instance.data = {
+      harvester_id: this.harvesterId,
+      harvester: {
+        alias: '',
       },
-      series: [
-      ],
     };
+    componentRef.changeDetectorRef.detectChanges();
+    this.currentView = 'detail';
   }
 
-  getChartSeriesEstSpace(eTheme, data) {
-    return {
-      name: 'Estimated Space (TiB)',
-      type: 'line',
-      smooth: true,
-      symbolSize: 20,
-      itemStyle: {
-        normal: {
-          opacity: 0,
-        },
-        emphasis: {
-          color: '#ffffff',
-          borderColor: eTheme.itemBorderColor,
-          borderWidth: 2,
-          opacity: 1,
-        },
-      },
-      lineStyle: {
-        normal: {
-          width: eTheme.lineWidth,
-          type: eTheme.lineStyle,
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
-            offset: 0,
-            color: eTheme.secondLineGradFrom,
-          }, {
-            offset: 1,
-            color: eTheme.secondLineGradTo,
-          }]),
-        },
-      },
-      areaStyle: {
-        normal: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
-            offset: 0,
-            color: eTheme.secondAreaGradFrom,
-          }, {
-            offset: 1,
-            color: eTheme.secondAreaGradTo,
-          }]),
-        },
-      },
-      data: data,
-    };
-  }
-
-  getChartSeriesEstAvgSpace(eTheme, data) {
-    return {
-      name: 'Average Space (TiB)',
-      type: 'line',
-      smooth: true,
-      symbolSize: 20,
-      itemStyle: {
-        normal: {
-          opacity: 0,
-        },
-        emphasis: {
-          color: '#ffffff',
-          borderColor: eTheme.itemBorderColor,
-          borderWidth: 2,
-          opacity: 1,
-        },
-      },
-      lineStyle: {
-        normal: {
-          width: eTheme.lineWidth,
-          type: eTheme.lineStyle,
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
-            offset: 0,
-            color: eTheme.thirdLineGradFrom,
-          }, {
-            offset: 1,
-            color: eTheme.thirdLineGradTo,
-          }]),
-        },
-      },
-      areaStyle: {
-        normal: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
-            offset: 0,
-            color: eTheme.thirdAreaGradFrom,
-          }, {
-            offset: 1,
-            color: eTheme.thirdAreaGradTo,
-          }]),
-        },
-      },
-      data: data,
-    };
-  }
-
-  tableSettings = {
-    hideSubHeader: true,
-    actions: {
-      add: false,
-      edit: false,
-      delete: false,
-    },
-    pager : {
-      display: false,
-    },
-    // 'filter' and 'sort' are column attributes defined in `ng2-smart-table`.
-    columns: {
-      alias: {
-        title: 'Harvester',
-        type: 'text',
-        filter: false,
-        sort: false,
-      },
-      plot_size: {
-        title: 'Space',
-        type: 'custom',
-        filter: false,
-        sort: false,
-        renderComponent: TextLiveCellComponent,
-        onComponentInitFunction(instance) {
-          instance.dataKey = 'plot_size';
-          instance.valuePrepareFunction = (value) => {
-            instance.renderValue = Utils.formatTebibyte(value, 3).join (' ');
-          };
-        },
-      },
-      last_seen: {
-        title: 'Last Seen',
-        type: 'custom',
-        filter: false,
-        sort: false,
-        renderComponent: TextLiveCellComponent,
-        onComponentInitFunction(instance) {
-          instance.dataKey = 'last_seen';
-          instance.valuePrepareFunction = (value) => {
-            // TODO: We can probably make this more efficient by not creating a new
-            // Date object for the current date each time.
-            const currentDate: Date = new Date();
-            const lastSeenDate: Date = new Date(value);
-            const msDiff: number = currentDate.getTime() - lastSeenDate.getTime();
-            const secDiff: number = Math.floor(msDiff / 1000);
-            const minDiff: number = secDiff / 60;
-            const hourDiff: number = minDiff / 60;
-            const dayDiff: number = hourDiff / 24;
-            if (dayDiff >= 1) {
-              instance.renderValue = `${Math.floor(dayDiff)}d`;
-            } else if (hourDiff >= 1) {
-              instance.renderValue = `${Math.floor(hourDiff)}h`;
-            } else if (minDiff >= 1) {
-              instance.renderValue = `${Math.floor(minDiff)}m`;
-            } else if (secDiff >= 1) {
-              instance.renderValue = `${Math.floor(secDiff)}s`;
-            } else {
-              instance.renderValue = `1s`;
-            }
-            if (hourDiff > 1) {
-              instance.styleClass = 'alert';
-              instance.tooltipContent = 'This harvester has not send in partial recently.';
-            } else {
-              instance.styleClass = '';
-            }
-          };
-        },
-      },
-      plot_sizes: {
-        title: 'Space Overview',
-        type: 'custom',
-        filter: false,
-        sort: false,
-        renderComponent: HarvesterSpaceSparklineComponent,
-      },
-      partials: {
-        title: 'Points Overview',
-        type: 'custom',
-        filter: false,
-        sort: false,
-        renderComponent: HarvesterPartialSparklineComponent,
-      },
-      partial_percent: {
-        title: 'Valid',
-        type: 'custom',
-        filter: false,
-        sort: false,
-        renderComponent: TextLiveCellComponent,
-        onComponentInitFunction(instance) {
-          instance.dataKey = 'partial_percent';
-          instance.showTooltip = true;
-        },
-      },
-    },
-  };
 }

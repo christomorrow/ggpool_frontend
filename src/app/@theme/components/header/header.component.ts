@@ -13,7 +13,8 @@ import { Router, NavigationEnd } from '@angular/router';
 import { NoticeBoxComponent } from '../notice-box/notice-box.component';
 import { GGPoolAccountService } from '../../../@core/service/ggpool-account.service';
 import { GGPoolApiService } from '../../../@core/service/ggpool-api.service';
-import { GlobalInfo, AccountInfo, Notice } from '../../../@core/data/ggpool-api-types';
+import { GlobalInfo, Notice } from '../../../@core/data/ggpool-api-types';
+import { AccountInfo } from '../../../@core/data/ggpool-api-account-types';
 import { BaseComponent } from '../../../@core/base/base.component';
 import { AccountRegisterComponent } from '../../../account/register/account-register.component';
 import { AccountLoginComponent } from '../../../account/login/account-login.component';
@@ -120,11 +121,11 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
 
     this.accountMenuClickSub = this.menuService.onItemClick().subscribe((event) => {
       if (event.item.title === 'Settings') {
-        this.dialogService.open(AccountSettingsComponent);
+        this.dialogService.open(AccountSettingsComponent, {closeOnBackdropClick: false});
       } else if (event.item.title === 'Log out') {
         this.accountService.logout();
       } else if (event.item.title === 'Register') {
-        this.dialogService.open(AccountRegisterComponent);
+        this.dialogService.open(AccountRegisterComponent, {closeOnBackdropClick: false});
       }
     });
 
@@ -163,7 +164,7 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
   }
 
   openLoginDialog() {
-    this.dialogService.open(AccountLoginComponent);
+    this.dialogService.open(AccountLoginComponent, {closeOnBackdropClick: false});
   }
 
   ngOnDestroy() {

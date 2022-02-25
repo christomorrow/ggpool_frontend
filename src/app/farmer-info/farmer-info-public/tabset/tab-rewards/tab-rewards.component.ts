@@ -5,7 +5,7 @@ import { LocalDataSource } from 'ng2-smart-table';
 import { takeWhile } from 'rxjs/operators';
 
 import { BaseComponent } from '../../../../@core/base/base.component';
-import { Netspace, BlockReward, FarmerInfo } from '../../../../@core/data/ggpool-api-types';
+import { Netspace, BlockReward, FarmerInfo, Earning } from '../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 import { LinkedTableCellComponent } from '../../../../common/table/linked-table-cell.component';
 
@@ -17,10 +17,15 @@ import { LinkedTableCellComponent } from '../../../../common/table/linked-table-
 export class TabRewardsComponent extends BaseComponent implements OnInit, OnChanges {
 
   source: LocalDataSource = new LocalDataSource();
-  echartsInstance: any;
-  option: any;
-  chartLegend: { iconColor: string; title: string }[];
   farmerInfoSub;
+
+  blockRewardEchartsInstance: any;
+  blockRewardOption: any;
+  blockRewardChartLegend: { iconColor: string; title: string }[];
+
+  dailyRewardEchartsInstance: any;
+  dailyRewardOption: any;
+  dailyRewardChartLegend: { iconColor: string; title: string }[];
 
   constructor(private themeService: NbThemeService,
               private apiService: GGPoolApiService,
@@ -28,14 +33,12 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
     super();
   }
 
-  onChartInit(echarts) {
-    this.echartsInstance = echarts;
+  onBlockRewardChartInit(echarts) {
+    this.blockRewardEchartsInstance = echarts;
   }
 
-  ngOnChanges(): void {
-    if (this.option) {
-      this.option = { ...this.option };
-    }
+  onDailyRewardChartInit(echarts) {
+    this.dailyRewardEchartsInstance = echarts;
   }
 
   ngOnInit(): void {
@@ -45,42 +48,80 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
         const queryParams = { launcher_id: launcherId };
         const eTheme: any = theme.variables.poolNetspace;
 
-        this.setOptions(eTheme);
+        this.setDailyRewardOptions(eTheme);
+        this.setBlockRewardOptions(eTheme);
 
         this.farmerInfoSub = this.apiService.getFarmerInfo(queryParams)
           .subscribe((farmerInfo: FarmerInfo) => {
+            this.loadDailyRewardChart(eTheme, { ...farmerInfo });
             this.loadLastFiftyBlockRewardsChart(eTheme, { ...farmerInfo });
             this.loadBlockRewardsTable(eTheme, { ...farmerInfo });
           });
       });
   }
 
+  ngOnChanges(): void {
+    if (this.blockRewardOption) {
+      this.blockRewardOption = { ...this.blockRewardOption };
+    }
+    if (this.dailyRewardOption) {
+      this.dailyRewardOption = { ...this.dailyRewardOption };
+    }
+  }
+
+  loadDailyRewardChart(eTheme, farmerInfo: FarmerInfo) {
+    const chartData = farmerInfo.earnings.reduce((accumulator, earning: Earning) => {
+      const yearMonthDay = new Date(earning.date).toLocaleDateString();
+      accumulator['date'].push(yearMonthDay);
+      accumulator['daily'].push(earning.daily);
+      accumulator['average'].push(earning.average);
+      return accumulator;
+    }, { 'daily': [], 'average': [] , 'date': [] });
+
+    const dailySeries = this.getDailyRewardChartSeries(eTheme, chartData['daily']);
+    const averageSeries = this.getAverageDailyRewardChartSeries(eTheme, chartData['average']);
+
+    // Note: fourthLineGradForm is also used inside `getChartSeries()`.
+    // TODO: We should clean up these variable names.
+    this.dailyRewardChartLegend = [
+      {
+        title: 'Daily Rewards',
+        iconColor: eTheme.secondLineGradFrom,
+      },
+      {
+        title: 'Daily Average Rewards',
+        iconColor: eTheme.thirdLineGradFrom,
+      },
+    ];
+    this.dailyRewardOption.xAxis.data = chartData['date'];
+    this.dailyRewardOption.series = [dailySeries, averageSeries];
+    this.dailyRewardOption = { ...this.dailyRewardOption };
+  }
+
   /*
    * TODO: Determine if we need to pass in the `theme` to both load functions. I believe we do
    * eventually need it if we want to cleanly incorpporate Nebular's theming mechanism.
    */
-
   loadLastFiftyBlockRewardsChart(eTheme, farmerInfo: FarmerInfo) {
-
     const chartData = farmerInfo.block_rewards.reduce((accumulator, reward: BlockReward) => {
       accumulator['blockNum'].push(reward.block);
       accumulator['sharePercent'].push(reward.share);
       return accumulator;
     }, { 'blockNum': [], 'sharePercent': [] });
 
-    const series = this.getChartSeries(eTheme, chartData['sharePercent']);
+    const series = this.getBlockRewardChartSeries(eTheme, chartData['sharePercent']);
 
     // Note: fourthLineGradForm is also used inside `getChartSeries()`.
     // TODO: We should clean up these variable names.
-    this.chartLegend = [
+    this.blockRewardChartLegend = [
       {
         title: 'Your Share %',
         iconColor: eTheme.fourthLineGradFrom,
       },
     ];
-    this.option.xAxis.data = chartData['blockNum'];
-    this.option.series = [series];
-    this.option = { ...this.option };
+    this.blockRewardOption.xAxis.data = chartData['blockNum'];
+    this.blockRewardOption.series = [series];
+    this.blockRewardOption = { ...this.blockRewardOption };
   }
 
   loadBlockRewardsTable(eTheme, farmerInfo: FarmerInfo) {
@@ -101,8 +142,179 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
     this.source.load(block_rewards);
   }
 
-  setOptions(eTheme) {
-    this.option = {
+  setDailyRewardOptions(eTheme) {
+    this.dailyRewardOption = {
+      renderer: 'svg',
+      grid: {
+        left: 40,
+        top: 20,
+        right: 20,
+        bottom: 50,
+      },
+      tooltip: {
+        trigger: 'axis',
+        confine: true,
+        axisPointer: {
+          type: 'cross',
+          lineStyle: {
+            color: eTheme.tooltipLineColor,
+            width: eTheme.tooltipLineWidth,
+          },
+        },
+        textStyle: {
+          color: eTheme.tooltipTextColor,
+          fontSize: eTheme.tooltipFontSize,
+          fontWeight: eTheme.tooltipFontWeight,
+        },
+        backgroundColor: eTheme.tooltipBg,
+        borderColor: eTheme.tooltipBorderColor,
+        borderWidth: 1,
+        extraCssText: eTheme.tooltipExtraCss,
+      },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        offset: 5,
+        data: [],
+        axisTick: {
+          show: false,
+        },
+        axisLabel: {
+          color: eTheme.axisTextColor,
+          fontSize: eTheme.axisFontSize,
+          interval: 4, // Skip displaying 4 x-labels each time
+        },
+        axisLine: {
+          lineStyle: {
+            color: eTheme.axisLineColor,
+            width: '2',
+          },
+        },
+      },
+      yAxis: {
+        type: 'value',
+        boundaryGap: false,
+        axisLine: {
+          lineStyle: {
+            color: eTheme.axisLineColor,
+            width: '1',
+          },
+        },
+        axisLabel: {
+          color: eTheme.axisTextColor,
+          fontSize: eTheme.axisFontSize,
+        },
+        axisTick: {
+          show: false,
+        },
+        splitLine: {
+
+          lineStyle: {
+            color: eTheme.yAxisSplitLine,
+            width: '1',
+          },
+        },
+      },
+      series: [
+      ],
+    };
+  }
+
+
+  getDailyRewardChartSeries(eTheme, data) {
+    return {
+      name: 'Daily Reward',
+      type: 'line',
+      smooth: true,
+      symbolSize: 20,
+      color: ['#3366ff'],  // This sets the tooltip legend colors
+      itemStyle: {
+        normal: {
+          opacity: 0,
+        },
+        emphasis: {
+          color: '#3366ff',  // Does nothing.
+          borderColor: eTheme.itemBorderColor,
+          borderWidth: 2,
+          opacity: 1,
+        },
+      },
+      lineStyle: {
+        normal: {
+          width: eTheme.lineWidth,
+          type: eTheme.lineStyle,
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+            offset: 0,
+            color: eTheme.secondLineGradFrom,
+          }, {
+            offset: 1,
+            color: eTheme.secondLineGradTo,
+          }]),
+        },
+      },
+      areaStyle: {
+        normal: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+            offset: 0,
+            color: eTheme.secondAreaGradFrom,
+          }, {
+            offset: 1,
+            color: eTheme.secondAreaGradTo,
+          }]),
+        },
+      },
+      data: data,
+    };
+  }
+
+  getAverageDailyRewardChartSeries(eTheme, data) {
+    return {
+      name: 'Daily Average Reward',
+      type: 'line',
+      smooth: true,
+      symbolSize: 20,
+      color: ['#00d68f'],  // This sets the tooltip legend colors
+      itemStyle: {
+        normal: {
+          opacity: 0,
+        },
+        emphasis: {
+          color: '#00d68f',  // Does nothing.
+          borderColor: eTheme.itemBorderColor,
+          borderWidth: 2,
+          opacity: 1,
+        },
+      },
+      lineStyle: {
+        normal: {
+          width: eTheme.lineWidth,
+          type: eTheme.lineStyle,
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+            offset: 0,
+            color: eTheme.thirdLineGradFrom,
+          }, {
+            offset: 1,
+            color: eTheme.thirdLineGradTo,
+          }]),
+        },
+      },
+      areaStyle: {
+        normal: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+            offset: 0,
+            color: eTheme.thirdAreaGradFrom,
+          }, {
+            offset: 1,
+            color: eTheme.thirdAreaGradTo,
+          }]),
+        },
+      },
+      data: data,
+    };
+  }
+
+  setBlockRewardOptions(eTheme) {
+    this.blockRewardOption = {
       renderer: 'svg',
       grid: {
         left: 40,
@@ -182,7 +394,7 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
     };
   }
 
-  getChartSeries(eTheme, data) {
+  getBlockRewardChartSeries(eTheme, data) {
     return {
       name: 'Your Share %',
       type: 'line',

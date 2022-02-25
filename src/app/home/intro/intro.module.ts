@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 
-import { NbDialogModule, NbCardModule, NbIconModule } from '@nebular/theme';
+import { NbDialogModule, NbCardModule, NbIconModule, NbButtonModule } from '@nebular/theme';
 import {ClipboardModule} from '@angular/cdk/clipboard';
 
 import { JoinDialogComponent } from './join-dialog/join-dialog.component';
@@ -10,6 +10,7 @@ import { IonicModule } from '@ionic/angular';
 @NgModule({
   imports: [
     NbCardModule,
+    NbButtonModule,
     NbDialogModule.forChild(),
     IonicModule.forRoot(),
     NbIconModule,

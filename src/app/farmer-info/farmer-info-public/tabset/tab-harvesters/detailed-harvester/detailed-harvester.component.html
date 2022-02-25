@@ -1,0 +1,16 @@
+<div class="harvester-top-bar">
+  <a [cdkCopyToClipboard]="data.harvester.alias" class="click-copy-clipboard">
+    {{ harvester ? harvester.setting.name : data.harvester.alias }}
+    <nb-icon icon="copy-outline"
+    [options]="{ animation: { type: 'zoom' } }" nbTooltip="Copy harvester ID"></nb-icon>
+  </a>
+
+  <span nbTooltip="Must be logged in to configure harvester."
+        [nbTooltipTrigger]="account.isAuthenticated() ? 'noop' : 'hover'">
+    <button nbButton ghost class="harvester-config-button" (click)="open()"
+      [disabled]="!account.isAuthenticated()">
+      <nb-icon icon="settings-2-outline"></nb-icon>
+    </button>
+  </span>
+</div>
+<ngx-harvester-partial-sparkline [rowData]="data.harvester" [isFullView]="true"></ngx-harvester-partial-sparkline>

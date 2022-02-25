@@ -1,0 +1,14 @@
+@import '../../../../../@theme/styles/themes';
+@import '~@nebular/theme/styles/global/breakpoints';
+
+@include nb-install-component() {
+
+ .harvester-top-bar {
+   padding: 5px;
+   display: flex;
+   justify-content: space-between;
+   width: 100%;
+   align-items: center;
+ }
+
+}

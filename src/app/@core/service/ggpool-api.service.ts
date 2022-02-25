@@ -1,14 +1,16 @@
 import { Injectable, isDevMode } from '@angular/core';
 import { Params } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, combineLatest, interval, EMPTY} from 'rxjs';
+import { Observable, BehaviorSubject, combineLatest, interval, EMPTY } from 'rxjs';
 import { shareReplay, switchMap, startWith, map, catchError } from 'rxjs/operators';
 import { HeaderComponent } from '../../@theme/components/header/header.component';
 
 import {
-  GGPoolApi, GlobalInfo, PoolInfo, FarmerInfo, AccountInfo, FarmedBlock, Leaderboard, Leader, Netspace,
+  GGPoolApi, GlobalInfo, PoolInfo, FarmerInfo, FarmedBlock, Leaderboard, Leader, Netspace,
   TotalFarmedBlock, BlockReward, Harvester, PlotSize, Partial, FoundBlock, Payout, Discount,
 } from '../data/ggpool-api-types';
+import { AccountInfo } from '../data/ggpool-api-account-types';
+
 import { Utils } from '../utils/utils';
 
 export class GGPoolApiEndpoint {
@@ -26,7 +28,7 @@ export class GGPoolApiEndpoint {
 @Injectable()
 export class GGPoolApiService implements GGPoolApi {
 
-  accountInfo: Observable<AccountInfo>;
+  public accountInfo: Observable<AccountInfo>;
   globalInfo: Observable<GlobalInfo>;
   poolInfo: Observable<PoolInfo>;
   farmerInfo: { [key: string]: Observable<FarmerInfo> } = {};
@@ -44,6 +46,7 @@ export class GGPoolApiService implements GGPoolApi {
   private readonly autoRefresh = HeaderComponent.getRefreshInterval().pipe(
     switchMap(val => interval(val).pipe(startWith(0))));
   private readonly refreshToken = new BehaviorSubject(undefined);
+  public accountInfoSub = new BehaviorSubject<void>(undefined);
 
   constructor(private http: HttpClient) {
     if (isDevMode()) {
@@ -60,33 +63,44 @@ export class GGPoolApiService implements GGPoolApi {
 
   postRegister(form: FormData): Observable<Object> {
     return this.http.post<Object>(
-        this.apiServerAddress + GGPoolApiEndpoint.register, form, this.requestOptions);
+        this.apiServerAddress + GGPoolApiEndpoint.register, form, this.requestOptions)
+          .pipe(catchError(err => EMPTY ));
   }
 
   postResetPassword(form: FormData): Observable<Object> {
     return this.http.post<Object>(
-        this.apiServerAddress + GGPoolApiEndpoint.resetPassword, form, this.requestOptions);
+        this.apiServerAddress + GGPoolApiEndpoint.resetPassword, form, this.requestOptions)
+          .pipe(catchError(err => EMPTY ));
   }
 
   postLogin(form: FormData): Observable<Object> {
     return this.http.post<Object>(
-        this.apiServerAddress + GGPoolApiEndpoint.login, form, this.requestOptions);
+        this.apiServerAddress + GGPoolApiEndpoint.login, form, this.requestOptions)
+          .pipe(catchError(err => EMPTY ));
   }
 
   postLogout(): Observable<Object> {
     return this.http.post<Object>(
-        this.apiServerAddress + GGPoolApiEndpoint.logout, null, this.requestOptions);
+        this.apiServerAddress + GGPoolApiEndpoint.logout, null, this.requestOptions)
+          .pipe(catchError(err => EMPTY ));
   }
 
   putAccountInfo(form: FormData): Observable<AccountInfo> {
     return this.http.put<AccountInfo>(
-        this.apiServerAddress + GGPoolApiEndpoint.accountInfo, form, this.requestOptions);
+        this.apiServerAddress + GGPoolApiEndpoint.accountInfo, form, this.requestOptions)
+          .pipe(catchError(err => EMPTY ));
   }
 
   getAccountInfo(): Observable<AccountInfo> {
-    // TODO: Figure out to cache this result and uncache it when putAccountInfo() is called.
-    return this.http.get<AccountInfo>(
-        this.apiServerAddress + GGPoolApiEndpoint.accountInfo, this.requestOptions);
+    if (!this.accountInfo) {
+      this.accountInfo = this.accountInfoSub.pipe(
+        switchMap(() => this.http.get<AccountInfo>(
+            this.apiServerAddress + GGPoolApiEndpoint.accountInfo, this.requestOptions)
+         .pipe(catchError(err => EMPTY ))),
+        shareReplay(1),
+      );
+    }
+    return this.accountInfo;
   }
 
   /*

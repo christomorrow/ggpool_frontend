@@ -1,0 +1,41 @@
+<nb-card>
+  <nb-card-header>
+    <div cdkFocusInitial class="title" tabindex="-1">Harvester Config</div>
+    <div class="buttons">
+      <button nbButton ghost (click)="cancel()" tabindex="-1">
+        <nb-icon icon="close-outline"></nb-icon>
+      </button>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+
+    <div class="form-control-group">
+      <label class="label" for="disabled-launcher-id">Harvester ID:</label>
+      <div class="fixed-form-field">
+          {{ harvester.id }}
+      </div>
+    </div>
+
+    <div class="form-control-group">
+      <label class="label" for="harvester-name">Harvester name:</label>
+      <input nbInput
+             [(ngModel)]="harvester.setting.name"
+             fullWidth
+             fieldSize="large"
+             id="harvester-name"
+             autocomplete="off"
+             [value]="harvester.setting.name">
+    </div>
+
+    <nb-toggle status="warning" labelPosition="end"
+               [(checked)]="harvester.setting.hide">Hide obsolete harvester</nb-toggle>
+
+  </nb-card-body>
+
+  <nb-card-footer>
+    <div class="commit-button">
+    <button nbButton (click)="cancel()" status="basic" outline>Cancel</button>
+    <button nbButton status="success" (click)="save()" outline>Save</button>
+    </div>
+  </nb-card-footer>
+</nb-card>

@@ -13,11 +13,12 @@ import { ViewCell } from 'ng2-smart-table';
   `,
   styles: [
     `
-      a {
+      a:link, a:visited {
         display: block;
         text-overflow: ellipsis;
         overflow: hidden;
         white-space: nowrap;
+        text-decoration: none;
       }
     `,
   ],

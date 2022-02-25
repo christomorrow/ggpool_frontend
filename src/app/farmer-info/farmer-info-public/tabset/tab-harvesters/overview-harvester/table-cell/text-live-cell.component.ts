@@ -5,17 +5,17 @@ This allow us to not use table source.load(...) which remove/add element and cau
 import { ViewCell } from 'ng2-smart-table';
 import { Component, OnInit, OnChanges, Input, ChangeDetectorRef } from '@angular/core';
 
-import { BaseComponent } from '../../../../../@core/base/base.component';
+import { BaseComponent } from '../../../../../../@core/base/base.component';
 
 
 @Component({
   selector: 'ngx-text-live-cell',
   template: `
     <div *ngIf='tooltipContent !== undefined'>
-        <span [nbTooltip]="tooltipContent" class="{{ styleClass }}">{{ renderValue }}</span>
+        <span [nbTooltip]="tooltipContent" class="{{ styleClass }}">{{ renderValue }} <small>{{ renderUnit }}</small></span>
     </div>
     <div *ngIf='tooltipContent === undefined'>
-        <span class="{{ styleClass }}">{{ renderValue }}</span>
+        <span class="{{ styleClass }}">{{ renderValue }} <small>{{ renderUnit }}</small></span>
     </div>
   `,
   styles: [
@@ -33,6 +33,7 @@ export class TextLiveCellComponent extends BaseComponent implements ViewCell, On
   @Input() rowData: any;
 
   renderValue: any;
+  renderUnit: string;
   valuePrepareFunction: any;
   dataKey: string;
   echartsInstance: any;

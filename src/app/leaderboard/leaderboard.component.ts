@@ -58,11 +58,12 @@ export class LeaderboardComponent extends BaseComponent implements OnInit {
       },
       size: {
         title: 'Plot Size',
-        type: 'text',
+        type: 'html',
         filter: false,
         sort: false,
         valuePrepareFunction: (value) => {
-          return Utils.formatTebibyte(value, 1).join (' ');
+          const spaces = Utils.formatTebibyte(value, 2);
+          return `<span>${spaces[0]} <small>${spaces[1]}</small></span>`;
         },
       },
       points: {

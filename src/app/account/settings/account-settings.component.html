@@ -1,24 +1,25 @@
 <nb-card>
-  <nb-card-header class="text-center">Settings</nb-card-header>
+  <nb-card-header>
+    <div cdkFocusInitial class="title" tabindex="-1">Settings</div>
+    <div class="buttons">
+      <button nbButton ghost (click)="close()" tabindex="-1">
+        <nb-icon icon="close-outline"></nb-icon>
+      </button>
+    </div>
+  </nb-card-header>
 
   <nb-card-body size="giant">
     <nb-alert *ngIf="errorMessage" outline="danger" role="alert">
       <p class="alert-title"><b>{{ errorMessage }}</b></p>
     </nb-alert>
 
-    <!-- The (click)="...; false" is a hack to prevent navigation to root route -->
-    <a class="page" href="#" (click)="openResetPasswordDialog(); false">Reset Password</a>
-
-    <form (ngSubmit)="saveSettings()" #form="ngForm" aria-labelledby="register-form">
+    <form #form="ngForm" aria-labelledby="register-form">
 
       <div class="form-control-group">
         <label class="label" for="disabled-launcher-id">Launcher ID:</label>
-        <input nbInput
-               fullWidth
-               fieldSize="large"
-               name="disabled-launcher-id"
-               [value]="accountService.accountInfo.launcher_id"
-               disabled>
+        <div class="fixed-form-field">
+            {{ accountService.accountInfo.launcher_id }}
+        </div>
       </div>
 
       <div class="form-control-group">
@@ -34,42 +35,48 @@
       <div class="form-control-group">
         <label class="label" for="launcher-alias">Launcher Alias:</label>
         <input nbInput
-               [(ngModel)]="accountService.accountInfo.settings.launcher_alias"
+               [(ngModel)]="accountService.accountInfo.setting.launcher_alias"
                fullWidth
                fieldSize="large"
                name="launcher-alias"
-               [value]="accountService.accountInfo.settings.launcher_alias">
+               [value]="accountService.accountInfo.setting.launcher_alias">
       </div>
 
       <div class="form-control-group">
         <label class="label" for="discord-username">Discord Username:</label>
-        <input nbInput
-               [(ngModel)]="accountService.accountInfo.settings.discord_username"
-               fullWidth
-               fieldSize="large"
-               name="discord-username"
-               [required]="false">
-        <div [ngSwitch]="accountService.accountInfo.settings.discord_verified">
-          <nb-icon *ngSwitchCase="true" icon="checkmark"></nb-icon>
-          <nb-icon *ngSwitchCase="false" icon="question-mark"></nb-icon>
-        </div>
+        <nb-form-field>
+          <nb-icon nbSuffix [hidden]="!accountService.accountInfo.setting.discord_verified"
+                   icon="checkmark-circle-outline" nbTooltip="Verified" status="success"></nb-icon>
+          <input nbInput
+                 [(ngModel)]="accountService.accountInfo.setting.discord_username"
+                 fullWidth
+                 fieldSize="large"
+                 name="discord-username"
+                 [required]="false">
+        </nb-form-field>
       </div>
 
       <nb-toggle labelPosition="end"
-                 [(checked)]="accountService.accountInfo.settings.enable_notify">
+                 [(checked)]="accountService.accountInfo.setting.enable_notify">
         Notify me if harvester goes down
       </nb-toggle>
 
-      <button nbButton
-        fullWidth
-        status="primary"
-        size="large"
-        [disabled]="submitSuccess || !form.valid"
-        [class.btn-pulse]="submitSuccess">
-        Save
-      </button>
-
     </form>
+
+    <!-- The (click)="...; false" is a hack to prevent navigation to root route -->
+    <div class="reset-pass">
+      <a href="#" (click)="openResetPasswordDialog(); false">Reset Password</a>
+    </div>
   </nb-card-body>
 
+  <nb-card-footer>
+    <div class="commit-button">
+      <button nbButton (click)="close()" status="basic" outline>Cancel</button>
+      <button nbButton status="success" outline
+        (click)="saveSettings()"
+        [disabled]="submitSuccess || !form.valid"
+        [class.btn-pulse]="submitSuccess">
+        Save</button>
+    </div>
+  </nb-card-footer>
 </nb-card>

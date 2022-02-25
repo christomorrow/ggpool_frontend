@@ -5,7 +5,7 @@ import { LocalDataSource } from 'ng2-smart-table';
 import { BaseComponent } from '../../@core/base/base.component';
 import { GGPoolApiService } from '../../@core/service/ggpool-api.service';
 import { GGPoolAccountService } from '../../@core/service/ggpool-account.service';
-import { AccountInfo } from '../../@core/data/ggpool-api-types';
+import { AccountInfo } from '../../@core/data/ggpool-api-account-types';
 
 @Component({
   selector: 'ngx-account-register', // This can be anything or removed

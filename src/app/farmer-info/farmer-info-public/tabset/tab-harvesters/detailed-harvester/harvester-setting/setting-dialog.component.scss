@@ -1,0 +1,27 @@
+@import '~bootstrap/scss/mixins/breakpoints';
+@import '~@nebular/theme/styles/global/breakpoints';
+@import '../../../../../../@theme/styles/themes';
+@import '../../../../../../@theme/styles/dialog';
+
+@include dialog;
+
+@include nb-install-component() {
+
+  @include media-breakpoint-down(sm) {
+    nb-card-body {
+      max-height: 480px;
+    }
+  }
+
+  @include media-breakpoint-down(lg) {
+    button {
+      padding: 0;
+    }
+  }
+
+  @include media-breakpoint-down(is) {
+    button {
+      padding: 0.75rem;
+    }
+  }
+}

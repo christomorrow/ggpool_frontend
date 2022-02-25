@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { NbDialogService } from '@nebular/theme';
+import { NbDialogService, NbDialogRef } from '@nebular/theme';
 import { LocalDataSource } from 'ng2-smart-table';
 
-import { AccountInfo } from '../../@core/data/ggpool-api-types';
+import { AccountInfo } from '../../@core/data/ggpool-api-account-types';
 import { GGPoolApiService } from '../../@core/service/ggpool-api.service';
 import { GGPoolAccountService } from '../../@core/service/ggpool-account.service';
 
@@ -22,6 +22,7 @@ export class AccountSettingsComponent extends BaseComponent {
 
   constructor(private apiService: GGPoolApiService,
               private dialogService: NbDialogService,
+              protected dialogRef: NbDialogRef<AccountSettingsComponent>,
               public accountService: GGPoolAccountService) {
     super();
   }
@@ -33,12 +34,13 @@ export class AccountSettingsComponent extends BaseComponent {
 
     const form: FormData = new FormData();
 
-    form.append('settings', JSON.stringify(this.accountService.accountInfo.settings));
+    form.append('setting', JSON.stringify(this.accountService.accountInfo.setting));
 
     this.settingsSub = this.apiService.putAccountInfo(form)
       .subscribe(successResp => {
         this.submitSuccess = true;
         this.accountService.reloadAccountInfo();
+        this.close();
       }, errorResp => {
         if (errorResp.error !== '') {
           this.errorMessage = errorResp.error;
@@ -49,6 +51,11 @@ export class AccountSettingsComponent extends BaseComponent {
   }
 
   openResetPasswordDialog(): void {
-    this.dialogService.open(AccountResetPasswordComponent);
+    this.close();
+    this.dialogService.open(AccountResetPasswordComponent, {closeOnBackdropClick: false});
+  }
+
+  close(): void {
+    this.dialogRef.close();
   }
 }

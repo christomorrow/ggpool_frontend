@@ -1,4 +1,4 @@
-@import '../../../../@theme/styles/themes';
+@import '../../../../../@theme/styles/themes';
 @import '~@nebular/theme/styles/global/breakpoints';
 
 @include nb-install-component() {
@@ -89,6 +89,21 @@
 
   ::ng-deep ng2-smart-table td {
     padding: 0 10px;
+  }
+
+  ::ng-deep ng2-smart-table td:nth-child(2) {
+    text-align: right;
+    width: 50px;
+  }
+
+  ::ng-deep ng2-smart-table td:nth-child(3) {
+    text-align: right;
+    width: 60px;
+  }
+
+  ::ng-deep ng2-smart-table td:nth-child(4) {
+    text-align: right;
+    width: 110px;
   }
 
   ::ng-deep ng2-smart-table {

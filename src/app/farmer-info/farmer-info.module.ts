@@ -7,10 +7,10 @@ import { FarmerInfoPublicModule } from './farmer-info-public/farmer-info-public.
 
 @NgModule({
   imports: [
+    ThemeModule,
     NbLayoutModule,
     NbCardModule,
     Ng2SmartTableModule,
-    ThemeModule,
     FarmerInfoPublicModule,
   ],
   declarations: [],

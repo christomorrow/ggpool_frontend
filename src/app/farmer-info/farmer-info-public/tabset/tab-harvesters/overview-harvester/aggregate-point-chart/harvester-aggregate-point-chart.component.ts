@@ -3,8 +3,8 @@ import { ActivatedRoute } from '@angular/router';
 import { NbThemeService } from '@nebular/theme';
 import { takeWhile } from 'rxjs/operators';
 
-import { BaseComponent } from '../../../../../@core/base/base.component';
-import { GGPoolApiService } from '../../../../../@core/service/ggpool-api.service';
+import { BaseComponent } from '../../../../../../@core/base/base.component';
+import { GGPoolApiService } from '../../../../../../@core/service/ggpool-api.service';
 
 @Component({
   selector: 'ngx-harvester-aggregate-point-chart',
@@ -99,13 +99,7 @@ export class HarvesterAggregatePointChartComponent extends BaseComponent impleme
       },
       tooltip: {
         trigger: 'axis',
-        position: function (pos, params, dom, rect, size) {
-          // Tooltip will be fixed on the right if mouse hovering on the left,
-          // and on the left if hovering on the right.
-          const obj = { top: 60 };
-          obj[['left', 'right'][+(pos[0] < size.viewSize[0] / 2)]] = '20%';
-          return obj;
-        },
+        confine: true,
         axisPointer: {
           type: 'cross',
           lineStyle: {

@@ -46,4 +46,12 @@
   .click-copy-clipboard {
     cursor: pointer;
   }
+
+  .close-icon {
+    float: right;
+    cursor: pointer;
+    filter: brightness(80%);
+  }
+
+  .close-icon:hover { filter: brightness(100%); }
 }

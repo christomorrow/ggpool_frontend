@@ -1,5 +1,21 @@
-<h3>Last 50 Block Shares</h3>
+<nb-card-header>
+  <h3>Last 30 Days Rewards</h3>
+  <div class="chart-header">
+    <ngx-legend-chart [legendItems]="dailyRewardChartLegend"></ngx-legend-chart>
+  </div>
+</nb-card-header>
+<nb-card-body>
+  <div class="chart-container">
+    <div echarts
+      [options]="dailyRewardOption"
+      [merge]="dailyRewardOption"
+      class="echart"
+      (chartInit)="onDailyRewardChartInit($event)">
+    </div>
+  </div>
+</nb-card-body>
 
+<h3>Last 50 Block Rewards</h3>
 <nb-card-body>
   <ng2-smart-table [settings]="tableSettings" [source]="source">
   </ng2-smart-table>
@@ -7,17 +23,16 @@
 
 <nb-card-header>
   <div class="chart-header">
-    <ngx-legend-chart [legendItems]="chartLegend"></ngx-legend-chart>
+    <ngx-legend-chart [legendItems]="blockRewardChartLegend"></ngx-legend-chart>
   </div>
 </nb-card-header>
-
 <nb-card-body>
   <div class="chart-container">
     <div echarts
-      [options]="option"
-      [merge]="option"
+      [options]="blockRewardOption"
+      [merge]="blockRewardOption"
       class="echart"
-      (chartInit)="onChartInit($event)">
+      (chartInit)="onBlockRewardChartInit($event)">
     </div>
   </div>
 </nb-card-body>

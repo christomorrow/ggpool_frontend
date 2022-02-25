@@ -5,7 +5,7 @@ import { LocalDataSource } from 'ng2-smart-table';
 import { BaseComponent } from '../../@core/base/base.component';
 import { GGPoolApiService } from '../../@core/service/ggpool-api.service';
 import { GGPoolAccountService } from '../../@core/service/ggpool-account.service';
-import { AccountInfo } from '../../@core/data/ggpool-api-types';
+import { AccountInfo } from '../../@core/data/ggpool-api-account-types';
 
 @Component({
   selector: 'ngx-account-reset-password', // This can be anything or removed
@@ -39,7 +39,7 @@ export class AccountResetPasswordComponent extends BaseComponent {
       .subscribe(successResp => {
         this.submitSuccess = true;
         this.accountService.reloadAccountInfo();
-        this.closeModal();
+        this.close();
       }, errorResp => {
         if (errorResp.error !== '') {
           this.errorMessage = errorResp.error;
@@ -49,7 +49,7 @@ export class AccountResetPasswordComponent extends BaseComponent {
       });
   }
 
-  closeModal(): void {
+  close(): void {
     this.dialogRef.close();
   }
 }

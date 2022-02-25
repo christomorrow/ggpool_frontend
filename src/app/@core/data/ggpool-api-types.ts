@@ -1,21 +1,5 @@
 import { Observable } from 'rxjs';
-
-/*
- * Endpoint: /api/account_info
- */
-
-export interface AccountInfo {
-  launcher_id: string;
-  username: string;
-  settings: AccountSettings;
-}
-
-export interface AccountSettings {
-  launcher_alias: string;
-  discord_username: string;
-  discord_verified: boolean;
-  enable_notify: boolean;
-}
+import { AccountInfo } from './ggpool-api-account-types';
 
 /*
  * Endpoint: /api/global_info
@@ -124,6 +108,7 @@ export interface FarmerInfo {
   discount: Discount;
   rank: number;
   harvesters: Harvester[];
+  earnings: Earning[];
 }
 
 export interface Discount {
@@ -189,17 +174,25 @@ export interface Harvester {
   tooltip_content: string;
   // Holds API service observerable used by individual chart to refresh the latest data.
   api_service_observer: any;
+  hide: boolean;
+}
+
+export interface Earning {
+  date: Date;
+  daily: number;
+  average: number;
 }
 
 export abstract class GGPoolApi {
+  abstract getGlobalInfo(): Observable<GlobalInfo>;
+  abstract getPoolInfo(): Observable<PoolInfo>;
+  abstract getFarmerInfo(queryParams): Observable<FarmerInfo>;
+  abstract getLeaderboard(): Observable<Leaderboard>;
+
   abstract postRegister(form: FormData): Observable<Object>;
   abstract postResetPassword(form: FormData): Observable<Object>;
   abstract postLogin(form: FormData): Observable<Object>;
   abstract postLogout(): Observable<Object>;
   abstract putAccountInfo(form: FormData): Observable<Object>;
   abstract getAccountInfo(): Observable<AccountInfo>;
-  abstract getGlobalInfo(): Observable<GlobalInfo>;
-  abstract getPoolInfo(): Observable<PoolInfo>;
-  abstract getFarmerInfo(queryParams): Observable<FarmerInfo>;
-  abstract getLeaderboard(): Observable<Leaderboard>;
 }

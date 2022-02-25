@@ -1,11 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { NbThemeService } from '@nebular/theme';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NbThemeService, NbIconConfig } from '@nebular/theme';
 
 import { Utils } from '../../../@core/utils/utils';
 import { BaseComponent } from '../../../@core/base/base.component';
 import { GGPoolApiService } from '../../../@core/service/ggpool-api.service';
 import { FarmedBlock, FarmerInfo, GlobalInfo } from '../../../@core/data/ggpool-api-types';
+import { TabHarvestersComponent } from './tab-harvesters/tab-harvesters.component';
 
 @Component({
   selector: 'ngx-farmer-info-public-tabset',
@@ -21,9 +22,15 @@ export class FarmerInfoPublicTabsetComponent extends BaseComponent implements On
   farmerInfoSub;
   globalInfoSub;
   estPlotSizeTiB = 0;
+  tabInitialized = false;
+  selectedTab = '';
+
+  @ViewChild('harvester_tab')
+  private harvesterTab: TabHarvestersComponent;
 
   constructor(private themeService: NbThemeService,
               private apiService: GGPoolApiService,
+              private router: Router,
               private activatedRoute: ActivatedRoute) {
     super();
   }
@@ -56,5 +63,30 @@ export class FarmerInfoPublicTabsetComponent extends BaseComponent implements On
               });
           });
       });
+  }
+
+  changeTab(event): void {
+    this.selectedTab = event.tabTitle;
+    // Remove harvester parameter to reset harvester tab back to overview component.
+    // tabchanged always triggered on page load.
+    if (!this.tabInitialized) {
+      this.tabInitialized = true;
+      return;
+    }
+    // Remove query params
+    this.router.navigate([], {
+      queryParams: {
+        'harvester': null,
+      },
+      queryParamsHandling: 'merge',
+    });
+    if (event.tabTitle === 'Harvesters') {
+      this.harvesterTab.loadHarvesterOverview();
+    }
+  }
+
+  isHarvesterDetailView(): boolean {
+    return (this.selectedTab === 'Harvesters' && this.harvesterTab &&
+            this.harvesterTab.currentView === 'detail');
   }
 }
