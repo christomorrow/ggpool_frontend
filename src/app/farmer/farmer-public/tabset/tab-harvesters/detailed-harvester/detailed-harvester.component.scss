@@ -5,10 +5,15 @@
 
  .harvester-top-bar {
    padding: 5px;
-   display: flex;
    justify-content: space-between;
    width: 100%;
    align-items: center;
+   display: inline-block;
+   float: left;
+   overflow: auto;
  }
 
+ .setting-button {
+   float: right;
+ }
 }

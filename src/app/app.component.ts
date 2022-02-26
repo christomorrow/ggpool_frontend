@@ -24,6 +24,10 @@ export class AppComponent implements OnInit {
         'ggpool-icons',
         {
           'chia': '<img src="../assets/images/chia.svg" width="26px" height="26px">',
+          'farmer_anomalous': '<img src="../assets/images/farmer_anomalous.png" width="26px" height="26px">',
+          'farmer_login': '<img src="../assets/images/farmer_login.png" >',
+          'plant_dead': '<img src="../assets/images/plant_dead.png" width="26px" height="26px">',
+          'plant_wilting': '<img src="../assets/images/plant_wilting.png" width="26px" height="26px">',
         });
   }
 

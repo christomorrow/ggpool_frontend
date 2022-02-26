@@ -26,7 +26,7 @@ export class FarmerPublicTabsetComponent extends BaseComponent implements OnInit
   selectedTab = '';
 
   @ViewChild('harvester_tab')
-  private harvesterTab: TabHarvestersComponent;
+  public harvesterTab: TabHarvestersComponent;
 
   constructor(private themeService: NbThemeService,
               private apiService: GGPoolApiService,
@@ -89,4 +89,9 @@ export class FarmerPublicTabsetComponent extends BaseComponent implements OnInit
     return (this.selectedTab === 'Harvesters' && this.harvesterTab &&
             this.harvesterTab.currentView === 'detail');
   }
+
+  getHarvesterDetailLabel(): string {
+    return this.harvesterTab.detailedHarvester ? this.harvesterTab.detailedHarvester.getHarvesterLabel() : '';
+  }
+
 }

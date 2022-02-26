@@ -1,9 +1,17 @@
 <div class="farmer-top-bar">
-  <nb-card class="launcher-id-bar">
+  <nb-card class="id-block">
     <nb-card-header [cdkCopyToClipboard]="cardSummary.launcherId" class="click-copy-clipboard">
         {{ cardSummary.launcherId }}
         <nb-icon icon="copy-outline"
         [options]="{ animation: { type: 'zoom' } }" nbTooltip="Copy launcher ID"></nb-icon>
+    </nb-card-header>
+  </nb-card>
+
+  <nb-card class="id-block" *ngIf="isHarvesterDetailView()">
+    <nb-card-header [cdkCopyToClipboard]="harvesterTab.harvesterId" class="click-copy-clipboard">
+        {{ getHarvesterDetailLabel() }}
+        <nb-icon icon="copy-outline"
+        [options]="{ animation: { type: 'zoom' } }" nbTooltip="Copy Harvester ID"></nb-icon>
     </nb-card-header>
   </nb-card>
 

@@ -22,9 +22,10 @@ import { OverviewHarvesterComponent } from './overview-harvester/overview-harves
 export class TabHarvestersComponent extends BaseComponent implements OnInit, AfterViewInit {
 
   @ViewChild('dynamicComponent', { read: ViewContainerRef }) myRef;
-  harvesterId: string;
+  public harvesterId: string;
   rendered: boolean = false;
   public currentView: string = '';
+  public detailedHarvester: DetailedHarvesterComponent;
 
   constructor(private themeService: NbThemeService,
               private apiService: GGPoolApiService,
@@ -55,6 +56,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, Aft
       return;
     }
     this.myRef.clear();
+    this.detailedHarvester = null;
     const childComponent = this.componentFactoryResolver.resolveComponentFactory(OverviewHarvesterComponent);
     const ref = this.myRef.createComponent(childComponent);
     ref.changeDetectorRef.detectChanges();
@@ -76,6 +78,7 @@ export class TabHarvestersComponent extends BaseComponent implements OnInit, Aft
     };
     componentRef.changeDetectorRef.detectChanges();
     this.currentView = 'detail';
+    this.detailedHarvester = componentRef.instance;
   }
 
 }

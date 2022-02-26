@@ -10,18 +10,18 @@
   }
 
   .farmer-top-bar {
-    display: flex;
     flex-direction: row;
     padding-top: 3px;
+    justify-content:space-between;
   }
 
   .farmer-top-bar > * {
-    margin-right: 25px;
+    margin-right: 5px;
   }
 
-  .launcher-id-bar {
+  .id-block {
     display: inline-block;
-    padding: 12px 5px 12px 0;
+    padding: 12px 0 12px 0;
     margin-bottom: 15px;
     width: 110px;
     text-overflow: ellipsis;
@@ -30,7 +30,7 @@
     position: relative;
   }
 
-  .launcher-id-bar nb-card-header {
+  .id-block nb-card-header {
     padding-left: 12px;
   }
 
@@ -76,7 +76,7 @@
     padding-top: 0.5rem;
   }
 
-  .launcher-id-bar nb-icon {
+  .id-block nb-icon {
     position: absolute;
     top: 0;
     right: 0;
@@ -87,14 +87,18 @@
     cursor: pointer;
   }
 
+  ngx-promo-micro-pot {
+    float: right;
+  }
+
   @include media-breakpoint-down(sm) {
     .card-row nb-card {
       margin: 3px 0;
     }
-    .launcher-id-bar {
+    .id-block {
       margin-bottom: 5px;
     }
-    .launcher-id-bar nb-card-header {
+    .id-block nb-card-header {
       padding: 4px 6px;
       font-size: 0.8rem;
       border-bottom: none;

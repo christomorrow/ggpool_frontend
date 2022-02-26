@@ -3,7 +3,6 @@
     <a [routerLink]="['/']"><img class="logo" src="assets/images/ggpool_green_brown_beta.png"></a>
   </div>
 
-  <a class="page" [routerLink]="['/']">Home</a>
   <a class="page" [routerLink]="['/leaderboard']">Leaderboard</a>
   <a class="page" [routerLink]="['/statistics']">Statistics</a>
 </div>
@@ -45,8 +44,8 @@
 
     <nb-action class="user-action" *nbIsGranted="['login', 'guest']" >
       <!-- The (click)="...; false" is a hack to prevent navigation to root route -->
-      <button nbButton size="small" ghost shape="round" (click)="openLoginDialog(); false">
-        <span class="login-text">👨🏻‍🌾</span></button>
+      <button nbButton size="small" ghost shape="round" (click)="openLoginDialog(); false" nbTooltip="Login">
+        <span class="login-image">👨🏻‍🌾</span></button>
     </nb-action>
 
     <!-- Refer to `core.module.ts:NbSimpleRoleProvider` for the 'user' part in the following line -->

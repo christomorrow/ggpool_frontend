@@ -11,5 +11,8 @@
   .echart.full-view {
     width: 100% !important;
     height: 70px !important;
+    display: inline-block;
+    float: left;
+    overflow: auto;
   }
 }

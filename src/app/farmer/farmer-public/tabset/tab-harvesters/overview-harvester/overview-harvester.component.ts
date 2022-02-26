@@ -310,6 +310,7 @@ export class OverviewHarvesterComponent extends BaseComponent implements OnInit,
   tableSettings = {
     hideSubHeader: true,
     hideHeader: true,
+    noDataMessage: "",
     actions: {
       add: false,
       edit: false,

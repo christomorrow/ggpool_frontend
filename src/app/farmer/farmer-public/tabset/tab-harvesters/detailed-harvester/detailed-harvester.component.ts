@@ -73,4 +73,8 @@ export class DetailedHarvesterComponent extends BaseComponent implements OnInit 
         },
       });
   }
+
+  public getHarvesterLabel(): string {
+    return this.harvester ? this.harvester.setting.name : this.data.harvester.alias;
+  }
 }
