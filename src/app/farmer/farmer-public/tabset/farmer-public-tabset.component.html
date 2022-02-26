@@ -68,23 +68,23 @@
 
 <nb-tabset (changeTab)="changeTab($event)">
   <nb-tab tabTitle="Harvesters" [badgeText]="isHarvesterDetailView() ? '🡨' : ''" badgePosition="center left">
-    <ngx-farmer-info-public-harvesters #harvester_tab></ngx-farmer-info-public-harvesters>
+    <ngx-farmer-public-harvesters #harvester_tab></ngx-farmer-public-harvesters>
   </nb-tab>
 
   <nb-tab tabTitle="Rewards">
-    <ngx-farmer-info-public-rewards></ngx-farmer-info-public-rewards>
+    <ngx-farmer-public-rewards></ngx-farmer-public-rewards>
   </nb-tab>
 
   <nb-tab tabTitle="Blocks">
-    <ngx-farmer-info-public-found-blocks></ngx-farmer-info-public-found-blocks>
+    <ngx-farmer-public-found-blocks></ngx-farmer-public-found-blocks>
   </nb-tab>
 
   <nb-tab tabTitle="Payouts">
-    <ngx-farmer-info-public-payouts></ngx-farmer-info-public-payouts>
+    <ngx-farmer-public-payouts></ngx-farmer-public-payouts>
   </nb-tab>
 
   <nb-tab tabTitle="Fees">
-    <ngx-farmer-info-public-fees></ngx-farmer-info-public-fees>
+    <ngx-farmer-public-fees></ngx-farmer-public-fees>
   </nb-tab>
 
 </nb-tabset>

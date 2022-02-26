@@ -15,7 +15,7 @@ import { TabPayoutsComponent } from './tab-payouts/tab-payouts.component';
 import { TabFeesComponent } from './tab-fees/tab-fees.component';
 import { FeePiChartComponent } from './tab-fees/fee-pi-chart/fee-pi-chart.component';
 import { PromoMicroPotComponent } from './promo-micro-pot/promo-micro-pot.component';
-import { FarmerInfoPublicTabsetComponent } from './farmer-info-public-tabset.component';
+import { FarmerPublicTabsetComponent } from './farmer-public-tabset.component';
 
 
 @NgModule({
@@ -34,7 +34,7 @@ import { FarmerInfoPublicTabsetComponent } from './farmer-info-public-tabset.com
     ThemeModule,
   ],
   declarations: [
-    FarmerInfoPublicTabsetComponent,
+    FarmerPublicTabsetComponent,
     TabRewardsComponent,
     TabFoundBlocksComponent,
     TabPayoutsComponent,
@@ -43,7 +43,7 @@ import { FarmerInfoPublicTabsetComponent } from './farmer-info-public-tabset.com
     PromoMicroPotComponent,
   ],
   exports: [
-    FarmerInfoPublicTabsetComponent,
+    FarmerPublicTabsetComponent,
     TabRewardsComponent,
     TabFoundBlocksComponent,
     TabPayoutsComponent,
@@ -52,4 +52,4 @@ import { FarmerInfoPublicTabsetComponent } from './farmer-info-public-tabset.com
     PromoMicroPotComponent,
   ],
 })
-export class FarmerInfoPublicTabsetModule {}
+export class FarmerPublicTabsetModule {}

@@ -9,11 +9,11 @@ import { FarmedBlock, FarmerInfo, GlobalInfo } from '../../../@core/data/ggpool-
 import { TabHarvestersComponent } from './tab-harvesters/tab-harvesters.component';
 
 @Component({
-  selector: 'ngx-farmer-info-public-tabset',
-  styleUrls: ['./farmer-info-public-tabset.component.scss'],
-  templateUrl: './farmer-info-public-tabset.component.html',
+  selector: 'ngx-farmer-public-tabset',
+  styleUrls: ['./farmer-public-tabset.component.scss'],
+  templateUrl: './farmer-public-tabset.component.html',
 })
-export class FarmerInfoPublicTabsetComponent extends BaseComponent implements OnInit {
+export class FarmerPublicTabsetComponent extends BaseComponent implements OnInit {
 
   cardSummary: any = {
       dayEarningXch: 0,

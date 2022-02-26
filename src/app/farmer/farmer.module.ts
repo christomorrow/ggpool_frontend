@@ -3,7 +3,7 @@ import { NbLayoutModule, NbCardModule } from '@nebular/theme';
 import { Ng2SmartTableModule } from 'ng2-smart-table';
 
 import { ThemeModule } from '../@theme/theme.module';
-import { FarmerInfoPublicModule } from './farmer-info-public/farmer-info-public.module';
+import { FarmerPublicModule } from './farmer-public/farmer-public.module';
 
 @NgModule({
   imports: [
@@ -11,8 +11,8 @@ import { FarmerInfoPublicModule } from './farmer-info-public/farmer-info-public.
     NbLayoutModule,
     NbCardModule,
     Ng2SmartTableModule,
-    FarmerInfoPublicModule,
+    FarmerPublicModule,
   ],
   declarations: [],
 })
-export class FarmerInfoModule { }
+export class FarmerModule { }

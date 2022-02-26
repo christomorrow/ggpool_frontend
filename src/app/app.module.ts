@@ -30,7 +30,7 @@ import { HomeModule } from './home/home.module';
 import { LeaderboardModule } from './leaderboard/leaderboard.module';
 import { StatementsModule } from './statements/statements.module';
 import { StatisticsModule } from './statistics/statistics.module';
-import { FarmerInfoModule } from './farmer-info/farmer-info.module';
+import { FarmerModule } from './farmer/farmer.module';
 
 @NgModule({
   declarations: [AppComponent],
@@ -58,7 +58,7 @@ import { FarmerInfoModule } from './farmer-info/farmer-info.module';
     LeaderboardModule,
     StatementsModule,
     StatisticsModule,
-    FarmerInfoModule,
+    FarmerModule,
   ],
   bootstrap: [AppComponent],
 })

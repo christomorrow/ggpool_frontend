@@ -19,7 +19,7 @@ import { PrivacyComponent } from './statements/privacy/privacy.component';
 import { AboutComponent } from './statements/about/about.component';
 import { FaqComponent } from './statements/faq/faq.component';
 import { FeesComponent } from './statements/fees/fees.component';
-import { FarmerInfoPublicComponent } from './farmer-info/farmer-info-public/farmer-info-public.component';
+import { FarmerPublicComponent } from './farmer/farmer-public/farmer-public.component';
 
 export const routes: Routes = [
   {
@@ -36,7 +36,7 @@ export const routes: Routes = [
   },
   {
     path: 'farmer/:launcher_id',
-    component: FarmerInfoPublicComponent,
+    component: FarmerPublicComponent,
   },
   {
     path: 'statements',

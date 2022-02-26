@@ -8,7 +8,7 @@ import { FoundBlock } from '../../../../@core/data/ggpool-api-types';
 import { LinkedTableCellComponent } from '../../../../common/table/linked-table-cell.component';
 
 @Component({
-  selector: 'ngx-farmer-info-public-found-blocks',
+  selector: 'ngx-farmer-public-found-blocks',
   styleUrls: ['./tab-found-blocks.component.scss'],
   templateUrl: './tab-found-blocks.component.html',
 })

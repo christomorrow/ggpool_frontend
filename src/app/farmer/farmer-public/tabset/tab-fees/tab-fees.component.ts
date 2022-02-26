@@ -7,7 +7,7 @@ import { Discount } from '../../../../@core/data/ggpool-api-types';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 
 @Component({
-  selector: 'ngx-farmer-info-public-fees',
+  selector: 'ngx-farmer-public-fees',
   styleUrls: ['./tab-fees.component.scss'],
   templateUrl: './tab-fees.component.html',
 })

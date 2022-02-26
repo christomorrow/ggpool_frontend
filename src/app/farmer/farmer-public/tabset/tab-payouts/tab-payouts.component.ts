@@ -8,7 +8,7 @@ import { Payout } from '../../../../@core/data/ggpool-api-types';
 import { LinkedTableCellComponent } from '../../../../common/table/linked-table-cell.component';
 
 @Component({
-  selector: 'ngx-farmer-info-public-payouts',
+  selector: 'ngx-farmer-public-payouts',
   styleUrls: ['./tab-payouts.component.scss'],
   templateUrl: './tab-payouts.component.html',
 })

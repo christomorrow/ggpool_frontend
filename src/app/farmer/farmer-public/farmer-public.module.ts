@@ -4,9 +4,9 @@ import { Ng2SmartTableModule } from 'ng2-smart-table';
 
 import { NbSecurityModule } from '@nebular/security';
 import { ThemeModule } from '../../@theme/theme.module';
-import { FarmerInfoPublicTabsetModule } from './tabset/farmer-info-public-tabset.module';
+import { FarmerPublicTabsetModule } from './tabset/farmer-public-tabset.module';
 
-import { FarmerInfoPublicComponent } from './farmer-info-public.component';
+import { FarmerPublicComponent } from './farmer-public.component';
 
 @NgModule({
   imports: [
@@ -15,11 +15,11 @@ import { FarmerInfoPublicComponent } from './farmer-info-public.component';
     NbTabsetModule,
     Ng2SmartTableModule,
     ThemeModule,
-    FarmerInfoPublicTabsetModule,
+    FarmerPublicTabsetModule,
     NbSecurityModule,
   ],
   declarations: [
-    FarmerInfoPublicComponent,
+    FarmerPublicComponent,
   ],
 })
-export class FarmerInfoPublicModule {}
+export class FarmerPublicModule {}

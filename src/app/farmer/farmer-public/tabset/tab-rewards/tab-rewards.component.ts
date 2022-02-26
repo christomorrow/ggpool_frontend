@@ -10,7 +10,7 @@ import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 import { LinkedTableCellComponent } from '../../../../common/table/linked-table-cell.component';
 
 @Component({
-  selector: 'ngx-farmer-info-public-rewards',
+  selector: 'ngx-farmer-public-rewards',
   styleUrls: ['./tab-rewards.component.scss'],
   templateUrl: './tab-rewards.component.html',
 })

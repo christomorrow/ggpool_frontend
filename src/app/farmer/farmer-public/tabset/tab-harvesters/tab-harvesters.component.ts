@@ -16,7 +16,7 @@ import { OverviewHarvesterComponent } from './overview-harvester/overview-harves
 
 
 @Component({
-  selector: 'ngx-farmer-info-public-harvesters',
+  selector: 'ngx-farmer-public-harvesters',
   templateUrl: './tab-harvesters.component.html',
 })
 export class TabHarvestersComponent extends BaseComponent implements OnInit, AfterViewInit {
