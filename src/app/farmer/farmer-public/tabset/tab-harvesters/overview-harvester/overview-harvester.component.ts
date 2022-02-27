@@ -69,8 +69,11 @@ export class OverviewHarvesterComponent extends BaseComponent implements OnInit,
         // its own data and view.
         this.harvesterChartSub = this.apiService.getHarvesterTable(queryParams)
           .subscribe((harvesters: Harvester[]) => {
-            const hiddenHarvesters = new Set(
-                this.account.accountInfo.harvesters.filter(h => h.setting.hide).map(h => h.id));
+            let hiddenHarvesters = new Set();
+            if (this.account.accountInfo) {
+              hiddenHarvesters = new Set(
+                  this.account.accountInfo.harvesters.filter(h => h.setting.hide).map(h => h.id));
+            }
             const visibleHarvesters = harvesters.filter(h => !h.hide && !hiddenHarvesters.has(h.harvester_id));
             if (this.harvesterChanged(visibleHarvesters)) {
               for (const value of visibleHarvesters.values()) {
@@ -310,7 +313,7 @@ export class OverviewHarvesterComponent extends BaseComponent implements OnInit,
   tableSettings = {
     hideSubHeader: true,
     hideHeader: true,
-    noDataMessage: "",
+    noDataMessage: '',
     actions: {
       add: false,
       edit: false,

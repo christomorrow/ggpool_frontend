@@ -2,8 +2,8 @@
   <nb-card-header class="text-center" cdkFocusInitial tabindex="-1">Register</nb-card-header>
 
   <nb-card-body>
-    <nb-alert *ngIf="errorMessage" outline="danger" role="alert">
-      <p class="alert-title"><b>{{ errorMessage }}</b></p>
+    <nb-alert class="dialog-alert" *ngIf="errorMessage" outline="warning">
+      {{ errorMessage }}
     </nb-alert>
 
     <form (ngSubmit)="register()" #form="ngForm" aria-labelledby="register-form">

@@ -9,8 +9,8 @@
   </nb-card-header>
 
   <nb-card-body size="giant">
-    <nb-alert *ngIf="errorMessage" outline="danger" role="alert">
-      <p class="alert-title"><b>{{ errorMessage }}</b></p>
+    <nb-alert class="dialog-alert" *ngIf="errorMessage" outline="warning">
+      {{ errorMessage }}
     </nb-alert>
 
     <form #form="ngForm" aria-labelledby="register-form">

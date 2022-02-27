@@ -63,32 +63,27 @@ export class GGPoolApiService implements GGPoolApi {
 
   postRegister(form: FormData): Observable<Object> {
     return this.http.post<Object>(
-        this.apiServerAddress + GGPoolApiEndpoint.register, form, this.requestOptions)
-          .pipe(catchError(err => EMPTY ));
+        this.apiServerAddress + GGPoolApiEndpoint.register, form, this.requestOptions);
   }
 
   postResetPassword(form: FormData): Observable<Object> {
     return this.http.post<Object>(
-        this.apiServerAddress + GGPoolApiEndpoint.resetPassword, form, this.requestOptions)
-          .pipe(catchError(err => EMPTY ));
+        this.apiServerAddress + GGPoolApiEndpoint.resetPassword, form, this.requestOptions);
   }
 
   postLogin(form: FormData): Observable<Object> {
     return this.http.post<Object>(
-        this.apiServerAddress + GGPoolApiEndpoint.login, form, this.requestOptions)
-          .pipe(catchError(err => EMPTY ));
+        this.apiServerAddress + GGPoolApiEndpoint.login, form, this.requestOptions);
   }
 
   postLogout(): Observable<Object> {
     return this.http.post<Object>(
-        this.apiServerAddress + GGPoolApiEndpoint.logout, null, this.requestOptions)
-          .pipe(catchError(err => EMPTY ));
+        this.apiServerAddress + GGPoolApiEndpoint.logout, null, this.requestOptions);
   }
 
   putAccountInfo(form: FormData): Observable<AccountInfo> {
     return this.http.put<AccountInfo>(
-        this.apiServerAddress + GGPoolApiEndpoint.accountInfo, form, this.requestOptions)
-          .pipe(catchError(err => EMPTY ));
+        this.apiServerAddress + GGPoolApiEndpoint.accountInfo, form, this.requestOptions);
   }
 
   getAccountInfo(): Observable<AccountInfo> {

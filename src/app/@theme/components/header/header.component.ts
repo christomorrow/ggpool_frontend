@@ -69,7 +69,7 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
 
   currentTheme = 'default';
 
-  registeredUserMenu = [ { title: 'Settings' }, { title: 'Log out' } ];
+  registeredUserMenu = [ { title: 'My farm'}, { title: 'Settings' }, { title: 'Log out' } ];
   unregisteredUserMenu = [ { title: 'Register' }, ...this.registeredUserMenu ];
 
   static refreshInterval = new BehaviorSubject(60 * 1000);
@@ -120,7 +120,10 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
       .subscribe(themeName => this.currentTheme = themeName);
 
     this.accountMenuClickSub = this.menuService.onItemClick().subscribe((event) => {
-      if (event.item.title === 'Settings') {
+      if (event.item.title === 'My farm') {
+        const launcher_id = this.accountService.accountInfo.launcher_id;
+        this.router.navigateByUrl('/farmer/' + launcher_id);
+      } else if (event.item.title === 'Settings') {
         this.dialogService.open(AccountSettingsComponent, {closeOnBackdropClick: false});
       } else if (event.item.title === 'Log out') {
         this.accountService.logout();

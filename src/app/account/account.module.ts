@@ -3,7 +3,7 @@ import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { NbAuthModule } from '@nebular/auth';
 import { NbLayoutModule, NbActionsModule, NbButtonModule, NbCardModule, NbDialogModule, NbInputModule,
-         NbCheckboxModule, NbToggleModule, NbFormFieldModule } from '@nebular/theme';
+         NbCheckboxModule, NbToggleModule, NbFormFieldModule, NbAlertModule } from '@nebular/theme';
 import { NbIconModule } from '@nebular/theme';
 import { Ng2SmartTableModule } from 'ng2-smart-table';
 
@@ -33,6 +33,7 @@ import { AccountResetPasswordComponent } from './reset-password/account-reset-pa
     NbIconModule,
     Ng2SmartTableModule,
     NbFormFieldModule,
+    NbAlertModule,
   ],
   declarations: [
     AccountRegisterComponent,
