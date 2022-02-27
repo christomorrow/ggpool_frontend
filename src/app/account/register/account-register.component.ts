@@ -42,7 +42,7 @@ export class AccountRegisterComponent extends BaseComponent {
       .subscribe(successResp => {
         this.submitSuccess = true;
         this.accountService.reloadAccountInfo();
-        this.closeModal();
+        this.close();
       }, errorResp => {
         if (errorResp.error !== '') {
           this.errorMessage = errorResp.error;
@@ -52,7 +52,7 @@ export class AccountRegisterComponent extends BaseComponent {
       });
   }
 
-  closeModal(): void {
+  close(): void {
     this.dialogRef.close();
   }
 }

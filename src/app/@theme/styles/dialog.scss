@@ -66,5 +66,14 @@
       margin: 0;
       font-size: 12px;
     }
+
+    .dialog-instruction {
+      padding-left: 16px;
+      margin-bottom: 0;
+    }
+    .dialog-instruction li {
+      font-size: smaller;
+      font-style: italic;
+    }
   }
 }
