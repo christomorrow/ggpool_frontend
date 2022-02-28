@@ -7,13 +7,13 @@ export interface AccountInfo {
   username: string;
   setting: AccountSetting;
   harvesters: Harvester[];
+  discord_verified: boolean;
 }
 
 
 export interface AccountSetting {
   launcher_alias: string;
   discord_username: string;
-  discord_verified: boolean;
   enable_notify: boolean;
 }
 

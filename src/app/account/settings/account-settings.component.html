@@ -45,10 +45,14 @@
       <div class="form-control-group">
         <label class="label" for="discord-username">Discord Username:</label>
         <nb-form-field>
-          <nb-icon nbSuffix [hidden]="!accountService.accountInfo.setting.discord_verified"
+
+          <nb-icon nbSuffix [hidden]="hideDiscordVerifiedIcon()"
                    icon="checkmark-circle-outline" nbTooltip="Verified" status="success"></nb-icon>
+          <nb-icon nbSuffix [hidden]="hideDiscordNotVerifiedIcon()"
+                  icon="checkmark-circle-outline" nbTooltip="Not yet verified" status="warning"></nb-icon>
+
           <input nbInput
-                 [(ngModel)]="accountService.accountInfo.setting.discord_username"
+                 [(ngModel)]="discordUsernameInput"
                  fullWidth
                  fieldSize="large"
                  name="discord-username"

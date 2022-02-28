@@ -19,12 +19,15 @@ export class AccountSettingsComponent extends BaseComponent {
   settingsSub;
   submitSuccess: boolean = false;
   errorMessage: string = '';
+  discordUsernameInput: string = '';
 
   constructor(private apiService: GGPoolApiService,
               private dialogService: NbDialogService,
               protected dialogRef: NbDialogRef<AccountSettingsComponent>,
               public accountService: GGPoolAccountService) {
     super();
+    this.accountService.reloadAccountInfo();
+    this.discordUsernameInput = this.accountService.accountInfo.setting.discord_username;
   }
 
   saveSettings(): void {
@@ -34,6 +37,7 @@ export class AccountSettingsComponent extends BaseComponent {
 
     const form: FormData = new FormData();
 
+    this.accountService.accountInfo.setting.discord_username = this.discordUsernameInput;
     form.append('setting', JSON.stringify(this.accountService.accountInfo.setting));
 
     this.settingsSub = this.apiService.putAccountInfo(form)
@@ -57,5 +61,17 @@ export class AccountSettingsComponent extends BaseComponent {
 
   close(): void {
     this.dialogRef.close();
+  }
+
+  hideDiscordVerifiedIcon() {
+    return !(this.accountService.accountInfo.discord_verified &&
+            this.discordUsernameInput &&
+            this.accountService.accountInfo.setting.discord_username == this.discordUsernameInput);
+  }
+
+  hideDiscordNotVerifiedIcon() {
+    return ((this.accountService.accountInfo.discord_verified &&
+            this.accountService.accountInfo.setting.discord_username == this.discordUsernameInput) ||
+            this.discordUsernameInput.length === 0);
   }
 }
