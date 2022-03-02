@@ -28,7 +28,7 @@
                fullWidth
                fieldSize="large"
                name="disabled-username"
-               [value]="accountService.accountInfo.username"
+               [value]="accountService.accountInfo.username || 'Unregistered'"
                disabled>
       </div>
 

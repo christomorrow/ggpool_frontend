@@ -1,16 +1,18 @@
 <div class="farmer-top-bar">
-  <nb-card class="id-block">
-    <nb-card-header [cdkCopyToClipboard]="cardSummary.launcherId" class="click-copy-clipboard">
+  <nb-card class="id-block" (click)="backToFarmerRoute()">
+    <nb-card-header >
         {{ cardSummary.launcherId }}
         <nb-icon icon="copy-outline"
+        [cdkCopyToClipboard]="cardSummary.launcherId" class="click-copy-clipboard"
         [options]="{ animation: { type: 'zoom' } }" nbTooltip="Copy launcher ID"></nb-icon>
     </nb-card-header>
   </nb-card>
 
   <nb-card class="id-block" *ngIf="isHarvesterDetailView()">
-    <nb-card-header [cdkCopyToClipboard]="harvesterTab.harvesterId" class="click-copy-clipboard">
+    <nb-card-header>
         {{ getHarvesterDetailLabel() }}
         <nb-icon icon="copy-outline"
+        [cdkCopyToClipboard]="harvesterTab.harvesterId" class="click-copy-clipboard"
         [options]="{ animation: { type: 'zoom' } }" nbTooltip="Copy Harvester ID"></nb-icon>
     </nb-card-header>
   </nb-card>
@@ -74,8 +76,9 @@
   </div>
 </div>
 
-<nb-tabset (changeTab)="changeTab($event)">
-  <nb-tab tabTitle="Harvesters" [badgeText]="isHarvesterDetailView() ? '🡨' : ''" badgePosition="center left">
+<nb-tabset (changeTab)="changeTab($event)" #tabset>
+  <nb-tab tabTitle="Harvesters" [badgeText]="isHarvesterDetailView() ? '🡨' : ''" badgePosition="center left"
+          #harvesterOverviewTab>
     <ngx-farmer-public-harvesters #harvester_tab></ngx-farmer-public-harvesters>
   </nb-tab>
 

@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NbThemeService, NbIconConfig } from '@nebular/theme';
+import { NbThemeService, NbIconConfig, NbTabComponent, NbTabsetComponent } from '@nebular/theme';
 
 import { Utils } from '../../../@core/utils/utils';
 import { BaseComponent } from '../../../@core/base/base.component';
@@ -27,6 +27,9 @@ export class FarmerPublicTabsetComponent extends BaseComponent implements OnInit
 
   @ViewChild('harvester_tab')
   public harvesterTab: TabHarvestersComponent;
+
+  @ViewChild('tabset') tabsetEl: NbTabsetComponent;
+  @ViewChild('harvesterOverviewTab') harvesterOverviewTabEl: NbTabComponent;
 
   constructor(private themeService: NbThemeService,
               private apiService: GGPoolApiService,
@@ -83,6 +86,19 @@ export class FarmerPublicTabsetComponent extends BaseComponent implements OnInit
     if (event.tabTitle === 'Harvesters') {
       this.harvesterTab.loadHarvesterOverview();
     }
+  }
+
+  backToFarmerRoute(): void {
+    // Resets farmer page to "Harvesters" tab and harvester overview.
+    this.tabsetEl.selectTab(this.harvesterOverviewTabEl);
+    // Remove query params
+    this.router.navigate([], {
+      queryParams: {
+        'harvester': null,
+      },
+      queryParamsHandling: 'merge',
+    });
+    this.harvesterTab.loadHarvesterOverview();
   }
 
   isHarvesterDetailView(): boolean {

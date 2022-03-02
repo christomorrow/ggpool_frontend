@@ -20,9 +20,12 @@ import { GGPoolApiService } from '../../../../../../@core/service/ggpool-api.ser
       text-overflow: ellipsis;
       overflow: hidden;
       white-space: nowrap;
-      color: #196bb8;
+      color: #8f479e;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 500;
+    }
+    :host a:hover {
+      color: #ae68bd;
     }
     `,
   ],
