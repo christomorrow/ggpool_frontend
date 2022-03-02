@@ -104,6 +104,9 @@ export class HomeComponent extends BaseComponent implements OnInit {
         onComponentInitFunction(instance) {
           instance.route = '/farmer';
         },
+        valuePrepareFunction: (value, row) => {
+          return [value, row.alias];
+        },
       },
       date: {
         title: 'Date',

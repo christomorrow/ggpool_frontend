@@ -64,6 +64,7 @@ export interface FarmedBlock {
   block: string;
   coin_hash: string;
   farmer_id: string;
+  alias: string;
   luck: string;
   date: Date;
   amount: number;
@@ -80,6 +81,7 @@ export interface Leaderboard {
 export interface Leader {
   rank: number;  // This is generated on the client side as index + 1
   launcher_id: string;
+  alias: string;
   size: number;
   points: number;
   joined: Date;
@@ -166,6 +168,7 @@ export interface Harvester {
   invalid_partial: number;
   last_seen: Date;
   partials: Partial[];
+  health: Health;
 
   // TODO: Maybe we should have a separate server/client types where the client
   // can inherit from the server type and then add additional fields.
@@ -175,6 +178,10 @@ export interface Harvester {
   // Holds API service observerable used by individual chart to refresh the latest data.
   api_service_observer: any;
   hide: boolean;
+}
+
+export interface Health {
+  online: boolean;
 }
 
 export interface Earning {

@@ -55,6 +55,9 @@ export class LeaderboardComponent extends BaseComponent implements OnInit {
         onComponentInitFunction(instance) {
           instance.route = '/farmer';
         },
+        valuePrepareFunction: (value, row) => {
+          return [value, row.alias];
+        },
       },
       size: {
         title: 'Plot Size',

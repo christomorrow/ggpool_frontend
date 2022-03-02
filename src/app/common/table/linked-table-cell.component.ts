@@ -5,10 +5,10 @@ import { ViewCell } from 'ng2-smart-table';
   selector: 'ngx-linked-table-cell',
   template: `
   <span *ngIf='link !== undefined'>
-      <a href="{{link}}{{renderValue}}" target="_blank">{{renderValue}}</a>
+      <a href="{{link}}{{renderValue}}" target="_blank">{{alias || renderValue}}</a>
   </span>
   <span *ngIf='route !== undefined'>
-      <a [routerLink]="[route, renderValue]">{{renderValue}}</a>
+      <a [routerLink]="[route, renderValue]">{{alias || renderValue}}</a>
   </span>
   `,
   styles: [
@@ -26,10 +26,16 @@ import { ViewCell } from 'ng2-smart-table';
 export class LinkedTableCellComponent implements ViewCell, OnInit {
   renderValue: string;
   link: string;
+  alias: string;
   route: string;
   @Input() value: string | number;
   @Input() rowData: any;
   ngOnInit() {
-    this.renderValue = this.value.toString();
+    if (Array.isArray(this.value)) {
+      this.renderValue = this.value[0].toString();
+      this.alias = this.value[1];
+    } else {
+      this.renderValue = this.value.toString();
+    }
   }
 }

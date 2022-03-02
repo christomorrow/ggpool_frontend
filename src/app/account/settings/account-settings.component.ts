@@ -66,12 +66,12 @@ export class AccountSettingsComponent extends BaseComponent {
   hideDiscordVerifiedIcon() {
     return !(this.accountService.accountInfo.discord_verified &&
             this.discordUsernameInput &&
-            this.accountService.accountInfo.setting.discord_username == this.discordUsernameInput);
+            this.accountService.accountInfo.setting.discord_username === this.discordUsernameInput);
   }
 
   hideDiscordNotVerifiedIcon() {
     return ((this.accountService.accountInfo.discord_verified &&
-            this.accountService.accountInfo.setting.discord_username == this.discordUsernameInput) ||
+            this.accountService.accountInfo.setting.discord_username === this.discordUsernameInput) ||
             this.discordUsernameInput.length === 0);
   }
 }

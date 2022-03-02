@@ -61,15 +61,25 @@
       </div>
 
       <nb-toggle labelPosition="end"
+                 [disabled]="!discordUsernameInput"
                  [(checked)]="accountService.accountInfo.setting.enable_notify">
         Notify me if harvester goes down
       </nb-toggle>
+
+      <!--
+      <div class="form-control-group" [hidden]="!accountService.accountInfo.setting.enable_notify">
+        <nb-radio-group [(ngModel)]="accountService.accountInfo.setting.notify_frequency">
+          <nb-radio value="once_a_day">Once a day</nb-radio>
+          <nb-radio value="everytime">Everytime</nb-radio>
+        </nb-radio-group>
+      </div>
+      -->
 
     </form>
 
     <!-- The (click)="...; false" is a hack to prevent navigation to root route -->
     <div class="reset-pass">
-      <a href="#" (click)="openResetPasswordDialog(); false">Reset Password</a>
+      <small><a href="#" (click)="openResetPasswordDialog(); false">Reset Password</a></small>
     </div>
   </nb-card-body>
 
