@@ -349,12 +349,12 @@ export class OverviewHarvesterComponent extends BaseComponent implements OnInit,
             if (health.online) {
               const valid_partial = harvester.partials.filter(p => p.valid).length;
               const invalid_partial = harvester.partials.filter(p => !p.valid).length;
-              const percent_valid = (valid_partial / invalid_partial) * 100;
+              const percent_valid = (valid_partial / (invalid_partial + valid_partial)) * 100;
               if (percent_valid < 95.0) {
                 instance.styleClass = 'unhealthy';
                 instance.tooltipContent = `Low partials. ${percent_valid.toFixed(1)} valid partials.`;
               } else {
-                instance.tooltipContent = `Your harvester looks healthy. ${percent_valid.toFixed(1)} valid partials.`;
+                instance.tooltipContent = `Your harvester looks healthy. ${percent_valid.toFixed(1)}% valid partials.`;
               }
             } else {
               instance.styleClass = 'offline';
