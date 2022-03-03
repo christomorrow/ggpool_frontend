@@ -164,8 +164,6 @@ export interface Harvester {
   alias: string;
   plot_size: number;
   plot_sizes: PlotSize[];
-  valid_partial: number;
-  invalid_partial: number;
   last_seen: Date;
   partials: Partial[];
   health: Health;
@@ -173,8 +171,6 @@ export interface Harvester {
   // TODO: Maybe we should have a separate server/client types where the client
   // can inherit from the server type and then add additional fields.
   // The following fields are generated for client usage only
-  partial_percent: string;
-  tooltip_content: string;
   // Holds API service observerable used by individual chart to refresh the latest data.
   api_service_observer: any;
   hide: boolean;

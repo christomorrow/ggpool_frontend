@@ -255,11 +255,6 @@ export class GGPoolApiService implements GGPoolApi {
       .pipe(
         map((farmerInfo: FarmerInfo) => {
           farmerInfo.harvesters.forEach((harvester: Harvester) => {
-            const partialCount = harvester.valid_partial + harvester.invalid_partial;
-            const validPartialPercent = harvester.valid_partial / partialCount;
-            harvester.partial_percent = (validPartialPercent * 100).toFixed(1) + '%';
-            harvester.tooltip_content = `${harvester.valid_partial}/${partialCount}`;
-
             if (harvester.alias === '') {
               harvester.alias = harvester.harvester_id.substr(0, 8);
             }

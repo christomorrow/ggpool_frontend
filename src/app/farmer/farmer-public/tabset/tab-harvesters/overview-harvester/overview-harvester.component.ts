@@ -334,15 +334,33 @@ export class OverviewHarvesterComponent extends BaseComponent implements OnInit,
           instance.enable = true;
         },
       },
-      partial_percent: {
+      health: {
         title: '',
         type: 'custom',
         filter: false,
         sort: false,
         renderComponent: TextLiveCellComponent,
         onComponentInitFunction(instance) {
-          instance.dataKey = 'partial_percent';
+          instance.dataKey = 'health';
           instance.showTooltip = true;
+          instance.valuePrepareFunction = (health, harvester) => {
+            const online = health.online;
+            instance.renderValue = '🌱';
+            if (health.online) {
+              const valid_partial = harvester.partials.filter(p => p.valid).length;
+              const invalid_partial = harvester.partials.filter(p => !p.valid).length;
+              const percent_valid = (valid_partial / invalid_partial) * 100;
+              if (percent_valid < 95.0) {
+                instance.styleClass = 'unhealthy';
+                instance.tooltipContent = `Low partials. ${percent_valid.toFixed(1)} valid partials.`;
+              } else {
+                instance.tooltipContent = `Your harvester looks healthy. ${percent_valid.toFixed(1)} valid partials.`;
+              }
+            } else {
+              instance.styleClass = 'offline';
+              instance.tooltipContent = 'Offline';
+            }
+          };
         },
       },
       last_seen: {
@@ -375,7 +393,7 @@ export class OverviewHarvesterComponent extends BaseComponent implements OnInit,
               instance.renderValue = `1s`;
             }
             if (hourDiff > 1) {
-              instance.styleClass = 'alert';
+              instance.styleClass = 'offline';
               instance.tooltipContent = 'This harvester has not send in partial recently.';
             } else {
               instance.styleClass = '';
@@ -392,11 +410,12 @@ export class OverviewHarvesterComponent extends BaseComponent implements OnInit,
         renderComponent: TextLiveCellComponent,
         onComponentInitFunction(instance) {
           instance.dataKey = 'plot_size';
-          instance.valuePrepareFunction = (value) => {
+          instance.valuePrepareFunction = (value, harvester) => {
             // const spaces = Utils.formatTebibyte(value, 3);
             // Always pad zeroes to the right.
             instance.renderValue = Utils.roundPrecision(value, 1).toFixed(1);
             instance.renderUnit = 'TiB';
+            instance.styleClass = harvester.health.online ? '' : 'offline';
           };
         },
       },

@@ -9,7 +9,7 @@ import { GGPoolApiService } from '../../../../../../@core/service/ggpool-api.ser
   selector: 'ngx-linked-table-cell',
   template: `
     <div *ngIf='enable === true'>
-        <a [routerLink]="" (click)="onClicked()">{{ name || value }}</a>
+        <a class="{{ styleClass }}" [routerLink]="" (click)="onClicked()">{{ name || value }}</a>
     </div>
   `,
   styles: [
@@ -27,6 +27,9 @@ import { GGPoolApiService } from '../../../../../../@core/service/ggpool-api.ser
     :host a:hover {
       color: #ae68bd;
     }
+    .offline {
+      filter: grayscale(75%);
+    }
     `,
   ],
 })
@@ -35,6 +38,7 @@ export class HarvesterIdCellComponent implements ViewCell, OnInit {
   enable: boolean;
   name: string;
   accountInfoSub;
+  styleClass: string = '';
   @Input() value: string | number;
   @Input() rowData: any;
 

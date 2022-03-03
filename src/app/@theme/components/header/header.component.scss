@@ -86,8 +86,12 @@
     }
   }
 
+  .user-action {
+    padding: 0 7px;
+  }
+
   .user-action.logged-in {
-    padding: 0 10px;
+    padding: 0 14px;
   }
 
   @include media-breakpoint-down(sm) {
@@ -100,6 +104,9 @@
     }
     .user-action {
       padding: 0 3px;
+    }
+    .user-action.logged-in {
+      padding: 0 10px;
     }
     .logo {
       width: 50%;

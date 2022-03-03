@@ -21,8 +21,16 @@ import { BaseComponent } from '../../../../../../@core/base/base.component';
   styles: [
     `
     .alert {
-      color: #e34f4b;
+      color: #f16775;
       padding: 0;
+    }
+    .unhealthy {
+      opacity: .75;
+      filter: hue-rotate(311deg);
+    }
+    .offline {
+      opacity: .75;
+      filter: grayscale(100%);
     }
     `,
   ],
@@ -57,7 +65,7 @@ export class TextLiveCellComponent extends BaseComponent implements ViewCell, On
         for (const data of dataList.values()) {
           if (data.harvester_id === this.rowData.harvester_id) {
             if (this.valuePrepareFunction) {
-              this.valuePrepareFunction(data[this.dataKey]);
+              this.valuePrepareFunction(data[this.dataKey], this.rowData);
             } else {
               this.renderValue = data[this.dataKey];
             }
