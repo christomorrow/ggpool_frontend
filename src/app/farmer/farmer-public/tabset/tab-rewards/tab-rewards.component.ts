@@ -182,7 +182,7 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
         axisLabel: {
           color: eTheme.axisTextColor,
           fontSize: eTheme.axisFontSize,
-          interval: 4, // Skip displaying 4 x-labels each time
+          interval: (window.innerWidth > 480) ? 4 : 20, // Skip displaying 4 x-labels each time
         },
         axisLine: {
           lineStyle: {

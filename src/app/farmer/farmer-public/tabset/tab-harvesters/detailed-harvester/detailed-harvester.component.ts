@@ -27,6 +27,7 @@ export class DetailedHarvesterComponent extends BaseComponent implements OnInit 
   settings = {
     alias: '',
   };
+  launcherId: string = '';
 
   constructor(private apiService: GGPoolApiService,
               private activatedRoute: ActivatedRoute,
@@ -37,8 +38,8 @@ export class DetailedHarvesterComponent extends BaseComponent implements OnInit 
   }
 
   ngOnInit(): void {
-    const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
-    const queryParams = { launcher_id: launcherId.replace(/^(0x)/, '') };
+    this.launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id').replace(/^(0x)/, '');
+    const queryParams = { launcher_id: this.launcherId };
 
     this.harvesterSub = this.apiService.getHarvesterTable(queryParams)
       .subscribe((harvesters: Harvester[]) => {
@@ -70,11 +71,16 @@ export class DetailedHarvesterComponent extends BaseComponent implements OnInit 
         closeOnBackdropClick: false,
         context: {
           harvester_id: this.data.harvester.harvester_id,
+          harvesterData: this.data.harvester,
         },
       });
   }
 
+  isAuthenticatedAndShowingMyFarm() {
+    return this.account.isAuthenticated() && this.account.accountInfo.launcher_id === this.launcherId;
+  }
+
   public getHarvesterLabel(): string {
-    return (this.harvester && this.harvester.setting.name) ? this.harvester.setting.name : this.data.harvester.alias;
+    return (this.harvester && this.harvester.setting.alias) ? this.harvester.setting.alias : this.data.harvester.alias;
   }
 }

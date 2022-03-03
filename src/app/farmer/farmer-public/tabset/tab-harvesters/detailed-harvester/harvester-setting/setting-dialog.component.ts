@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NbDialogRef, NbWindowControlButtonsConfig } from '@nebular/theme';
 
 import { AccountInfo,  Harvester } from '../../../../../../@core/data/ggpool-api-account-types';
+import { Harvester as HarvesterData } from '../../../../../../@core/data/ggpool-api-types';
 import { BaseComponent } from '../../../../../../@core/base/base.component';
 import { GGPoolAccountService } from '../../../../../../@core/service/ggpool-account.service';
 import { GGPoolApiService } from '../../../../../../@core/service/ggpool-api.service';
@@ -15,6 +16,7 @@ import { GGPoolApiService } from '../../../../../../@core/service/ggpool-api.ser
 export class SettingDialogComponent extends BaseComponent implements OnInit {
 
   harvester_id: string;
+  harvesterData: HarvesterData;
   harvester: Harvester;
   settingsSub;
   errorMessage: string = '';
@@ -39,7 +41,7 @@ export class SettingDialogComponent extends BaseComponent implements OnInit {
       }
     }
     // Create new empty AccountInfo.Harvester if settings not found.
-    return {id: this.harvester_id, setting: {name: '', hide: false}};
+    return {id: this.harvester_id, setting: {alias: '', hide: false}};
   }
 
   save(): void {

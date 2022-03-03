@@ -23,15 +23,16 @@
     <div class="form-control-group">
       <label class="label" for="harvester-name">Harvester name:</label>
       <input nbInput
-             [(ngModel)]="harvester.setting.name"
+             [(ngModel)]="harvester.setting.alias"
              fullWidth
              fieldSize="large"
              id="harvester-name"
              autocomplete="off"
-             [value]="harvester.setting.name">
+             [value]="harvester.setting.alias">
     </div>
 
     <nb-toggle status="warning" labelPosition="end"
+               [disabled]="harvesterData.health.online"
                [(checked)]="harvester.setting.hide">Hide obsolete harvester</nb-toggle>
 
   </nb-card-body>

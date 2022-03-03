@@ -25,6 +25,6 @@ export interface Harvester {
 
 
 export interface HarvesterSetting {
-  name: string;
+  alias: string;
   hide: boolean;
 }

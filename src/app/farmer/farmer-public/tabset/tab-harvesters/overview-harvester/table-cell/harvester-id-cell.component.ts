@@ -56,7 +56,7 @@ export class HarvesterIdCellComponent implements ViewCell, OnInit {
         if (accountInfo) {
           for (const harvester of accountInfo.harvesters.values()) {
             if (harvester.id === this.rowData.harvester_id) {
-              this.name = harvester.setting.name;
+              this.name = harvester.setting.alias;
             }
           }
         }
