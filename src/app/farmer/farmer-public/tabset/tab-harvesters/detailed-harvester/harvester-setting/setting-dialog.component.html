@@ -7,7 +7,11 @@
       </button>
     </div>
   </nb-card-header>
+
   <nb-card-body>
+    <nb-alert class="dialog-alert" *ngIf="errorMessage" outline="warning">
+      {{ errorMessage }}
+    </nb-alert>
 
     <div class="form-control-group">
       <label class="label" for="disabled-launcher-id">Harvester ID:</label>

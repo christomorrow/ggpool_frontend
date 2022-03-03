@@ -55,7 +55,7 @@ export class SettingDialogComponent extends BaseComponent implements OnInit {
         if (errorResp.error !== '') {
           this.errorMessage = errorResp.error;
         } else {
-          this.errorMessage = 'Failed to save settings!';
+          this.errorMessage = 'Failed to save settings.';
         }
       });
   }

@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { BrowserModule } from '@angular/platform-browser';
 import {
   NbTabsetModule, NbCardModule, NbTreeGridModule, NbTooltipModule, NbIconModule, NbButtonModule,
-  NbDialogModule, NbLayoutModule, NbToggleModule, NbInputModule,
+  NbDialogModule, NbLayoutModule, NbToggleModule, NbInputModule, NbAlertModule,
 } from '@nebular/theme';
 
 import { Ng2SmartTableModule } from 'ng2-smart-table';
@@ -45,6 +45,7 @@ import { ClipboardModule } from '@angular/cdk/clipboard';
     ThemeModule,
     NbSecurityModule,
     FormsModule,
+    NbAlertModule,
   ],
   declarations: [
     HarvesterAggregatePointChartComponent,
