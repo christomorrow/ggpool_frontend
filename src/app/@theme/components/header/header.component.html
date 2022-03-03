@@ -3,7 +3,7 @@
     <a [routerLink]="['/']"><img class="logo" src="assets/images/ggpool_green_brown_beta.png"></a>
   </div>
 
-  <a class="page" [routerLink]="['/leaderboard']">Leaderboard</a>
+  <a class="page leader-board" [routerLink]="['/leaderboard']">Leaderboard</a>
   <a class="page" [routerLink]="['/statistics']">Statistics</a>
 </div>
 
@@ -49,7 +49,7 @@
     </nb-action>
 
     <!-- Refer to `core.module.ts:NbSimpleRoleProvider` for the 'user' part in the following line -->
-    <nb-action class="user-action" *nbIsGranted="['edit', 'user']">
+    <nb-action class="user-action logged-in" *nbIsGranted="['edit', 'user']">
       <div [ngSwitch]="accountService.registered">
         <nb-user
           *ngSwitchCase="true"

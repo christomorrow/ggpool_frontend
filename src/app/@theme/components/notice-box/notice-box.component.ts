@@ -18,7 +18,8 @@ export class NoticeBoxComponent {
     this.show = true;
     this.title = title;
     this.message = message;
-    this.closeIntervalSub = interval(10000).subscribe(() => {
+    const displayElapse = window.innerWidth > 480 ? 10000 : 3000;
+    this.closeIntervalSub = interval(displayElapse).subscribe(() => {
         this.hide();
     });
   }

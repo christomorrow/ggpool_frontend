@@ -3,7 +3,7 @@
 
 @include nb-install-component() {
 
-  .chart-container .echart {
+  .echart {
     width: 290px;
     height: 55px;
   }
@@ -12,5 +12,11 @@
     width: 100% !important;
     height: 70px !important;
     display: inline-block;
+  }
+
+  @include media-breakpoint-down(sm) {
+    .echart {
+      width: 145px;
+    }
   }
 }

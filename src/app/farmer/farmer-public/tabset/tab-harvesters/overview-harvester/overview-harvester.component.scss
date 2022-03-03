@@ -60,21 +60,6 @@
     font-size: 1.5em;
   }
 
-  @include media-breakpoint-down(sm) {
-    nb-card-header h3 {
-      font-size: 1.25em;
-      padding-top: 0;
-    }
-    .chart-header {
-      margin-top: 5px;
-    }
-
-    ::ng-deep ng2-smart-table table th:nth-child(n+4),
-    ::ng-deep ng2-smart-table td:nth-child(n+4) {
-      display: none;
-      visibility: hidden;
-    }
-  }
   ::ng-deep ng2-smart-table tr {
     // Increase row size, otherwise it will jitter on refresh if we call source.load(...);
     height: 60px;
@@ -91,19 +76,26 @@
     padding: 0 10px;
   }
 
+  ::ng-deep ng2-smart-table table td:nth-child(1) {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   ::ng-deep ng2-smart-table td:nth-child(2) {
     text-align: right;
-    width: 50px;
+    max-width: 25px;
   }
 
   ::ng-deep ng2-smart-table td:nth-child(3) {
     text-align: right;
-    width: 60px;
+    width: 25px;  // Fix width so stretching right will only stretch at child 2.
   }
 
   ::ng-deep ng2-smart-table td:nth-child(4) {
     text-align: right;
-    width: 110px;
+    width: 100px;
   }
 
   ::ng-deep ng2-smart-table {
@@ -116,6 +108,27 @@
             }
           }
       }
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    nb-card-header h3 {
+      font-size: 1.25em;
+      padding-top: 0;
+    }
+    .chart-header {
+      margin-top: 5px;
+    }
+    ::ng-deep ng2-smart-table td {
+      padding: 0 2px;
+    }
+
+    ::ng-deep ng2-smart-table table td:nth-child(1) {
+      padding-left: 0;
+      max-width: 100px;
+    }
+    ::ng-deep ng2-smart-table table td:last-child {
+      padding-right: 0;
     }
   }
 }

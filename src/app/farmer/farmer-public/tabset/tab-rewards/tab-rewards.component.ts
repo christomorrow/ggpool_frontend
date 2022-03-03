@@ -441,6 +441,7 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
   }
 
   tableSettings = {
+    hideSubHeader: true,
     actions: {
       add: false,
       edit: false,

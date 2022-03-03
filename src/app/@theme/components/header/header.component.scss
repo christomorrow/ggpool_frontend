@@ -8,9 +8,8 @@
   width: 100%;
 
   .logo-container {
-    display: flex;
     align-items: center;
-    width: 210px;
+
   }
 
   .logo {
@@ -34,17 +33,6 @@
   .header-container {
     display: flex;
     align-items: center;
-    width: auto;
-
-    .sidebar-toggle {
-      @include nb-ltr(padding-right, 1.25rem);
-      @include nb-rtl(padding-left, 1.25rem);
-      text-decoration: none;
-      color: nb-theme(text-hint-color);
-      nb-icon {
-        font-size: 1.75rem;
-      }
-    }
 
     .page {
       padding: 0 0.5rem;
@@ -54,6 +42,10 @@
       white-space: nowrap;
       text-decoration: none;
       max-width: 100%;
+    }
+
+    .page.leader-board {
+      padding-left: 20px;
     }
 
     .login-image {
@@ -94,16 +86,20 @@
     }
   }
 
+  .user-action.logged-in {
+    padding: 0 10px;
+  }
+
   @include media-breakpoint-down(sm) {
+
     .control-item.desktop {
       display: none;
     }
     .control-item.mobile {
-      display: flex;
+      display: inline-block;
     }
     .user-action {
-      border: none;
-      padding: 0;
+      padding: 0 3px;
     }
     .logo {
       width: 50%;

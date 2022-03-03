@@ -64,5 +64,21 @@
       font-size: 1.5em;
       padding-top: 0;
     }
+
+    ::ng-deep ng2-smart-table td {
+      padding: 0 2px;
+    }
+    ::ng-deep ng2-smart-table table td:nth-child(1) {
+      padding-left: 0;
+      width: 5%;
+    }
+
+    ::ng-deep ng2-smart-table table th:nth-child(4),
+    ::ng-deep ng2-smart-table td:nth-child(4),
+    ::ng-deep ng2-smart-table table th:nth-child(5),
+    ::ng-deep ng2-smart-table td:nth-child(5) {
+      display: none !important;
+      visibility: hidden;
+    }
   }
 }

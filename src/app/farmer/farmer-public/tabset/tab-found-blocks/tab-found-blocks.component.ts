@@ -27,7 +27,7 @@ export class TabFoundBlocksComponent extends BaseComponent implements OnInit {
     const queryParams = { launcher_id: launcherId.replace(/^(0x)/, '') };
     this.foundBlocksTableSub = this.apiService.getFoundBlocksTable(queryParams)
       .subscribe((data: FoundBlock[]) => {
-        this.source.load(data);
+        this.source.load(data.reverse());
       });
   }
 

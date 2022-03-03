@@ -101,12 +101,16 @@
     }
     ::ng-deep ng2-smart-table table th:nth-child(2),
     ::ng-deep ng2-smart-table td:nth-child(2),
-    ::ng-deep ng2-smart-table table th:nth-child(4),
-    ::ng-deep ng2-smart-table td:nth-child(4),
-    ::ng-deep ng2-smart-table table th:nth-child(6),
-    ::ng-deep ng2-smart-table td:nth-child(6) {
+    ::ng-deep ng2-smart-table table th:nth-child(5),
+    ::ng-deep ng2-smart-table td:nth-child(5) {
       display: none;
       visibility: hidden;
+    }
+    ::ng-deep ng2-smart-table table td:nth-child(1) {
+      width: 5%;
+    }
+    ::ng-deep ng2-smart-table table td:nth-child(4) {
+      width: 30%;
     }
   }
 
