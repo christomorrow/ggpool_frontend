@@ -122,7 +122,9 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
     this.accountMenuClickSub = this.menuService.onItemClick().subscribe((event) => {
       if (event.item.title === 'My farm') {
         const launcher_id = this.accountService.accountInfo.launcher_id;
-        this.router.navigateByUrl('/farmer/' + launcher_id);
+        // This make sure if we're on a different farmer page, it will actually navigate to our farm.
+        this.router.navigateByUrl('/', {skipLocationChange: true}).then(() =>
+        this.router.navigate(['/farmer/' + launcher_id]));
       } else if (event.item.title === 'Settings') {
         this.dialogService.open(AccountSettingsComponent, {closeOnBackdropClick: false});
       } else if (event.item.title === 'Log out') {
