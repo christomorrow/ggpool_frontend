@@ -20,6 +20,7 @@ export class AccountSettingsComponent extends BaseComponent {
   submitSuccess: boolean = false;
   errorMessage: string = '';
   discordUsernameInput: string = '';
+  payoutAddressInput: string = '';
 
   constructor(private apiService: GGPoolApiService,
               private dialogService: NbDialogService,
@@ -28,6 +29,7 @@ export class AccountSettingsComponent extends BaseComponent {
     super();
     this.accountService.reloadAccountInfo();
     this.discordUsernameInput = this.accountService.accountInfo.setting.discord_username;
+    this.payoutAddressInput = this.accountService.accountInfo.setting.payout_address;
   }
 
   saveSettings(): void {
@@ -38,6 +40,7 @@ export class AccountSettingsComponent extends BaseComponent {
     const form: FormData = new FormData();
 
     this.accountService.accountInfo.setting.discord_username = this.discordUsernameInput;
+    this.accountService.accountInfo.setting.payout_address = this.payoutAddressInput;
     form.append('setting', JSON.stringify(this.accountService.accountInfo.setting));
 
     this.settingsSub = this.apiService.putAccountInfo(form)
@@ -73,5 +76,17 @@ export class AccountSettingsComponent extends BaseComponent {
     return ((this.accountService.accountInfo.discord_verified &&
             this.accountService.accountInfo.setting.discord_username === this.discordUsernameInput) ||
             this.discordUsernameInput.length === 0);
+  }
+
+  hidePayoutAddressVerifiedIcon() {
+    return !(this.accountService.accountInfo.payout_address_verified &&
+            this.payoutAddressInput &&
+            this.accountService.accountInfo.setting.payout_address === this.payoutAddressInput);
+  }
+
+  hidePayoutAddressNotVerifiedIcon() {
+    return ((this.accountService.accountInfo.payout_address_verified &&
+            this.accountService.accountInfo.setting.payout_address === this.payoutAddressInput) ||
+            this.payoutAddressInput.length === 0);
   }
 }

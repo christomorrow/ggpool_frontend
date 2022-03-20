@@ -8,6 +8,7 @@ export interface AccountInfo {
   setting: AccountSetting;
   harvesters: Harvester[];
   discord_verified: boolean;
+  payout_address_verified: boolean;
 }
 
 
@@ -15,6 +16,7 @@ export interface AccountSetting {
   launcher_alias: string;
   discord_username: string;
   enable_notify: boolean;
+  payout_address: string;
 }
 
 

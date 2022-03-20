@@ -15,21 +15,14 @@
 
     <form #form="ngForm" aria-labelledby="register-form">
 
-      <div class="form-control-group">
-        <label class="label" for="disabled-launcher-id">Launcher ID:</label>
-        <div class="fixed-form-field">
-            {{ accountService.accountInfo.launcher_id }}
-        </div>
+      <div class="fixed-form-field">
+        <span class="label" for="disabled-launcher-id">Launcher ID:</span>
+        {{ accountService.accountInfo.launcher_id }}
       </div>
 
-      <div class="form-control-group">
-        <label class="label" for="disabled-username">Username:</label>
-        <input nbInput
-               fullWidth
-               fieldSize="large"
-               name="disabled-username"
-               [value]="accountService.accountInfo.username || 'Unregistered'"
-               disabled>
+      <div class="fixed-form-field">
+        <span class="label" for="disabled-launcher-id">Username:</span>
+        {{ accountService.accountInfo.username || 'Unregistered' }}
       </div>
 
       <div class="form-control-group">
@@ -37,9 +30,26 @@
         <input nbInput
                [(ngModel)]="accountService.accountInfo.setting.launcher_alias"
                fullWidth
-               fieldSize="large"
+               fieldSize="medium"
                name="launcher-alias"
                [value]="accountService.accountInfo.setting.launcher_alias">
+      </div>
+
+      <div class="form-control-group">
+        <label class="label" for="payout-address">Payout Address:</label>
+        <nb-form-field>
+          <nb-icon nbSuffix [hidden]="hidePayoutAddressVerifiedIcon()"
+                   icon="checkmark-circle-outline" nbTooltip="Verified" status="success"></nb-icon>
+          <nb-icon nbSuffix [hidden]="hidePayoutAddressNotVerifiedIcon()"
+                  icon="checkmark-circle-outline" nbTooltip="Not yet verified" status="warning"></nb-icon>
+          <input nbInput
+                 [(ngModel)]="payoutAddressInput"
+                 placeholder="Default"
+                 fullWidth
+                 fieldSize="medium"
+                 name="payout-address"
+                 [required]="false">
+        </nb-form-field>
       </div>
 
       <div class="form-control-group">
@@ -54,7 +64,7 @@
           <input nbInput
                  [(ngModel)]="discordUsernameInput"
                  fullWidth
-                 fieldSize="large"
+                 fieldSize="medium"
                  name="discord-username"
                  [required]="false">
         </nb-form-field>
@@ -74,7 +84,6 @@
         </nb-radio-group>
       </div>
       -->
-
     </form>
 
     <!-- The (click)="...; false" is a hack to prevent navigation to root route -->
