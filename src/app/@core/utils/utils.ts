@@ -13,6 +13,10 @@ export class Utils {
     return [tebibyte.toFixed(precision), 'EiB'];
   }
 
+  public static formatPebibyte(tebibyte: number, precision: number = 3) {
+    return (tebibyte / 1024).toFixed(precision);
+  }
+
   /**
   * Create a 24 hour from now bucket of 10 minute increments.
   * Note data pass 24 hours from now will be ommitted.

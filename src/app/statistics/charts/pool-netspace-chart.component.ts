@@ -62,7 +62,7 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
               let sizeSum: any = 0;
 
               regionKeys.forEach((region: string) => {
-                const regionSize = Utils.roundPrecision(netspace.size[region], 3);
+                const regionSize = Utils.formatPebibyte(netspace.size[region], 3);
 
                 if (region in regionSizes) {
                   regionSizes[region].push(regionSize);
@@ -72,7 +72,7 @@ export class PoolNetspaceChartComponent extends BaseComponent implements OnInit,
                 sizeSum += netspace.size[region];
               });
 
-              sizeSum = Utils.roundPrecision(sizeSum, 3);
+              sizeSum = Utils.formatPebibyte(sizeSum, 3);
               if (combinedKey in regionSizes) {
                 regionSizes[combinedKey].push(sizeSum);
               } else {
