@@ -10,6 +10,13 @@
     font-size: 1.5em;
   }
 
+  nb-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+  }
+
   ::ng-deep ng2-smart-table table td:nth-child(4) {
     max-width: 0;
     overflow: hidden;
@@ -36,6 +43,11 @@
           }
       }
     }
+  }
+
+  .download-payout-csv {
+    float: right;
+    text-decoration: none;
   }
 
   @include media-breakpoint-down(sm) {

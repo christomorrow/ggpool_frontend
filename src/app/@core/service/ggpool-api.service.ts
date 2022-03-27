@@ -1,9 +1,10 @@
 import { Injectable, isDevMode } from '@angular/core';
 import { Params } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, combineLatest, interval, EMPTY } from 'rxjs';
+import { Observable, BehaviorSubject, combineLatest, interval, EMPTY , Subject} from 'rxjs';
 import { shareReplay, switchMap, startWith, map, catchError } from 'rxjs/operators';
 import { HeaderComponent } from '../../@theme/components/header/header.component';
+import { NbComponentStatus } from '@nebular/theme';
 
 import {
   GGPoolApi, GlobalInfo, PoolInfo, FarmerInfo, FarmedBlock, Leaderboard, Leader, Netspace,
@@ -19,10 +20,20 @@ export class GGPoolApiEndpoint {
   static readonly login: string = 'api/login';
   static readonly logout: string = 'api/logout';
   static readonly accountInfo: string = 'api/account_info';
+  static readonly downloadPayoutCSV: string = 'api/download_payout_csv';
   static readonly globalInfo: string = 'api/global_info';
   static readonly poolInfo: string = 'api/pool_info';
   static readonly farmerInfo: string = 'api/farmer_info';
   static readonly leaderboard: string = 'api/leaderboard';
+}
+
+class ToastMessage {
+  message: string;
+  status: NbComponentStatus;
+  constructor(message: string, status: NbComponentStatus) {
+    this.message = message;
+    this.status = status;
+  }
 }
 
 @Injectable()
@@ -35,6 +46,7 @@ export class GGPoolApiService implements GGPoolApi {
   leaderboard: Observable<Leaderboard>;
   apiServerAddress: string = '';
   requestOptions = {};
+  toastMessage: Subject<ToastMessage> = new Subject<ToastMessage>();
 
   /*
    * This meets our following requirements:
@@ -55,6 +67,10 @@ export class GGPoolApiService implements GGPoolApi {
         this.apiServerAddress = 'http://localhost:8080/';
         this.requestOptions = { withCredentials: true };
     }
+  }
+
+  showToast(message: string, status: NbComponentStatus) {
+    this.toastMessage.next(new ToastMessage(message, status));
   }
 
   /*
@@ -96,6 +112,14 @@ export class GGPoolApiService implements GGPoolApi {
       );
     }
     return this.accountInfo;
+  }
+
+  downloadPayoutCSV(): Observable<Blob> {
+    return this.http.get(
+        this.apiServerAddress + GGPoolApiEndpoint.downloadPayoutCSV, {
+          responseType: 'blob',
+          withCredentials: isDevMode(),
+        });
   }
 
   /*

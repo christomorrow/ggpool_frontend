@@ -11,6 +11,7 @@ import { Subject, combineLatest, BehaviorSubject } from 'rxjs';
 import { Router, NavigationEnd } from '@angular/router';
 
 import { NoticeBoxComponent } from '../notice-box/notice-box.component';
+import { ToastComponent } from '../toast/toast.component';
 import { GGPoolAccountService } from '../../../@core/service/ggpool-account.service';
 import { GGPoolApiService } from '../../../@core/service/ggpool-api.service';
 import { GlobalInfo, Notice } from '../../../@core/data/ggpool-api-types';
@@ -81,6 +82,7 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
   accountInfo: AccountInfo;
 
   @ViewChild(NoticeBoxComponent) noticeBox: NoticeBoxComponent;
+  @ViewChild(ToastComponent) toast: ToastComponent;
 
   constructor(private sidebarService: NbSidebarService,
               private menuService: NbMenuService,
@@ -166,6 +168,12 @@ export class HeaderComponent extends BaseComponent implements OnInit, OnDestroy 
         this.coinPrices.xchPrice = info.coin_prices[info.coin_prices.length - 1].price;
       }
     });
+
+    this.apiService.toastMessage.subscribe(
+        value => {
+          this.toast.show(value.message, value.status);
+        },
+    );
   }
 
   openLoginDialog() {

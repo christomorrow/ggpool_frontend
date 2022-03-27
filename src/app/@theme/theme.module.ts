@@ -17,6 +17,7 @@ import {
   NbThemeModule,
   NbFormFieldModule,
   NbTooltipModule,
+  NbToastrModule,
 } from '@nebular/theme';
 import { NbEvaIconsModule } from '@nebular/eva-icons';
 import { NbSecurityModule } from '@nebular/security';
@@ -29,6 +30,7 @@ import {
   LayoutDirectionSwitcherComponent,
   SearchInputComponent,
   SwitcherComponent,
+  ToastComponent,
 } from './components';
 import {
   CapitalizePipe,
@@ -64,9 +66,11 @@ const NB_MODULES = [
   NbFormFieldModule,
   IonicModule.forRoot(),
   NbTooltipModule,
+  NbToastrModule.forRoot(),
 ];
 const COMPONENTS = [
   NoticeBoxComponent,
+  ToastComponent,
   SwitcherComponent,
   LayoutDirectionSwitcherComponent,
   HeaderComponent,

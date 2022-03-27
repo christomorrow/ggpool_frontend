@@ -6,6 +6,7 @@ import { BaseComponent } from '../../../../@core/base/base.component';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 import { Payout } from '../../../../@core/data/ggpool-api-types';
 import { LinkedTableCellComponent } from '../../../../common/table/linked-table-cell.component';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'ngx-farmer-public-payouts',
@@ -31,6 +32,21 @@ export class TabPayoutsComponent extends BaseComponent implements OnInit {
           return new Date(b.date).getTime() - new Date(a.date).getTime();
         });
         this.source.load(data);
+      });
+  }
+
+  downloadPayoutCSV() {
+    this.apiService.downloadPayoutCSV()
+      .subscribe(blob => {
+        const csvBlob = new Blob([blob], {type: 'text/csv'});
+        const filename = 'payout_' + new Date().toJSON() + '.csv';
+        saveAs(csvBlob, filename);
+      }, async (error) => {
+        let message = await error.error.text();
+        if (message === '') {
+          message = 'Failed to download payout CSV.';
+        }
+        this.apiService.showToast(message, 'warning');
       });
   }
 
