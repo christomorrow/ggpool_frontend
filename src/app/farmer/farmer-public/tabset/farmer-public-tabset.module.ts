@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NbTabsetModule, NbCardModule, NbTreeGridModule, NbTooltipModule, NbIconModule } from '@nebular/theme';
+import { NbTabsetModule, NbCardModule, NbTreeGridModule, NbTooltipModule, NbIconModule, NbButtonModule } from '@nebular/theme';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { Ng2SmartTableModule } from 'ng2-smart-table';
 import { ClipboardModule } from '@angular/cdk/clipboard';
@@ -32,6 +32,7 @@ import { FarmerPublicTabsetComponent } from './farmer-public-tabset.component';
     TabHarvestersModule,
     StatisticsModule,
     ThemeModule,
+    NbButtonModule,
   ],
   declarations: [
     FarmerPublicTabsetComponent,

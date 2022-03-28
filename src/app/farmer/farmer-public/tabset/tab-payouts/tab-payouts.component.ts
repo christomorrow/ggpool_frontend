@@ -6,6 +6,7 @@ import { BaseComponent } from '../../../../@core/base/base.component';
 import { GGPoolApiService } from '../../../../@core/service/ggpool-api.service';
 import { Payout } from '../../../../@core/data/ggpool-api-types';
 import { LinkedTableCellComponent } from '../../../../common/table/linked-table-cell.component';
+import { GGPoolAccountService } from '../../../../@core/service/ggpool-account.service';
 import { saveAs } from 'file-saver';
 
 @Component({
@@ -17,15 +18,17 @@ export class TabPayoutsComponent extends BaseComponent implements OnInit {
 
   source: LocalDataSource = new LocalDataSource();
   payoutTableSub;
+  launcherId;
 
   constructor(private apiService: GGPoolApiService,
-              private activatedRoute: ActivatedRoute) {
+              private activatedRoute: ActivatedRoute,
+              public account: GGPoolAccountService) {
     super();
   }
 
   ngOnInit() {
-    const launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
-    const queryParams = { launcher_id: launcherId };
+    this.launcherId = this.activatedRoute.snapshot.paramMap.get('launcher_id');
+    const queryParams = { launcher_id: this.launcherId };
     this.payoutTableSub = this.apiService.getPayoutsTable(queryParams)
       .subscribe((data: Payout[]) => {
         data.sort(function(a, b) {
@@ -48,6 +51,10 @@ export class TabPayoutsComponent extends BaseComponent implements OnInit {
         }
         this.apiService.showToast(message, 'warning');
       });
+  }
+
+  isAuthenticatedAndShowingMyFarm() {
+    return this.account.isAuthenticated() && this.account.accountInfo.launcher_id === this.launcherId;
   }
 
   settings = {

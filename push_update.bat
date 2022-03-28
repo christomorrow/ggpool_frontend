@@ -21,7 +21,7 @@ scp -r -i %RSA_PATH% %PROJECT_PATH%\dist.gz ubuntu@%SERVER_IP%:/home/ubuntu
 
 ssh -i %RSA_PATH% ubuntu@%SERVER_IP% "sudo systemctl stop nginx"
 
-ssh -i %RSA_PATH% ubuntu@%SERVER_IP% "rm -R /var/www/ggpool.org/dist"
+ssh -i %RSA_PATH% ubuntu@%SERVER_IP% "rm -fR /var/www/ggpool.org/dist"
 
 ssh -i %RSA_PATH% ubuntu@%SERVER_IP% "tar -xzvf ~/dist.gz -C /var/www/ggpool.org/"
 

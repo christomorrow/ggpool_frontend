@@ -1,7 +1,17 @@
 <nb-card>
   <nb-card-header>
     <h3>Payouts</h3>
-    <a class="download-payout-csv" href="#" (click)="downloadPayoutCSV(); false">Download CSV</a>
+
+    <span class="download-payout-csv" nbTooltip="Must be logged in."
+          [nbTooltipTrigger]="account.isAuthenticated() ? 'noop' : 'hover'">
+      <button nbButton ghost (click)="downloadPayoutCSV()"
+        nbTooltip="Download CSV"
+        [hidden]="account.isAuthenticated() && !isAuthenticatedAndShowingMyFarm()"
+        [disabled]="!account.isAuthenticated() && !isAuthenticatedAndShowingMyFarm()">
+        <nb-icon icon="download-outline"></nb-icon>
+      </button>
+    </span>
+
   </nb-card-header>
 
   <nb-card-body>
