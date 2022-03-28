@@ -4,13 +4,6 @@ import { NbGlobalPhysicalPosition, NbToastrService, NbComponentStatus } from '@n
 @Component({
   selector: 'ngx-toast',
   template: ``,
-  styles: [
-      `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `,
-  ],
 })
 export class ToastComponent {
   private index: number = 0;
