@@ -125,18 +125,8 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
   }
 
   loadBlockRewardsTable(eTheme, farmerInfo: FarmerInfo) {
-    const discount = farmerInfo.discount;
-    const totalDiscount = 1 - discount.rank - discount.tenure - discount.promo;
-
-    /*
-     * TODO: We want to eventually change the first value of Math.max to 0.75 or to some other
-     * non-zero threshold.
-     */
-
-    const feePercent = Math.max(0, totalDiscount);
-
     farmerInfo.block_rewards.forEach((reward: BlockReward) => {
-      reward['fee_percent'] = feePercent;
+      reward['fee_percent'] = (reward.fee / reward.reward) * 100;
     });
     const block_rewards = [...farmerInfo.block_rewards].reverse();
     this.source.load(block_rewards);
@@ -501,7 +491,7 @@ export class TabRewardsComponent extends BaseComponent implements OnInit, OnChan
         filter: false,
         sort: false,
         valuePrepareFunction: (value, row, cell) => {
-          return (value > 0 ? value.toFixed(4) : 0) + '%';
+          return (value > 0 ? value.toFixed(3) : 0) + '%';
         },
       },
     },

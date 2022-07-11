@@ -16,7 +16,10 @@ import { TabHarvestersComponent } from './tab-harvesters/tab-harvesters.componen
 export class FarmerPublicTabsetComponent extends BaseComponent implements OnInit {
 
   cardSummary: any = {
+      earningUnit: 'day',
       dayEarningXch: 0,
+      weekEarningXch: 0,
+      monthEarningXch: 0,
       estPlotSize: {},
   };
   farmerInfoSub;
@@ -58,14 +61,46 @@ export class FarmerPublicTabsetComponent extends BaseComponent implements OnInit
             this.cardSummary.pplnsPoints = info.points;
             this.cardSummary.blocksFound = info.num_found_block;
             this.cardSummary.roundShare = info.share_percent + '%';  // Each block = 2 coins.
-            this.cardSummary.dayEarningXch = info.day_earning_xch.toFixed(4);
+
+            // TODO: Remove info.day_earning_xch.  Use rewards data instead.
+            if (info.earnings.length !== 0) {
+              this.cardSummary.dayEarningXch = info.earnings[info.earnings.length - 1].daily.toFixed(4);
+              const weekEarnings = info.earnings.slice(-7);
+              this.cardSummary.weekEarningXch = weekEarnings
+                .map(item => item.daily)
+                .reduce((prev, curr) => prev + curr, 0).toFixed(4);
+              this.cardSummary.monthEarningXch = info.earnings
+                .map(item => item.daily)
+                .reduce((prev, curr) => prev + curr, 0).toFixed(4);
+            }
 
             this.globalInfoSub = this.apiService.getGlobalInfo().subscribe((globalInfo: GlobalInfo) => {
                 const coinPrice = globalInfo.coin_prices[globalInfo.coin_prices.length - 1].price;
                 this.cardSummary.dayEarningUsd = (this.cardSummary.dayEarningXch * coinPrice).toFixed(2);
+                this.cardSummary.weekEarningUsd = (this.cardSummary.weekEarningXch * coinPrice).toFixed(2);
+                this.cardSummary.monthEarningUsd = (this.cardSummary.monthEarningXch * coinPrice).toFixed(2);
+                this.updateEarning(this.cardSummary.earningUnit);
               });
           });
       });
+  }
+
+  updateEarning(earningUnit): void {
+    const unitOptions = ['day', 'week', 'mth'];
+    if (earningUnit == null) {
+      const nextIndex = (unitOptions.indexOf(this.cardSummary.earningUnit) + 1) % unitOptions.length;
+      this.cardSummary.earningUnit = unitOptions[nextIndex];
+    }
+    if (this.cardSummary.earningUnit === 'day') {
+      this.cardSummary.earningXch = this.cardSummary.dayEarningXch;
+      this.cardSummary.earningUsd = this.cardSummary.dayEarningUsd;
+    } else if (this.cardSummary.earningUnit === 'week') {
+      this.cardSummary.earningXch = this.cardSummary.weekEarningXch;
+      this.cardSummary.earningUsd = this.cardSummary.weekEarningUsd;
+    } else if (this.cardSummary.earningUnit === 'mth') {
+      this.cardSummary.earningXch = this.cardSummary.monthEarningXch;
+      this.cardSummary.earningUsd = this.cardSummary.monthEarningUsd;
+    }
   }
 
   changeTab(event): void {

@@ -344,9 +344,31 @@ export class OverviewHarvesterComponent extends BaseComponent implements OnInit,
           instance.dataKey = 'health';
           instance.showTooltip = true;
           instance.valuePrepareFunction = (health, harvester) => {
-            const online = health.online;
+            let online = health.online;
+            // TODO: Resolve this in the backend.
+            const currentDate: Date = new Date();
+            const lastSeenDate: Date = new Date(harvester.last_seen);
+            const msDiff: number = currentDate.getTime() - lastSeenDate.getTime();
+            const secDiff: number = Math.floor(msDiff / 1000);
+            const minDiff: number = secDiff / 60;
+            if (minDiff > 20 && harvester.plot_size > 200) {
+              online = false;
+            } else if (minDiff > 30 && harvester.plot_size > 100) {
+              online = false;
+            } else if (minDiff > 40 && harvester.plot_size > 30) {
+              online = false;
+            } else if (minDiff > 50 && harvester.plot_size > 20) {
+              online = false;
+            } else if (minDiff > 160 && harvester.plot_size > 0) {
+              online = false;
+            } else if (harvester.plot_size <= 0) {
+              online = false;
+            } else {
+              online = true;
+            }
+
             instance.renderValue = '🌱';
-            if (health.online) {
+            if (online) {
               const valid_partial = harvester.partials.filter(p => p.valid).length;
               const invalid_partial = harvester.partials.filter(p => !p.valid).length;
               const percent_valid = (valid_partial / (invalid_partial + valid_partial)) * 100;

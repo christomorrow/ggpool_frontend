@@ -19,6 +19,7 @@ import { ViewCell } from 'ng2-smart-table';
         overflow: hidden;
         white-space: nowrap;
         text-decoration: none;
+        color: #56b6c2;
       }
     `,
   ],

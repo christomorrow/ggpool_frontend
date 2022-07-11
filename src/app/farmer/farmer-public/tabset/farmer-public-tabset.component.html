@@ -66,12 +66,27 @@
     </nb-card>
   </div>
   <div class="card-col">
-    <nb-card>
+    <nb-card (click)="updateEarning(null)">
       <nb-card-header>
-        <span class="header-value">{{ cardSummary.dayEarningXch }}</span>
-        <span class="header-unit">XCH / day</span>
+        <span class="header-value">{{ cardSummary.earningXch }}</span>
+        <span class="header-unit">XCH/{{ cardSummary.earningUnit }}</span>
+        <nb-icon icon="arrow-right-outline"
+        class="change-display-unit"
+        [options]="{ animation: { type: 'zoom' } }"></nb-icon>
       </nb-card-header>
-      <nb-card-body>${{ cardSummary.dayEarningUsd }} / day</nb-card-body>
+      <nb-card-body>${{ cardSummary.earningUsd }}/{{ cardSummary.earningUnit }}</nb-card-body>
+    </nb-card>
+  </div>
+  <div class="card-col">
+    <nb-card (click)="updateEarning(null)">
+      <nb-card-header>
+        <span class="header-value">{{ cardSummary.earningXch }}</span>
+        <span class="header-unit">XCH/{{ cardSummary.earningUnit }}</span>
+        <nb-icon icon="arrow-right-outline"
+        class="change-display-unit"
+        [options]="{ animation: { type: 'zoom' } }"></nb-icon>
+      </nb-card-header>
+      <nb-card-body>${{ cardSummary.earningUsd }}/{{ cardSummary.earningUnit }}</nb-card-body>
     </nb-card>
   </div>
 </div>

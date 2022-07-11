@@ -48,6 +48,8 @@ export interface PoolInfo {
   total_farmed_blocks: TotalFarmedBlock[];
   pool_netspaces: Netspace[];
   farmed_blocks: FarmedBlock[];
+  luck_week: number;
+  luck_month: number;
 }
 
 export interface TotalFarmedBlock {
@@ -101,7 +103,6 @@ export interface FarmerInfo {
   total_paid_xch: number;
   num_found_block: number;
   block_rewards: BlockReward[];
-  day_earning_xch: number;
   share_percent: number;
   shares: Share[];
   payouts: Payout[];

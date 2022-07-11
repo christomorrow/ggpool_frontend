@@ -59,6 +59,9 @@ export class HomeComponent extends BaseComponent implements OnInit {
         this.cardSummary.estTimeToWin.value = timeToWins[0];
         this.cardSummary.estTimeToWin.unit = timeToWins[1];
 
+        this.cardSummary.luckWeek = info.luck_week;
+        this.cardSummary.luckMonth = info.luck_month;
+
         const dateNow = new Date();
         this.cardSummary.blocksFarmed = info.farmed_blocks.filter(
             (block) => Utils.numDaysBetween(dateNow, new Date(block.date)) <= 7).length;
